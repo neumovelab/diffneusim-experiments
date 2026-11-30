@@ -1,0 +1,6 @@
+gpu,worlds,horizon,precision,body,engine,arm,ms_per_control_step,clock_verdict,processes,note
+NVIDIA GeForce RTX 4090,512,50,f32,MyoFullBody (MuscleMimic),MuJoCo Warp,fwd,40.05716859999666,"ok: in the timed calls, 112 samples",,"default start, no reference motion, zero actions; not the same states as ours"
+NVIDIA GeForce RTX 4090,1024,50,f32,MyoFullBody (MuscleMimic),MuJoCo Warp,fwd,58.8121730200055,"ok: in the timed calls, 166 samples",,"default start, no reference motion, zero actions; not the same states as ours"
+NVIDIA GeForce RTX 4090,2048,50,f32,MyoFullBody (MuscleMimic),MuJoCo Warp,fwd,97.77678171999469,"ok: in the timed calls, 282 samples",,"default start, no reference motion, zero actions; not the same states as ours"
+NVIDIA GeForce RTX 4090,4096,50,f32,MyoFullBody (MuscleMimic),MuJoCo Warp,fwd,177.12867642000674,"ok: in the timed calls, 509 samples",,"default start, no reference motion, zero actions; not the same states as ours"
+NVIDIA GeForce RTX 4090,8192,50,f32,MyoFullBody (MuscleMimic),MuJoCo Warp,fwd,,no timing,,no timing: Graph creation error with the card's 24 GB in use

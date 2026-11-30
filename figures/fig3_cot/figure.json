@@ -1,0 +1,38 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_cot_main.py",
+   "args": [],
+   "outputs": [
+    "fig_cot.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  },
+  {
+   "script": "make_fig_strobe_scene.py",
+   "args": [],
+   "outputs": [
+    "fig_strobe_walk.png",
+    "fig_strobe_run.png"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  }
+ ],
+ "inputs": {
+  "data/cot/cot_all_points.csv": "2503f2b56219d0fb44f05cbd4fbec1674957fcb4617bee09993430da556cc668",
+  "data/renders/strobe_scene_v2_1124/SHA256SUMS": "73689225d2f5315107ed27354e5a9034a8b86f13aa7294cbc8f4df3a4ebb67cf",
+  "data/renders/strobe_scene_v2_1124/fig4_alt_walk_sprint.csv": "e97b98d82b983405b2a2376b5d2b3337b79e7d0c1554a61dd1ef4496d0453228",
+  "data/renders/strobe_scene_v2_1124/fig4_alt_walk_sprint.png": "e2aa260f604bc08f339286a31ddd57319c5f2c0f56812e2fc83cdda827741456",
+  "data/renders/strobe_scene_v2_1124/run6_extra0p50_notext.csv": "68f46cc4e93e4c3b72f8f002ee292e2f125a593d6c663d8922e1761b260467ca",
+  "data/renders/strobe_scene_v2_1124/run6_extra0p50_notext.png": "5c82a19fb774042ef3f9e560f6ec36d2a776ac8d690ccb25925fbba3e0feb9c5",
+  "data/renders/strobe_scene_v2_1124/walk6_extra0p55_notext.csv": "a3f3c46db734489cec05742678952b3eafddd467f907ec7baec6ac0e84fbb9b5",
+  "data/renders/strobe_scene_v2_1124/walk6_extra0p55_notext.png": "6223711cedcdd52f52eb2c308e4dbf141c15cff93e8bb9ca49dec6bf35577402"
+ },
+ "pending": {}
+}

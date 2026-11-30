@@ -1,0 +1,2 @@
+run,strides,speed_m_s,cadence_steps_min,stride_m,toe_off_pct,eval_mode,cot_F_strides,flight_every_stride
+run_r17_bolt_s1,140,7.020,280.6,3.001,24.56,mean,,8/8

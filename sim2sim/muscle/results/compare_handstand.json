@@ -1,0 +1,116 @@
+{
+ "policy": "handstand_ep3528",
+ "group": "specialist",
+ "checkpoint_sha256": "0751f91650970c9c9bd76bb66f040a4bee9a7b774877a558c634a695ebb06e7d",
+ "clip": "KIT_200_Handstand01_poses",
+ "clip_seconds": 6.22,
+ "code_rule": {
+  "mujoco": {
+   "norm_return": 0.8389,
+   "completes": true
+  },
+  "diffneusim": {
+   "norm_return": 0.8289,
+   "completes": true
+  }
+ },
+ "mujoco_states": "handstand_ep3528_mujoco.npz",
+ "diffneusim_record_sha256": "53f2bfd1dd5562d17f7caea32028fdb5d27858424ad1558145b8f04d97e71b68",
+ "frames": 621,
+ "seconds": 6.21,
+ "root_mm": {
+  "mean": 19.276588100570326,
+  "max": 54.21745476569504,
+  "t_max_s": 4.21,
+  "end": 48.72704272899403
+ },
+ "hinge_deg": {
+  "mean": 0.2600507094822653,
+  "max": 10.367935272706188,
+  "t_max_s": 3.9,
+  "mean_at_end": 0.09817386277747824
+ },
+ "inverted": {
+  "frames": 173,
+  "t_first_s": 2.11,
+  "t_last_s": 3.83,
+  "root_mm_mean": 7.1821065421952195,
+  "root_mm_max": 27.15789985521083,
+  "hinge_deg_mean": 0.20172139982941573
+ },
+ "activation_abs": {
+  "mean": 0.00980777323401551,
+  "max": 0.647736894065094
+ },
+ "lce_rel": {
+  "mean": 0.0016204654647460597,
+  "max": 0.4055992605310989
+ },
+ "by_half_second": [
+  {
+   "t": 0.5,
+   "root_mm_max": 0.05070576585596823,
+   "hinge_deg_mean": 0.0006334965662592897
+  },
+  {
+   "t": 1.0,
+   "root_mm_max": 0.19997108062438024,
+   "hinge_deg_mean": 0.0024702609419594472
+  },
+  {
+   "t": 1.5,
+   "root_mm_max": 0.4047876667441188,
+   "hinge_deg_mean": 0.006369518235502364
+  },
+  {
+   "t": 2.0,
+   "root_mm_max": 0.7633749221029338,
+   "hinge_deg_mean": 0.007055853869993044
+  },
+  {
+   "t": 2.5,
+   "root_mm_max": 1.5020843940076718,
+   "hinge_deg_mean": 0.06551748679842757
+  },
+  {
+   "t": 3.0,
+   "root_mm_max": 3.2083547380791497,
+   "hinge_deg_mean": 0.1130520408599642
+  },
+  {
+   "t": 3.5,
+   "root_mm_max": 13.807646165855138,
+   "hinge_deg_mean": 0.18777287125016334
+  },
+  {
+   "t": 4.0,
+   "root_mm_max": 32.416934995344825,
+   "hinge_deg_mean": 0.7980864435015111
+  },
+  {
+   "t": 4.5,
+   "root_mm_max": 54.21745476569504,
+   "hinge_deg_mean": 1.1432839577932834
+  },
+  {
+   "t": 5.0,
+   "root_mm_max": 53.028755866758125,
+   "hinge_deg_mean": 0.4518192061612184
+  },
+  {
+   "t": 5.5,
+   "root_mm_max": 42.92787632527562,
+   "hinge_deg_mean": 0.268269998033919
+  },
+  {
+   "t": 6.0,
+   "root_mm_max": 47.43628693374467,
+   "hinge_deg_mean": 0.1461047825898515
+  },
+  {
+   "t": 6.5,
+   "root_mm_max": 48.72704272899403,
+   "hinge_deg_mean": 0.0937949884944808
+  }
+ ]
+}

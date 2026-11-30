@@ -1,0 +1,50 @@
+{
+ "r7_elastic": {
+  "policy": {
+   "rise_m": 0.338,
+   "at_s": 1.44,
+   "flights": [
+    [
+     1.25,
+     0.44
+    ]
+   ],
+   "flight_total_s": 0.44
+  },
+  "reference": {
+   "rise_m": 0.341,
+   "at_s": 1.44,
+   "flights": [
+    [
+     1.24,
+     0.46
+    ]
+   ],
+   "flight_total_s": 0.46
+  }
+ },
+ "r7_rigid": {
+  "policy": {
+   "rise_m": 0.296,
+   "at_s": 1.43,
+   "flights": [
+    [
+     1.25,
+     0.42
+    ]
+   ],
+   "flight_total_s": 0.42
+  },
+  "reference": {
+   "rise_m": 0.341,
+   "at_s": 1.44,
+   "flights": [
+    [
+     1.24,
+     0.46
+    ]
+   ],
+   "flight_total_s": 0.46
+  }
+ }
+}

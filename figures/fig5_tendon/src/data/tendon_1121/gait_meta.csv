@@ -1,0 +1,5 @@
+run,strides,speed_m_s,cadence_steps_min,toe_off_pct
+walk_elastic,53,1.217,116.9,60.9
+walk_rigid,48,1.229,102.6,58.65
+sprint_elastic,131,6.303,261.8,28.72
+sprint_rigid,116,4.898,264.0,35.51

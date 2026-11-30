@@ -1,0 +1,23 @@
+{
+ "jobs": [
+  {
+   "script": "reduce_strips.py",
+   "args": [],
+   "outputs": [
+    "kick_strip.png",
+    "hand_strip.png",
+    "walk_strip.png"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  }
+ ],
+ "inputs": {
+  "data/renders_full/hand_strip.png": "ad1fbe1e14563a31c2e08df2c6db64f0df81883c8d68b835d7ab175dff2fd44f",
+  "data/renders_full/kick_strip.png": "29b6c3dbf6903692075726a37043bc877922f9f593a286d446c6724d37ff1cfc",
+  "data/renders_full/walk_strip.png": "72a6bd11968bd1bdde6f427aa3e65f38b0bb0e18eb64f51e026e1d5dc4eb6576"
+ },
+ "pending": {}
+}

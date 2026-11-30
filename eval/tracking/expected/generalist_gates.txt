@@ -1,0 +1,12 @@
+s2 G0 PASS: across_seeds, 3 summaries, 324 per-clip rows equal
+s2 s0: G1 108 clips, 31 of 60832 steps differ, max 5.6e-17 rad; G2 max 6.04e-07 m; G3 PASS (site FK - JSON 3.38e-09 m on table2)
+s2 s1: G1 108 clips, 23 of 60832 steps differ, max 5.6e-17 rad; G2 max 5.07e-07 m; G3 PASS (site FK - JSON 3.55e-09 m on table2)
+s2 s2: G1 108 clips, 27 of 60832 steps differ, max 5.6e-17 rad; G2 max 5.77e-07 m; G3 PASS (site FK - JSON 3.43e-09 m on table2)
+s3 G0 PASS: across_seeds, 3 summaries, 324 per-clip rows equal
+s3 s0: G1 108 clips, 31 of 60832 steps differ, max 5.6e-17 rad; G2 max 6.74e-07 m; G3 PASS (site FK - JSON 3.32e-09 m on table2)
+s3 s1: G1 108 clips, 33 of 60832 steps differ, max 5.6e-17 rad; G2 max 6.06e-07 m; G3 PASS (site FK - JSON 3.15e-09 m on table2)
+s3 s2: G1 108 clips, 25 of 60832 steps differ, max 5.6e-17 rad; G2 max 6.84e-07 m; G3 PASS (site FK - JSON 3.25e-09 m on table2)
+s4 G0 PASS: across_seeds, 3 summaries, 324 per-clip rows equal
+s4 s0: G1 108 clips, 41 of 60832 steps differ, max 5.6e-17 rad; G2 max 5.87e-07 m; G3 PASS (site FK - JSON 3.17e-09 m on table2)
+s4 s1: G1 108 clips, 26 of 60832 steps differ, max 5.6e-17 rad; G2 max 5.41e-07 m; G3 PASS (site FK - JSON 3.06e-09 m on table2)
+s4 s2: G1 108 clips, 28 of 60832 steps differ, max 5.6e-17 rad; G2 max 4.83e-07 m; G3 PASS (site FK - JSON 3.07e-09 m on table2)

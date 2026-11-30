@@ -1,0 +1,40 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_predwalk_ton.py",
+   "args": [
+    "--run"
+   ],
+   "outputs": [
+    "fig_predrun_ton.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   },
+   "external": [
+    "data/predrun/fukuchi2017_run_4p5_hka.npz"
+   ]
+  }
+ ],
+ "inputs": {
+  "../fig_strobe_run.png": "a8ba2f2abc6787dc6463601d1f4c183ddd187cc50cc02b600fd65dde5a1256fc",
+  "data/predrun/run_gated_v5p0.csv": "06bce96bf329fb091ef533abd92163e8026623cbf0f1828b704ca18e42b59a6c",
+  "data/predrun/run_meta.csv": "43d1067617c04f2ce60dbe126122825fe7225137d53d93343c3a09141e4df271",
+  "data/predrun/run_r17_bolt_s1.csv": "f1512afa17196164bfed90ff4dd12045b7853e6d92f1dc967d73a764583e8566",
+  "data/predrun/run_r17_bolt_s1_meta.csv": "27cf702c38e7fd6821ad4670516b617caf60625e45272e6d6ff877e579d4306e",
+  "data/speeds/run_v2p92.csv": "e15df1b7ae29f239fdd9703cc6d351cd924fead7a152beabca5c19ed2517b46c",
+  "data/speeds/run_v3p97.csv": "bed00c30f5731863db61babdc295eb1055a999b72cae1c10a78e14e7c1c22e67",
+  "data/speeds/speeds_meta.csv": "8f5508e97300cc58a3f46137ed2ef55e91a9bc4fd2aaf5ab979d029a689bc936"
+ },
+ "pending": {},
+ "external": {
+  "data/predrun/fukuchi2017_run_4p5_hka.npz": {
+   "sha256": "0608b9d16ac55bcaf1e79b7cf8a71877e361ff88e0b4de345d5ee0487581766e",
+   "bytes": 12730,
+   "source": "Fukuchi, Fukuchi and Duarte (2017), PeerJ 5:e3298",
+   "what": "human running at 4.5 m/s: hip, knee and ankle angles over the gait cycle, from the article's public dataset",
+   "get": "the dataset published with the article, resampled to a 0 to 100 % gait cycle"
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_imitation_scene_1127.py",
+   "args": [],
+   "outputs": [
+    "fig_imitation_scene.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  },
+  {
+   "script": "make_fig_curves_1121.py",
+   "args": [
+    "--letter",
+    "b"
+   ],
+   "outputs": [
+    "fig_curves_1121.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  },
+  {
+   "script": "make_fig_success.py",
+   "args": [
+    "--letter",
+    "c"
+   ],
+   "outputs": [
+    "fig_success.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  },
+  {
+   "script": "make_fig_specialists_scene.py",
+   "args": [],
+   "outputs": [
+    "fig_specialists_scene.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  }
+ ],
+ "inputs": {
+  "data/curves_1121/heldout_return_geyer.csv": "af371864bd9d732df359e498b64fffca6a676dfc805613b751a40ddd0ef2a116",
+  "data/curves_1121/heldout_return_vs_trainer_minutes.csv": "0b157ced62795cbeec3308ba8858e00822bea5ed3097fde9a3058b6ed3a85e80",
+  "data/curves_1121/musclemimic_reported_success.csv": "34ebde3ed1ebbe965581af20f40c8e5962ad3b7ca5617c4279749165b57888aa",
+  "data/curves_1121/success_rate_checkpoints.csv": "3c8f181ffed1deb85ffa83fb1c2ea4e7dc1d458e40d725f8974879a982f46436",
+  "data/imitation_oneclip/oneclip_scratch_1123.csv": "1c2205f02f4d7d721d4a6ae38d029d936fe524aec1168a86a82a62b5826f2592",
+  "data/renders/gallery_1121/onespace_1124/SHA256SUMS": "9d5daf5f159237bf8891e3c8239eb30c79bb176ebbfd9c6ce788867501f803d9",
+  "data/renders/gallery_1121/onespace_1124/fig2b_label_anchors_dyn2.csv": "5dbbb4b3a10a50beca78049fc2404de76308dd3fe83955f72e8152630878a69e",
+  "data/renders/gallery_1121/onespace_1124/fig2b_specialists_dyn2.png": "c669c19e718bcf5c1903db9cc591c35b6838bfc2044de4a2408800e812a1baa5",
+  "data/renders/gallery_1121/onespace_1127/SHA256SUMS": "12839049173b1df0bc4affe7e2839ee5906aa864f8388a3d13914c491652b80e",
+  "data/renders/gallery_1121/onespace_1127/fig2a_imitation_dyn.png": "8cd50ce6aa097ed0d38e1bfb82ca2626e9994d17460b2027569c43a851dcbfa6",
+  "data/renders/gallery_1121/onespace_1127/fig2a_label_anchors_dyn.csv": "be1ece059b3c25fdc4b868ed6f9af75f7dbe7e89eb0cfb23602ccc1ce212b160"
+ },
+ "pending": {}
+}

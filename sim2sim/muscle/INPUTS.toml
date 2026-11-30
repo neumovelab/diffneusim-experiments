@@ -1,0 +1,381 @@
+# Every input of sim2sim/muscle, by sha256. `path` is relative to the inputs root (DIFFNEUSIM_INPUTS, default
+# sim2sim/muscle/inputs/).
+# `python inputs.py link DIR...` fills the root from any folders that hold the files; `python inputs.py check` verifies it.
+# No file here is in git, and none is distributed with this release; the comparison's results are in results/.
+
+[r14]
+what = "R14: training_configs/imitation_kit/imitation_kit_r14_s2.toml, the Millard KIT generalist, policy ep1320 EMA"
+checkpoint = { path = "r14/ep1320_ema.pt", sha256 = "143fa9f81d11e4e63fb29947457b99c59b587be4e154949437e9bd5382ee2565", bytes = 47176103 }
+score = { path = "r14/score_ep1320_ema.json", sha256 = "d02659661dc4937c6e54f55d9086b6dc06644f82a4b92ba117db565b1fdb6ea5", bytes = 19273 }  # DiffNeuSim's held-out score of the checkpoint
+record_walkrun = { path = "r14/walkrun_r14_ep1320_rec.npz", sha256 = "ddfd9097922a9e369dc6dd26f46fd5c53cdedb24720e34f29db10b3d822b797a", bytes = 680270 }  # DiffNeuSim's rollout on KIT_348_walking_run02 (q, a)
+resolved_env = { path = "r14/t.resolved_env.txt", sha256 = "1cd4ce8e15ea91fa860f9d3066f51133f012301dfc3ad0ecd7c6e4ce305bd863", bytes = 1098 }
+
+[body]
+what = "M356C-SRC, the body R14 trained on, by role: law, body file, keyframe, floor geoms, muscle case. Paths to be filled from models/MANIFEST.toml; sha256 stay valid through renames"
+law = { path = "body/e0_14x_soft_law_a944653edd642082_mmfloor_rampsb3l_n6t12.json", sha256 = "730b6b5cfb62f2b9fd543ee83ac17fcce9b383102a6f763a4f9851fe12ef4aa7", bytes = 158968 }
+body_file = { path = "body/fullbody_contact_spinecoupled_fusedhand_ball_lspine_girdle_millard_stickspin_wrapvia_mtp60k25_trunkfix_toepair_n1_src.dnmodel", sha256 = "bd676ebdd473873e88ddecb002764d4522978ef2a335b1b474db80dcb24dd3c7", bytes = 595053 }  # the shipped M356C-SRC body file, byte for byte
+keyframe = { path = "body/fullbody_contact_spinecoupled_fusedhand_ball_lspine_girdle_millard_stickspin_wrapvia_mtp60k25_trunkfix_toepair_n1_src_qk.txt", sha256 = "b85b81a6f78ed31f4d9423c959be8ce768f9cf44aba680c27c5a7a39483a677a", bytes = 91 }
+floor_geoms = { path = "body/mm_floor_geoms.json", sha256 = "7e3f5f8793b5daf3c30be0f5b4534148be3796674534cd2128219c6b49ba9718", bytes = 29605 }
+case_json = { path = "body/millard_m0_src356/case.json", sha256 = "94befb28c3570cafdf60a28ca420c48cbf8ee74f18f6224dc4dd2af8e6fe55b0", bytes = 5944 }
+case_bin = { path = "body/millard_m0_src356/case.bin", sha256 = "3e81bfb92f062a9d13de3022baf381d3afc1cf5dafc841ec375a828eb8c29d7f", bytes = 90580744 }
+
+[rollouts]
+what = "DiffNeuSim's own deterministic rollouts of R14 ep1320 EMA (q, qd, a, lce per 10 ms; last row = the env's auto-reset state), the DiffNeuSim side of the state comparison and of the video records"
+KIT_291_walking03_poses = { path = "rollouts/KIT_291_walking03_poses_ep1320_ema_rec.npz", sha256 = "9b70a7584b214d9360b6d5eef650c2f7276160dbae7710355dd48025194939ec", bytes = 2484728 }
+KIT_8_WalkInClockwiseCircle03_poses = { path = "rollouts/KIT_8_WalkInClockwiseCircle03_poses_ep1320_ema_rec.npz", sha256 = "67901106a83e852cdf827b3c2d2a5cfc4cdae261d79aee30b6cf18c5154e974d", bytes = 2558428 }
+KIT_10_RightTurn05_poses = { path = "rollouts/KIT_10_RightTurn05_poses_ep1320_ema_rec.npz", sha256 = "dd584252c92cbed2aa39e967c07abad438a770d6ac3cc3eb77254c62dc01c6e8", bytes = 2086078 }
+kick360_ep7620 = { path = "rollouts/kick360_ep7620_ema_rec_lce.npz", sha256 = "d187abe690c957f8f64046bf868f4207b99534205b60dd1940f1d2ec6ab1def1", bytes = 2354078 }
+handstand_ep3528 = { path = "rollouts/handstand_ep3528_ema_rec_lce.npz", sha256 = "53f2bfd1dd5562d17f7caea32028fdb5d27858424ad1558145b8f04d97e71b68", bytes = 2086078 }
+
+[heldout]
+what = "the 108 held-out KIT clips of R14 (its training run's held-out list)"
+
+[heldout.clips]
+KIT_10_LeftTurn09_poses = { path = "heldout/KIT_10_LeftTurn09_poses.npz", sha256 = "c0c3d010defd14a184e9723d4febde5d85b99c177d76277a09b723a8d0ab5cbe", bytes = 239037 }
+KIT_10_RightTurn05_poses = { path = "heldout/KIT_10_RightTurn05_poses.npz", sha256 = "45cb098bcb5b86109a38d2d18c6a5ce78fafe8f059b1d56597499ba009dc8b19", bytes = 327967 }
+KIT_10_RightTurn09_poses = { path = "heldout/KIT_10_RightTurn09_poses.npz", sha256 = "658f95bff1aef9c51b3156fb63e678c087ac0411b91732831cd70df073da6354", bytes = 280679 }
+KIT_10_RightTurn10_poses = { path = "heldout/KIT_10_RightTurn10_poses.npz", sha256 = "14520163398f6c141670dcb6a46c698fd684b032d0237b7b691645459331dcb3", bytes = 283249 }
+KIT_10_WalkInClockwiseCircle02_poses = { path = "heldout/KIT_10_WalkInClockwiseCircle02_poses.npz", sha256 = "4320e25df56ba9951c75c55b603cd3b9542ed7785ba19b8f6faef9488d9fb4a9", bytes = 348623 }
+KIT_10_WalkInCounterClockwiseCircle07_poses = { path = "heldout/KIT_10_WalkInCounterClockwiseCircle07_poses.npz", sha256 = "4a408cf6113e78e26977fb5f6935182b6c088a19efc3c37f80281d1f8c6174c7", bytes = 334801 }
+KIT_11_LeftTurn03_poses = { path = "heldout/KIT_11_LeftTurn03_poses.npz", sha256 = "06b7a828f850d255661ddce5be97fff6aba7bdb81990987d6292f0c9992629f2", bytes = 310997 }
+KIT_11_RightTurn08_poses = { path = "heldout/KIT_11_RightTurn08_poses.npz", sha256 = "64850650af318ff82ce7faa21bacd471f65fd8187bcb0ac1b1a46515071444ac", bytes = 286333 }
+KIT_11_RightTurn10_poses = { path = "heldout/KIT_11_RightTurn10_poses.npz", sha256 = "71f9e2a120a5eabd25545d088b8ba6b027ff15fe1b7de36bd90d13db1e2831f8", bytes = 262689 }
+KIT_11_WalkingStraightForwards07_poses = { path = "heldout/KIT_11_WalkingStraightForwards07_poses.npz", sha256 = "5a1bc5517527845675dfef652befdf515a67c83bbed0ba1f07310c5069c84d93", bytes = 253035 }
+KIT_11_WalkingStraightForwards09_poses = { path = "heldout/KIT_11_WalkingStraightForwards09_poses.npz", sha256 = "746efb0f7ad66168a1d3cea9930d53c9c779d26534d36123c58237de911f7488", bytes = 227335 }
+KIT_12_WalkingStraightBackwards04_poses = { path = "heldout/KIT_12_WalkingStraightBackwards04_poses.npz", sha256 = "78a73bb40da0028d8c154bceff49e2fd08aa6e3f9de52c151739fa69e9ee6de1", bytes = 318321 }
+KIT_12_WalkingStraightForwards01_1_poses = { path = "heldout/KIT_12_WalkingStraightForwards01_1_poses.npz", sha256 = "c35be481c796ad0d9984e2595b8329c03a1905ecb118b356961d980cc1ceceb4", bytes = 209361 }
+KIT_12_WalkingStraightForwards04_1_poses = { path = "heldout/KIT_12_WalkingStraightForwards04_1_poses.npz", sha256 = "406a1678105e9206da68b2a7c254a87fcaffc1617c65859830e07b0af15bbb94", bytes = 182633 }
+KIT_167_turn_right09_poses = { path = "heldout/KIT_167_turn_right09_poses.npz", sha256 = "159b7fad56657e854f5114db3ff7bdf7d96752362b5f469d72ca5e9fde3a91f6", bytes = 300227 }
+KIT_167_walking_medium06_poses = { path = "heldout/KIT_167_walking_medium06_poses.npz", sha256 = "3136f8e290e4bd4a5d69692ba7c65bf7fab9e820b10d1aabe745bbf357396d58", bytes = 256569 }
+KIT_167_walking_run06_poses = { path = "heldout/KIT_167_walking_run06_poses.npz", sha256 = "d3af994c2af9c625167deeb453c051647373efea422ceca01ffab434d6f29138", bytes = 228789 }
+KIT_167_walking_run09_poses = { path = "heldout/KIT_167_walking_run09_poses.npz", sha256 = "c91e22fd0d7b1f9734ad917ec8ab9d1972f836d0181e775a0fb37b519fe37dc1", bytes = 280189 }
+KIT_167_walking_run10_poses = { path = "heldout/KIT_167_walking_run10_poses.npz", sha256 = "3ce0f0e6800a647c563214b2c468a71485c6ca1fde6a4bb4f87338ac3bd367d6", bytes = 256031 }
+KIT_167_walking_slow07_poses = { path = "heldout/KIT_167_walking_slow07_poses.npz", sha256 = "6e3d491e0d691e60480e2709b8d53236e67ed4c1069507f003bcaa836a99fb2d", bytes = 389165 }
+KIT_183_turn_left05_poses = { path = "heldout/KIT_183_turn_left05_poses.npz", sha256 = "f53512e743f72faa28094c1c44fd25bd489e7e333e26475566bd0d04b4622e85", bytes = 263211 }
+KIT_183_turn_right09_poses = { path = "heldout/KIT_183_turn_right09_poses.npz", sha256 = "b5fea3980741537b47f8218ecfb2bbc71591571af489b20681f85389aec6a313", bytes = 307937 }
+KIT_183_walking_fast03_poses = { path = "heldout/KIT_183_walking_fast03_poses.npz", sha256 = "90a5792f9f202acf980638f1321f1b84bb1a0e9cbddba30613312d5dadd659b4", bytes = 282253 }
+KIT_183_walking_fast04_poses = { path = "heldout/KIT_183_walking_fast04_poses.npz", sha256 = "f8bd93908e322288dd886ec8f01b9a8bc76054723f20e6d466b1461b93327034", bytes = 261693 }
+KIT_183_walking_fast09_poses = { path = "heldout/KIT_183_walking_fast09_poses.npz", sha256 = "fbbe6f72fd25f2e794c6e8987c20748ab30d068531cb4930f3e71a96e9c03e3a", bytes = 250385 }
+KIT_183_walking_medium03_poses = { path = "heldout/KIT_183_walking_medium03_poses.npz", sha256 = "a34442d625648700567f031280352107f7b66a9a2ad0c6ad0f0a7ab8b1495cc5", bytes = 244233 }
+KIT_183_walking_slow03_poses = { path = "heldout/KIT_183_walking_slow03_poses.npz", sha256 = "b667cabbf664723ab819ae18338cbe94daefc3e748916f8accb6a943ce080564", bytes = 376315 }
+KIT_205_walking_medium04_poses = { path = "heldout/KIT_205_walking_medium04_poses.npz", sha256 = "5f8440527e61d4a06399d6b2f8f8bc67ea99854ac201c23d7d808c5349995b67", bytes = 221103 }
+KIT_205_walking_run04_poses = { path = "heldout/KIT_205_walking_run04_poses.npz", sha256 = "7b07f4dc6d9345c886b153581d0fc01ac8bee391fbfc0e72b2fec39948ab024b", bytes = 182529 }
+KIT_291_walking03_poses = { path = "heldout/KIT_291_walking03_poses.npz", sha256 = "943a0ae8163c09d2918d034884b35ba690024008e2ff7b93ebb931ddd8dae421", bytes = 388611 }
+KIT_314_turn_left09_poses = { path = "heldout/KIT_314_turn_left09_poses.npz", sha256 = "2faad7823a0d1096f9dd400f0c10aafcc35951673371d854a7f43ce5e07d92e1", bytes = 232371 }
+KIT_314_walking_fast03_poses = { path = "heldout/KIT_314_walking_fast03_poses.npz", sha256 = "8f65d47746fa490f276200d1c9997d02cf78959869da525c7c47251e31c1b6d2", bytes = 302299 }
+KIT_314_walking_run04_poses = { path = "heldout/KIT_314_walking_run04_poses.npz", sha256 = "81f0dd6dc9eebc1b417d0cbad8efb359a676f697330d1c8726d2f15db241ad2b", bytes = 202061 }
+KIT_314_walking_slow05_poses = { path = "heldout/KIT_314_walking_slow05_poses.npz", sha256 = "2091c762f79217611ec8b38debd6197e59b730ac9b126fd0006845680b525053", bytes = 376829 }
+KIT_314_walking_slow08_poses = { path = "heldout/KIT_314_walking_slow08_poses.npz", sha256 = "c6423d3eb59a1b50a7c4a70c211e8c5efa65ce2e7c6e6b0abe322fb5f86cd6d9", bytes = 303841 }
+KIT_314_walking_slow09_poses = { path = "heldout/KIT_314_walking_slow09_poses.npz", sha256 = "53ea40979fb646caa7665c7ec3de4e80e7a7d8e28121f1981c8074b9852d453f", bytes = 370661 }
+KIT_317_turn_left03_poses = { path = "heldout/KIT_317_turn_left03_poses.npz", sha256 = "58eee32e7179a0bcd116b75e9f140764560d9250ba9a19d835496ca86ec2283a", bytes = 270407 }
+KIT_317_turn_right05_poses = { path = "heldout/KIT_317_turn_right05_poses.npz", sha256 = "1c50b58bc044bd27569c030a33996e9acb1f9c05dec65ed9559aeb08105d8c21", bytes = 248827 }
+KIT_317_turn_right09_poses = { path = "heldout/KIT_317_turn_right09_poses.npz", sha256 = "24ac8966dc535b9dfb0d6e1c90d66596d6dca52131f1db32a1b0f6faaa92697d", bytes = 295601 }
+KIT_317_walking_fast02_poses = { path = "heldout/KIT_317_walking_fast02_poses.npz", sha256 = "1cc30258d824fc3a989b4f6efb78e404da12bd8ff88506c44aa278a389e77b50", bytes = 255011 }
+KIT_317_walking_fast10_poses = { path = "heldout/KIT_317_walking_fast10_poses.npz", sha256 = "4ce40b2bea11d6f2513b18d41a784add4304733f978c47fb3073145eed85566b", bytes = 249871 }
+KIT_317_walking_medium08_poses = { path = "heldout/KIT_317_walking_medium08_poses.npz", sha256 = "e57bac19b87f99a062862f84a86aefa650ef7f544cca77af5d092ba5fc5f7741", bytes = 242177 }
+KIT_317_walking_run06_poses = { path = "heldout/KIT_317_walking_run06_poses.npz", sha256 = "57120d93cf3c0458528bc88b9a9b90eb3683ea08c243ecd5d1fdcd05df703f39", bytes = 179445 }
+KIT_348_turn_right02_poses = { path = "heldout/KIT_348_turn_right02_poses.npz", sha256 = "f06c8e52a240bfc2a9bb15c3be76f0f0b448f9be6057b2d3cad8263346c11953", bytes = 369617 }
+KIT_348_turn_right03_poses = { path = "heldout/KIT_348_turn_right03_poses.npz", sha256 = "3a9307e7acdb4057ab0e635482928e0a661326e13c5951412062439ce50e65bf", bytes = 325413 }
+KIT_348_walking_run02_poses = { path = "heldout/KIT_348_walking_run02_poses.npz", sha256 = "d8b9dc65b10b45454a23b9e92cbb030b826bfef991875472c7294326942ca150", bytes = 228275 }
+KIT_348_walking_run06_poses = { path = "heldout/KIT_348_walking_run06_poses.npz", sha256 = "351c3b50e689a992a5356cf13152d60600fb406281abc0403394d78324f098b1", bytes = 223135 }
+KIT_348_walking_run07_poses = { path = "heldout/KIT_348_walking_run07_poses.npz", sha256 = "f7306c91efc47f4a2e9581058bf300e62d7d7dffb1b3ae760f4ee19d48f5f02d", bytes = 237527 }
+KIT_359_turn_right02_poses = { path = "heldout/KIT_359_turn_right02_poses.npz", sha256 = "db06d0614ed9aad0f9539ad3d83d76c8f65beea80ea86259146014d6f6280177", bytes = 295601 }
+KIT_359_turn_right04_poses = { path = "heldout/KIT_359_turn_right04_poses.npz", sha256 = "edc045bfb29ed048e6097d12ed8dd048f0a5ef6becb21e6998ff80f4645b3ac1", bytes = 330553 }
+KIT_3_turn_right08_poses = { path = "heldout/KIT_3_turn_right08_poses.npz", sha256 = "745920ad001df995400294374e5997d00eedbf67ac7c933c82a5fe0558d9c9f5", bytes = 249839 }
+KIT_3_walk_with_left_support06_FrqONi5_poses = { path = "heldout/KIT_3_walk_with_left_support06_FrqONi5_poses.npz", sha256 = "b3fc775f8818186b5167d71ad93183e39f306b7dfbf98c49031a1f49d60dbe48", bytes = 396489 }
+KIT_3_walk_with_left_support06_poses = { path = "heldout/KIT_3_walk_with_left_support06_poses.npz", sha256 = "16bf3043c105e2fb9ec176fd27a785e001be9517d36a2a9d561b29021653b295", bytes = 396425 }
+KIT_3_walk_with_support04_poses = { path = "heldout/KIT_3_walk_with_support04_poses.npz", sha256 = "52f3111f26d236269cd167b2062ca4122f21fe8811b5d3b2ed53efeca623fcd4", bytes = 351153 }
+KIT_3_walking_forward_4steps_right_poses = { path = "heldout/KIT_3_walking_forward_4steps_right_poses.npz", sha256 = "8107534223a4975046960c3480d60878d97fb055fc88344849a804f2c7752cd4", bytes = 313703 }
+KIT_3_walking_medium01_poses = { path = "heldout/KIT_3_walking_medium01_poses.npz", sha256 = "3c8c18e2e154849bebaf1ef9e884b3aef670ddda6514fa3cd6d5363ff9301d11", bytes = 168145 }
+KIT_3_walking_run04_poses = { path = "heldout/KIT_3_walking_run04_poses.npz", sha256 = "fefaba9584d84028e44f50df20d4ef3b30adc79b84c5d3a7259609c8bd27209e", bytes = 213867 }
+KIT_3_walking_slow07_poses = { path = "heldout/KIT_3_walking_slow07_poses.npz", sha256 = "2251fd08d1e1a6ceb50efd99fa0a657b829eb7f0449badb961b9e168fc308428", bytes = 337235 }
+KIT_424_turn_left02_poses = { path = "heldout/KIT_424_turn_left02_poses.npz", sha256 = "b8fb73f4fe4b52d398b0ae82ca4bcff039c0132fa1637f9a621298e962728045", bytes = 256529 }
+KIT_424_turn_left04_poses = { path = "heldout/KIT_424_turn_left04_poses.npz", sha256 = "52a8192554cced8c32a37d04b2e9ebd3a3f2fcee0963f34b05fad6ce4632b824", bytes = 331059 }
+KIT_424_turn_right04_poses = { path = "heldout/KIT_424_turn_right04_poses.npz", sha256 = "2ba25b8da23a7fe93d65ebc8198ab2d8339533f0391f966e8b7e49f87710a120", bytes = 297657 }
+KIT_424_walking_fast07_poses = { path = "heldout/KIT_424_walking_fast07_poses.npz", sha256 = "7e79718b402afa4e148398deb8a3c0f1cd6ad42286444158665dbc85c1be4798", bytes = 223657 }
+KIT_424_walking_run02_poses = { path = "heldout/KIT_424_walking_run02_poses.npz", sha256 = "43aa063babb7f26f4cbdb867232e62bf281dadb5890dea6beec4b1c3e33f0b96", bytes = 168651 }
+KIT_424_walking_slow01_poses = { path = "heldout/KIT_424_walking_slow01_poses.npz", sha256 = "f27d66484de022933474e560f2bc828e882f054744ef6bcbbbc32e6fc44e29be", bytes = 445191 }
+KIT_424_walking_slow05_poses = { path = "heldout/KIT_424_walking_slow05_poses.npz", sha256 = "23a1a324550a73cfb6d7fb12fdefc8cb28504afa66966c9ef36775aa0bbc52c4", bytes = 437995 }
+KIT_424_walking_slow08_poses = { path = "heldout/KIT_424_walking_slow08_poses.npz", sha256 = "6a778f888db9bbef786a7c2f7c6303aad34cd51850be62722a154f2a1af371c6", bytes = 445705 }
+KIT_425_turn_left01_poses = { path = "heldout/KIT_425_turn_left01_poses.npz", sha256 = "0715257eb17a8cd5c5f762a5c369909d8863f05b5e0fba99a5a20c1800c4e415", bytes = 294051 }
+KIT_425_turn_left03_poses = { path = "heldout/KIT_425_turn_left03_poses.npz", sha256 = "6cad896a9f76a3cb5f290d859527586afab08637eb55bb49d0bc761ffb13be21", bytes = 302275 }
+KIT_425_turn_right02_poses = { path = "heldout/KIT_425_turn_right02_poses.npz", sha256 = "db7a7521ad99e0f61675056fc287b107674999c5c5dad089477be4c3633286a4", bytes = 317703 }
+KIT_425_walking_07_poses = { path = "heldout/KIT_425_walking_07_poses.npz", sha256 = "c6db8ab9fb996c91b0ef615cb7cf82a26cae626b807eda691f48f5c8d02ad7df", bytes = 313575 }
+KIT_425_walking_fast06_poses = { path = "heldout/KIT_425_walking_fast06_poses.npz", sha256 = "9a24a4f756e83a358e71843ea6b1e5a2ba485bc8e919a1cd11d3dd4a4de20834", bytes = 220059 }
+KIT_425_walking_medium01_poses = { path = "heldout/KIT_425_walking_medium01_poses.npz", sha256 = "5003fe1003a510547fced17f356224e39892e1bd3f358675a888f3980d63afcc", bytes = 245775 }
+KIT_4_RightTurn06_poses = { path = "heldout/KIT_4_RightTurn06_poses.npz", sha256 = "399e06a27ecf648a3ff9053435d231d63a21843c3a7cdfe47769c656e7b48ff3", bytes = 248289 }
+KIT_4_RightTurn07_poses = { path = "heldout/KIT_4_RightTurn07_poses.npz", sha256 = "5ed2e2527c1978df61a656eacc6f1ffd80b92923f62baf5eac898853338d2245", bytes = 268849 }
+KIT_4_WalkInClockwiseCircle01_poses = { path = "heldout/KIT_4_WalkInClockwiseCircle01_poses.npz", sha256 = "87d21b3b252a8742a02b53422e2ec72ce5efc510489d29cf54e79bcd633b3498", bytes = 330111 }
+KIT_4_WalkInClockwiseCircle05_poses = { path = "heldout/KIT_4_WalkInClockwiseCircle05_poses.npz", sha256 = "71e5fcefad31e4e3d9355c5704d68c4f540ee48f1ccc989c6c7db83afdb3faa6", bytes = 402585 }
+KIT_4_WalkInClockwiseCircle08_poses = { path = "heldout/KIT_4_WalkInClockwiseCircle08_poses.npz", sha256 = "05a2002bffb29345bd104b3988263152305f7e1651e5dd8aedb60652845302e3", bytes = 430855 }
+KIT_4_WalkInCounterClockwiseCircle04_poses = { path = "heldout/KIT_4_WalkInCounterClockwiseCircle04_poses.npz", sha256 = "3cd394b0475070aa44b84095dec9a57052885b476ccb6e5ccb72f322709bd73a", bytes = 439649 }
+KIT_4_WalkInCounterClockwiseCircle08_poses = { path = "heldout/KIT_4_WalkInCounterClockwiseCircle08_poses.npz", sha256 = "e6cbaed1aae1527063f413e176dcd2db3689a79a4385692e5a0aa160f2cc1ad8", bytes = 446845 }
+KIT_4_WalkingStraightBackwards05_poses = { path = "heldout/KIT_4_WalkingStraightBackwards05_poses.npz", sha256 = "de19e0ce4bfe3dff3f8e31db2f873e744257589b51f60a56652f29a3036e9069", bytes = 284389 }
+KIT_4_WalkingStraightForward02_poses = { path = "heldout/KIT_4_WalkingStraightForward02_poses.npz", sha256 = "3bf434425ad9ef58fe542591bcbbb5cc6067c33d7185f40a87497ba4ce37a418", bytes = 277691 }
+KIT_4_WalkingStraightForward06_poses = { path = "heldout/KIT_4_WalkingStraightForward06_poses.npz", sha256 = "cc5ded3d99efdcd369ef1b81ee70cff849822e809179ea92a2bb11ae7feaf435", bytes = 321381 }
+KIT_513_turn_left09_poses = { path = "heldout/KIT_513_turn_left09_poses.npz", sha256 = "fc903f3ed6f74d618c44254f5b61bdcba52c94fe238b9afec6ab87416cd6ffe5", bytes = 288397 }
+KIT_675_walk_with_handrail_beam_right03_poses = { path = "heldout/KIT_675_walk_with_handrail_beam_right03_poses.npz", sha256 = "cdfbd9627ad9bd8811d50bbe31488ca7b386f1227df1f9fb52e90cc0a9d4f142", bytes = 280847 }
+KIT_6_LeftTurn08_1_poses = { path = "heldout/KIT_6_LeftTurn08_1_poses.npz", sha256 = "412a908d948209baaeb9c4de54701604437f3bb7e3c8dc8528e3bc0908c6fdde", bytes = 273997 }
+KIT_6_RightTurn10_1_poses = { path = "heldout/KIT_6_RightTurn10_1_poses.npz", sha256 = "cf6817f16ffa5101236edb9079181c99ac2db0b6074d60de713dea05e5c15ec1", bytes = 271949 }
+KIT_6_WalkInClockwiseCircle01_1_poses = { path = "heldout/KIT_6_WalkInClockwiseCircle01_1_poses.npz", sha256 = "962c371e6ba7f32e47ece259506c7c79a9fa5214fbe53eb238a55382fcc34aa1", bytes = 367649 }
+KIT_6_WalkInClockwiseCircle06_1_poses = { path = "heldout/KIT_6_WalkInClockwiseCircle06_1_poses.npz", sha256 = "4226a345a10f78adb54225d6180d7ad92a6928f26015d25c5125fafd516c60b4", bytes = 382555 }
+KIT_6_WalkInClockwiseCircle07_1_poses = { path = "heldout/KIT_6_WalkInClockwiseCircle07_1_poses.npz", sha256 = "87f57763874ec7e07135c9d754ecec9570f8bd65540434cab1084a40a3a50b48", bytes = 373817 }
+KIT_6_WalkingStraightBackwards02_poses = { path = "heldout/KIT_6_WalkingStraightBackwards02_poses.npz", sha256 = "0706a976c2d1b0a7ca0ce5973df30cb9e3794924bd0ceec020d1d8a13393e122", bytes = 261259 }
+KIT_6_WalkingStraightBackwards09_poses = { path = "heldout/KIT_6_WalkingStraightBackwards09_poses.npz", sha256 = "63371668a40da69197f65404b01c017405437e48b87bdf13140a09ca7fb95613", bytes = 266913 }
+KIT_7_LeftTurn03_poses = { path = "heldout/KIT_7_LeftTurn03_poses.npz", sha256 = "a8503f8664f2988705c8a22a43147484813569095afde69f2c1228f7847b6d30", bytes = 280149 }
+KIT_7_RightTurn03_poses = { path = "heldout/KIT_7_RightTurn03_poses.npz", sha256 = "411f056b14b9ae856981f105185b23b07eb318d14fe1fcc03332117ad992ffde", bytes = 290951 }
+KIT_7_RightTurn08_poses = { path = "heldout/KIT_7_RightTurn08_poses.npz", sha256 = "526820e75e1229652ae1a12ff9eb3ba7e4ee3bc1a37e37542aaa811780f57813", bytes = 295063 }
+KIT_7_WalkInClockwiseCircle07_poses = { path = "heldout/KIT_7_WalkInClockwiseCircle07_poses.npz", sha256 = "f654b54d9557a7b69fe10d09b3f1d2ee7bb0e8157a74f023dc827aa588d7b11d", bytes = 386137 }
+KIT_7_WalkInCounterClockwiseCircle01_poses = { path = "heldout/KIT_7_WalkInCounterClockwiseCircle01_poses.npz", sha256 = "6127029a9a7fc158130971a51e5bc1dc3a35db913229477865f9c38dc38f958f", bytes = 390305 }
+KIT_7_WalkInCounterClockwiseCircle03_poses = { path = "heldout/KIT_7_WalkInCounterClockwiseCircle03_poses.npz", sha256 = "af0512d7402862a3a71d7117c0ad005eee208425927fe1a747a39f7e01aaba44", bytes = 376427 }
+KIT_7_WalkingStraightForwards09_poses = { path = "heldout/KIT_7_WalkingStraightForwards09_poses.npz", sha256 = "6261d1cedc9b9bc46aa219dabcd21c1691a9cdc3515b4aaf3cb44df38057bde4", bytes = 275643 }
+KIT_8_RightTurn08_poses = { path = "heldout/KIT_8_RightTurn08_poses.npz", sha256 = "b20a3226e5c919c96998d5cb887b13b5536a86ba39b5c54feb29c015e3380649", bytes = 264223 }
+KIT_8_WalkInClockwiseCircle03_poses = { path = "heldout/KIT_8_WalkInClockwiseCircle03_poses.npz", sha256 = "7950c06a7d297d32b8a37ba62c49b3954e1c69cf143879c9ff84e379aec8e625", bytes = 400015 }
+KIT_8_WalkingStraightBackwards09_poses = { path = "heldout/KIT_8_WalkingStraightBackwards09_poses.npz", sha256 = "8cda23b87248c8908379a6fe12216b6d6bdd630778c970514c389eea8074fff8", bytes = 322939 }
+KIT_8_WalkingStraightForwards09_poses = { path = "heldout/KIT_8_WalkingStraightForwards09_poses.npz", sha256 = "4b34d0013c38ecdb5229725b90809a7e48c2d731b3d94242f244bb407c3a1e20", bytes = 333211 }
+KIT_9_LeftTurn02_poses = { path = "heldout/KIT_9_LeftTurn02_poses.npz", sha256 = "dbc26d55c400836c5327d0c3de77dd7d76300c7b04be056b918ebf5416339f1c", bytes = 283747 }
+KIT_9_LeftTurn03_poses = { path = "heldout/KIT_9_LeftTurn03_poses.npz", sha256 = "90c04ac05188686ad4f9218369ada0f4e3e852038d6932a144339b0ddd30672a", bytes = 258047 }
+KIT_9_RightTurn03_poses = { path = "heldout/KIT_9_RightTurn03_poses.npz", sha256 = "cbde26501ccf298490f678e970d082bc81043cc5f16dda6894cf783b4c186676", bytes = 290437 }
+KIT_9_WalkInClockwiseCircle09_poses = { path = "heldout/KIT_9_WalkInClockwiseCircle09_poses.npz", sha256 = "1b0fa5dbfaf5807af17238147e44d7e5fb48a88bb569aea60f94c18c817cb0cd", bytes = 406697 }
+KIT_9_turn_left03_poses = { path = "heldout/KIT_9_turn_left03_poses.npz", sha256 = "3f4f91b91f2ca8e2fe001fefb383a4c6abfbc3f0716ffefe489387abed531bce", bytes = 253943 }
+KIT_9_walking_medium05_poses = { path = "heldout/KIT_9_walking_medium05_poses.npz", sha256 = "031e7e015c974b081071c8cd3f75e55343f349f633926da28f26e9d94afc99d7", bytes = 239591 }
+
+[single.dance_ep0305]
+group = "specialist"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/dance_ep0305/fullbody_sapo_ep0305_ema.pt", sha256 = "65bb18af8819973358f39563093063a822955801b5b6218d3ee4295842df1496", bytes = 10695493 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_dance_jumpinplace_poses.npz", sha256 = "9705778e37f3eedc33a014b45fce8370019c9cb5425e948c1c0c7e4736f945d8", bytes = 410937 }
+record = { path = "single/dance_ep0305/fullbody_sapo_ep0305_ema_rec.npz", sha256 = "f079f6e4e89eb875fa8243367e0e425ef1cf1ae616a566ef2fd0347e0dafd4fb", bytes = 1394078 }
+
+[single.pickup_ep0488]
+group = "specialist"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/pickup_ep0488/fullbody_sapo_ep0488_ema.pt", sha256 = "7a7774537e3bb1778db8902ee781c52c93931619391ecb3b92ab1da533531f77", bytes = 10695493 }
+clip = { path = "clips/pickup_clip.npz", sha256 = "569c9cb3a0483cd41062492ea317279d0a8cad334a1f20732fe494dde2eff6dc", bytes = 245959 }
+record = { path = "single/pickup_ep0488/fullbody_sapo_ep0488_ema_rec.npz", sha256 = "baa7b5e79b07daa9b56249d07a4a4491cb1b6d07d8a2877cfde3e04aa35ddf77", bytes = 823340 }
+
+[single.handstand_ep3528]
+group = "specialist"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/handstand_ep3528/fullbody_sapo_ep3528_ema.pt", sha256 = "0751f91650970c9c9bd76bb66f040a4bee9a7b774877a558c634a695ebb06e7d", bytes = 10695493 }
+clip = { path = "clips/KIT_200_Handstand01_poses.npz", sha256 = "ca627f5a4d66bfe3777b8f982eddafcffb69a51f921d755a2db731910247d485", bytes = 327975 }
+record = { path = "single/handstand_ep3528/fullbody_sapo_ep3528_ema_rec.npz", sha256 = "507738e558a4811d2357544722ce23ef25ed36e1c8ecfd10b2d5af038ab4753d", bytes = 1107820 }
+
+[single.kick360_ep7620]
+group = "specialist"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/kick360_ep7620/fullbody_sapo_ep7620_ema.pt", sha256 = "7f9eaa4d415203663fdfc4972765db4a1bfb836038b13d0fe17453e2deafb0a3", bytes = 10695493 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_airkick_jumpingtwist360_poses.npz", sha256 = "ae6cdb6d04c0241fe12e4bac44f20cfec10f35e26b1f2d872e3199ba732081cb", bytes = 368837 }
+record = { path = "single/kick360_ep7620/fullbody_sapo_ep7620_ema_rec.npz", sha256 = "6f6db05a6edbf44b9103a0373630823717b4711799da5330de5c772cae19b3bb", bytes = 1250060 }
+
+[single.jump_r7elastic_ep1050]
+group = "specialist"
+e0_term_mm = false
+checkpoint_kind = "reported"
+checkpoint = { path = "single/jump_r7elastic_ep1050/fullbody_sapo_ep1050_ema.pt", sha256 = "845ae4f61565c10b8bd70859bc5a4b5ca2db39bc70628c6ae02af230ad6a80b2", bytes = 10695493 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_jumpinplace_push_poses.npz", sha256 = "628e7b4334ab19c49dab79cc2274a2979a7f96e42b3292e3e448805a1a232270", bytes = 310699 }
+record = { path = "single/jump_r7elastic_ep1050/fullbody_sapo_ep1050_ema_rec.npz", sha256 = "0314460fa4edeeec12407dcb2a54dd9287ed29b51077214c919c07fb4c0842fd", bytes = 1049146 }
+
+[single.scratch_KIT_205_walking_run03]
+group = "fig2a"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_KIT_205_walking_run03/fullbody_sapo_ep0315_ema.pt", sha256 = "8a96fabd02bdc4a3b5d9cf6b5bb00f4a782e60d513f27b11dbb68964e8653e50", bytes = 10695621 }
+clip = { path = "clips/KIT_205_walking_run03_poses.npz", sha256 = "64660caa0042682fea5ba1a1a1eb3ba158ddb5519dbaecb509e628eef38f65a0", bytes = 271451 }
+record = { path = "single/scratch_KIT_205_walking_run03/imit_KIT_205_walking_run03_ema_rec.npz", sha256 = "f6fe6236e43f139a9edf390c4d272898c384fada54e69d4f4ed4540d48bd81f0", bytes = 914018 }
+
+[single.scratch_jumpinplace_push]
+group = "fig2a"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_jumpinplace_push/fullbody_sapo_ep0186_ema.pt", sha256 = "a53763d032c1c5b59144c30bca43e97e601f3c698be9269a95e81b8b38d93496", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_jumpinplace_push_poses.npz", sha256 = "628e7b4334ab19c49dab79cc2274a2979a7f96e42b3292e3e448805a1a232270", bytes = 310699 }
+record = { path = "single/scratch_jumpinplace_push/imit_jumpinplace_push_ema_rec.npz", sha256 = "b5a8cc06ac652553165ef06a18d6eafa5d18ca9aed7e6742e6ec04c8ed4cfa39", bytes = 1049146 }
+
+[single.scratch_punchboxing_jumpinplace]
+group = "fig2a"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_punchboxing_jumpinplace/fullbody_sapo_ep0117_ema.pt", sha256 = "f66c9a7b6071fd248ad66d3ec6299e4dccdf90e51ab3f1607afe5d735f0e0b10", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_punchboxing_jumpinplace_poses.npz", sha256 = "0e7f4ea391f34aec9d11230c85780a7f98238c69ffb0cd8f0111e980651caa7e", bytes = 311269 }
+record = { path = "single/scratch_punchboxing_jumpinplace/imit_punchboxing_jumpinplace_ema_rec.npz", sha256 = "23ac89e52444dc5dafbaf2bc8a3c05525a1ec59abeb26d90951b48cc828b0eb3", bytes = 1050924 }
+
+[single.scratch_crouchwalk_turntwist180]
+group = "fig2a"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_crouchwalk_turntwist180/fullbody_sapo_ep0511_ema.pt", sha256 = "a52b3eb6dbaed7c803542a06ad755fee22efac433cf9a6820eca37bb183adb9e", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_crouchwalk_turntwist180_poses.npz", sha256 = "70c40ff5b7ce11347e854006e7996c0b19947b6b146e78ccc07acad6c41a8fe1", bytes = 508645 }
+record = { path = "single/scratch_crouchwalk_turntwist180/imit_crouchwalk_turntwist180_ema_rec.npz", sha256 = "52ef4b3728014a9ac49a6a68c99815c32919e59e1fa46bcee28bceadaf7d9de5", bytes = 1733676 }
+
+[single.scratch_walksideways_running]
+group = "fig2a"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_walksideways_running/fullbody_sapo_ep0584_ema.pt", sha256 = "5a8ba37b904b96ba81960da4496df5a1b256a561a9f2732465421eecfdbeada1", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_walksideways_running_poses.npz", sha256 = "893603db8ee41c5348de8151a029154493e658442a1466766d3a067f4264deab", bytes = 380635 }
+record = { path = "single/scratch_walksideways_running/imit_walksideways_running_ema_rec.npz", sha256 = "fd5f0809c5a9a9601407bb4a9896eccb1d95dc92630fe2d692cfcd46c3696fb0", bytes = 1290954 }
+
+[single.scratch_KIT_3_wave_both01]
+group = "fig2a"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_KIT_3_wave_both01/fullbody_sapo_ep0196_ema.pt", sha256 = "c6396cfd72770e71e9746fb1d7a5e89a01b4be0bb85c96a5df9ab3172afb5b31", bytes = 10695621 }
+clip = { path = "clips/KIT_3_wave_both01_poses.npz", sha256 = "2b49c1f254e2c7119674a60e70dc43278ff21f1ddb25e5048496fdf1fd8954b5", bytes = 210767 }
+record = { path = "single/scratch_KIT_3_wave_both01/imit_KIT_3_wave_both01_ema_rec.npz", sha256 = "e2cf80e8316f0699abe33a5571d2623efa82d96f22e882f18be9090432bdbd22", bytes = 704214 }
+
+[single.imt_01_KIT_8_WalkingStraightForwards09]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_01_KIT_8_WalkingStraightForwards09/fullbody_sapo_ep0223_ema.pt", sha256 = "b599e879222fee32a8c13543e7b91415ba42989188f67954757d9e7ccc9ce974", bytes = 10695621 }
+clip = { path = "heldout/KIT_8_WalkingStraightForwards09_poses.npz", sha256 = "4b34d0013c38ecdb5229725b90809a7e48c2d731b3d94242f244bb407c3a1e20", bytes = 333211 }
+record = { path = "single/imt_01_KIT_8_WalkingStraightForwards09/fullbody_sapo_ep0223_ema_rec.npz", sha256 = "c25def9cf3b4a82e3bbef9622b2b8c73431c2e3ea22b036618669c49b8e69f8e", bytes = 225752 }
+
+[single.imt_02_KIT_11_WalkingStraightForwards02]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_02_KIT_11_WalkingStraightForwards02/fullbody_sapo_ep0289_ema.pt", sha256 = "0ab757f97bd11c6454ea2fd1e902747346408c80baf399c0f31e46cd39d2c879", bytes = 10695621 }
+clip = { path = "clips/KIT_11_WalkingStraightForwards02_poses.npz", sha256 = "6d13ca835d6d2df33e967eae384cd00a3402b12f27df9e80ce9e05aa1b35c0a8", bytes = 283361 }
+record = { path = "single/imt_02_KIT_11_WalkingStraightForwards02/fullbody_sapo_ep0289_ema_rec.npz", sha256 = "c12892252ecb8523295e52375aff79ba3a88364e811cf7f12934a2bd420e18fb", bytes = 191060 }
+
+[single.imt_03_KIT_9_walking_run01]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_03_KIT_9_walking_run01/fullbody_sapo_ep0314_ema.pt", sha256 = "d132460d0dd690675140d57bf410ebafcd7ceb3f4a25a96e634fc8bea6f0ab9d", bytes = 10695621 }
+clip = { path = "clips/KIT_9_walking_run01_poses.npz", sha256 = "2465a69a34a3b528db7d36fd65c856505a93ca0126fa6064f24e00cb7425c1c1", bytes = 252417 }
+record = { path = "single/imt_03_KIT_9_walking_run01/fullbody_sapo_ep0314_ema_rec.npz", sha256 = "b633e3d0b383a6e8cc5841bcf6c1c0c51048ad95d9c908dba81e1743d94bd0f5", bytes = 170174 }
+
+[single.imt_04_KIT_205_walking_run03]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_KIT_205_walking_run03/fullbody_sapo_ep0315_ema.pt", sha256 = "8a96fabd02bdc4a3b5d9cf6b5bb00f4a782e60d513f27b11dbb68964e8653e50", bytes = 10695621 }
+clip = { path = "clips/KIT_205_walking_run03_poses.npz", sha256 = "64660caa0042682fea5ba1a1a1eb3ba158ddb5519dbaecb509e628eef38f65a0", bytes = 271451 }
+record = { path = "single/imt_04_KIT_205_walking_run03/fullbody_sapo_ep0315_ema_rec.npz", sha256 = "b2d10826622fefdb44eae577dd05e75271ab9bd6664046f71a881643d384a9a2", bytes = 183272 }
+
+[single.imt_05_KIT_348_turn_right09]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_05_KIT_348_turn_right09/fullbody_sapo_ep0382_ema.pt", sha256 = "7310adbc65ec54aecf43ac88db49cba2fc4be8803a85057037eb80b46ea3493e", bytes = 10695621 }
+clip = { path = "clips/KIT_348_turn_right09_poses.npz", sha256 = "f08500f1d3f44562517ada49612711f2da485aa5cdf716b74b9376a69fb0c07a", bytes = 344431 }
+record = { path = "single/imt_05_KIT_348_turn_right09/fullbody_sapo_ep0382_ema_rec.npz", sha256 = "52b8c0d1eab04ae22f9fd31be51cc25face74e937d4db6c7cc3de1c81d2ac225", bytes = 233540 }
+
+[single.imt_06_KIT_424_turn_left06]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_06_KIT_424_turn_left06/fullbody_sapo_ep0450_ema.pt", sha256 = "20f56e10fa52eecbfd6ccf1d904519dd6ae9327c5ad5b87374890585d3dc610d", bytes = 10695621 }
+clip = { path = "clips/KIT_424_turn_left06_poses.npz", sha256 = "bbcac0a1ce6777964243bc3bd9b8e560dbf8fb1dfa925993f2b6e4e4aac4c1a9", bytes = 373207 }
+record = { path = "single/imt_06_KIT_424_turn_left06/fullbody_sapo_ep0450_ema_rec.npz", sha256 = "6139f68dfe61ec1fd063275d6d0b56e0aaf965a436c82e227df376c84d7850a2", bytes = 253010 }
+
+[single.imt_07_Transitions_mocap_mazen_c3d_jumpingtwist_stand]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "last_scored"
+checkpoint = { path = "single/imt_07_Transitions_mocap_mazen_c3d_jumpingtwist_stand/fullbody_sapo_ep1417_ema.pt", sha256 = "6f396efaf9f8bb526688c3f27ccc7c07201de68a82675dbd9623251735230bbc", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_jumpingtwist_stand_poses.npz", sha256 = "d9c01ec39acd8cacab153f4d65d8e64f749a2727f72292ef8cfcfc73b2b869bb", bytes = 258287 }
+record = { path = "single/imt_07_Transitions_mocap_mazen_c3d_jumpingtwist_stand/fullbody_sapo_ep1417_ema_rec.npz", sha256 = "266718511c5ac18c850ee7df6dd8dde7bb0f9728578290cd2b7e607cfb144cd3", bytes = 174068 }
+
+[single.imt_08_Transitions_mocap_mazen_c3d_jumpinplace_push]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_jumpinplace_push/fullbody_sapo_ep0186_ema.pt", sha256 = "a53763d032c1c5b59144c30bca43e97e601f3c698be9269a95e81b8b38d93496", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_jumpinplace_push_poses.npz", sha256 = "628e7b4334ab19c49dab79cc2274a2979a7f96e42b3292e3e448805a1a232270", bytes = 310699 }
+record = { path = "single/imt_08_Transitions_mocap_mazen_c3d_jumpinplace_push/fullbody_sapo_ep0186_ema_rec.npz", sha256 = "b17fd91231e50ca4572dc19d7ffc4f692892bc93df7b8f9cd74e8b9b1ba3ca32", bytes = 210176 }
+
+[single.imt_09_Transitions_mocap_mazen_c3d_airkick_turntwist180]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "last_scored"
+checkpoint = { path = "single/imt_09_Transitions_mocap_mazen_c3d_airkick_turntwist180/fullbody_sapo_ep0582_ema.pt", sha256 = "2a7289c954cdd01af8597d66adc4727dcef9c0f8a43ca1b94792dea9053add0e", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_airkick_turntwist180_poses.npz", sha256 = "1e245d234ce6bb6007cd105b4874639a58fb2b797f4c0a1fda63f801f8008c3f", bytes = 415073 }
+record = { path = "single/imt_09_Transitions_mocap_mazen_c3d_airkick_turntwist180/fullbody_sapo_ep0582_ema_rec.npz", sha256 = "f29e741dc11d90e201eab0f21f55ce25e7d93f76fe4583d11e09650ada517017", bytes = 282038 }
+
+[single.imt_11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_punchboxing_jumpinplace/fullbody_sapo_ep0117_ema.pt", sha256 = "f66c9a7b6071fd248ad66d3ec6299e4dccdf90e51ab3f1607afe5d735f0e0b10", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_punchboxing_jumpinplace_poses.npz", sha256 = "0e7f4ea391f34aec9d11230c85780a7f98238c69ffb0cd8f0111e980651caa7e", bytes = 311269 }
+record = { path = "single/imt_11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace/fullbody_sapo_ep0117_ema_rec.npz", sha256 = "32e2f33773a734ee61a446f7c9f23fd9264ba9024f8b72405b1c92cfd8e7db04", bytes = 210530 }
+
+[single.imt_13_Transitions_mocap_mazen_c3d_dance_turntwist180]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "last_scored"
+checkpoint = { path = "single/imt_13_Transitions_mocap_mazen_c3d_dance_turntwist180/fullbody_sapo_ep0886_ema.pt", sha256 = "e881b331a0074e84fc5474203115455d1b11e303ec94daa1b704e33e2fcaaa2a", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_dance_turntwist180_poses.npz", sha256 = "8b878725e6d23b3a740504eb340bf796148ccca1029d8a6519120b8ffb4e7647", bytes = 414029 }
+record = { path = "single/imt_13_Transitions_mocap_mazen_c3d_dance_turntwist180/fullbody_sapo_ep0886_ema_rec.npz", sha256 = "3da8441b1e4ede894063c79ff5ef13ba2b37d65ee166276e06dbc7b0a45534ed", bytes = 281330 }
+
+[single.imt_15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_crouchwalk_turntwist180/fullbody_sapo_ep0511_ema.pt", sha256 = "a52b3eb6dbaed7c803542a06ad755fee22efac433cf9a6820eca37bb183adb9e", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_crouchwalk_turntwist180_poses.npz", sha256 = "70c40ff5b7ce11347e854006e7996c0b19947b6b146e78ccc07acad6c41a8fe1", bytes = 508645 }
+record = { path = "single/imt_15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180/fullbody_sapo_ep0511_ema_rec.npz", sha256 = "a74adacda9ccacd5ce37ff590a2ffc219e89b26f17b2e69589913ed7b8b8052e", bytes = 346466 }
+
+[single.imt_17_Transitions_mocap_mazen_c3d_walksideways_running]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/scratch_walksideways_running/fullbody_sapo_ep0584_ema.pt", sha256 = "5a8ba37b904b96ba81960da4496df5a1b256a561a9f2732465421eecfdbeada1", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_walksideways_running_poses.npz", sha256 = "893603db8ee41c5348de8151a029154493e658442a1466766d3a067f4264deab", bytes = 380635 }
+record = { path = "single/imt_17_Transitions_mocap_mazen_c3d_walksideways_running/fullbody_sapo_ep0584_ema_rec.npz", sha256 = "4db9c25d0e4113ee37eca55fd9733f55c241e8e0397b86eec9b2556da0635ed1", bytes = 258320 }
+
+[single.imt_19_Transitions_mocap_mazen_c3d_sit_jumpinplace]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "last_scored"
+checkpoint = { path = "single/imt_19_Transitions_mocap_mazen_c3d_sit_jumpinplace/fullbody_sapo_ep0886_ema.pt", sha256 = "df34cc86c89c343ff502db98bea3b951ea79170b84f1659e458147c5dbb9771c", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_sit_jumpinplace_poses.npz", sha256 = "677c94c946ccd68d2633f8fa2e3200d31d37706108903b51c11ebc91a04fecbf", bytes = 416061 }
+record = { path = "single/imt_19_Transitions_mocap_mazen_c3d_sit_jumpinplace/fullbody_sapo_ep0886_ema_rec.npz", sha256 = "62877edaa7dea6180f2fd92178ba1d8bdd4ff7ce0f07c089673da75db020df03", bytes = 282746 }
+
+[single.imt_21_dance_jumpinplace]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_21_dance_jumpinplace/fullbody_sapo_ep0222_ema.pt", sha256 = "6cac9a29a011b9894d0e4092ff5bf168b468212121cdd783979a5b948d1b56b4", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_dance_jumpinplace_poses.npz", sha256 = "9705778e37f3eedc33a014b45fce8370019c9cb5425e948c1c0c7e4736f945d8", bytes = 410937 }
+record = { path = "single/imt_21_dance_jumpinplace/fullbody_sapo_ep0222_ema_rec.npz", sha256 = "b5f7d0bfd88d0a15e7fcd8e9c8288a714fb2245f315984986223bd71e27e84e8", bytes = 278852 }
+
+[single.imt_22_pickup_clip]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_22_pickup_clip/fullbody_sapo_ep0384_ema.pt", sha256 = "f66a107234dab0960e96f35a832b641abe28720e779839a763d8ea19d96e09ee", bytes = 10695621 }
+clip = { path = "clips/pickup_clip.npz", sha256 = "569c9cb3a0483cd41062492ea317279d0a8cad334a1f20732fe494dde2eff6dc", bytes = 245959 }
+record = { path = "single/imt_22_pickup_clip/fullbody_sapo_ep0384_ema_rec.npz", sha256 = "040be708060245c64eb37dfa71f24bfd56b4dad5f91598f3e64999bfba701189", bytes = 165218 }
+
+[single.imt_23_KIT_200_Handstand01]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "last_scored"
+checkpoint = { path = "single/imt_23_KIT_200_Handstand01/fullbody_sapo_ep2745_ema.pt", sha256 = "ba8eb175514a4319e5111b01b731159733aed40721e5afa3f7f25e88c5560614", bytes = 10695621 }
+clip = { path = "clips/KIT_200_Handstand01_poses.npz", sha256 = "ca627f5a4d66bfe3777b8f982eddafcffb69a51f921d755a2db731910247d485", bytes = 327975 }
+record = { path = "single/imt_23_KIT_200_Handstand01/fullbody_sapo_ep2745_ema_rec.npz", sha256 = "42a1bc0f954a74104051a1efcbbcf7b37c7b5e4f69f2f16fc08344fbb63a7364", bytes = 221858 }
+
+[single.imt_24_airkick_jumpingtwist360]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "last_scored"
+checkpoint = { path = "single/imt_24_airkick_jumpingtwist360/fullbody_sapo_ep2745_ema.pt", sha256 = "e9fddab0d39267b1b4fe4e9b164f897b621d461ea256db259e2063a3cee0116d", bytes = 10695621 }
+clip = { path = "clips/Transitions_mocap_mazen_c3d_airkick_jumpingtwist360_poses.npz", sha256 = "ae6cdb6d04c0241fe12e4bac44f20cfec10f35e26b1f2d872e3199ba732081cb", bytes = 368837 }
+record = { path = "single/imt_24_airkick_jumpingtwist360/fullbody_sapo_ep2745_ema_rec.npz", sha256 = "11ac2304099fab2d34538e8a4d1747bc953af1ad4c91c3658f25caae9bec8d03", bytes = 250178 }
+
+[single.imt_25_KIT_291_wave01]
+group = "benchmark"
+e0_term_mm = true
+checkpoint_kind = "reported"
+checkpoint = { path = "single/imt_25_KIT_291_wave01/fullbody_sapo_ep0250_ema.pt", sha256 = "416fa6d4118d2eb19ce33c7dee9dd811176d999537e0e2daffdde2b7e40b5440", bytes = 10695621 }
+clip = { path = "clips/KIT_291_wave01_poses.npz", sha256 = "d37c641bade97fa7b9f746f75382e246537b8bff853264221f0f6fb59ff37e05", bytes = 197379 }
+record = { path = "single/imt_25_KIT_291_wave01/fullbody_sapo_ep0250_ema_rec.npz", sha256 = "85d37bb5f3ada8eca349f9833a859a6a7e550f90a2c5a666bb7fb6f2c3cae097", bytes = 132296 }

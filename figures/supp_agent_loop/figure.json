@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_agentloop.py",
+   "args": [],
+   "outputs": [
+    "fig_agentloop.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  }
+ ],
+ "inputs": {
+  "data/agentloop/walk_loop_runs.csv": "0ebbaec890529376e0d19356bb98fbd4c26bc2bc02cf5237832c2caeaae22ea6"
+ },
+ "pending": {}
+}

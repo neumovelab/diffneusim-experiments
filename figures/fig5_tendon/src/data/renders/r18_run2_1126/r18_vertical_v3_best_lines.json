@@ -1,0 +1,18 @@
+{
+ "rigid": {
+  "t": 1.41,
+  "apex_com_z_m": 1.3442,
+  "apex_row_px": 819.7,
+  "stand_com_z_m": 0.9317,
+  "stand_row_px": 1176.3,
+  "rise_m": 0.4126
+ },
+ "elastic": {
+  "t": 1.38,
+  "apex_com_z_m": 1.4641,
+  "apex_row_px": 717.6,
+  "stand_com_z_m": 0.9284,
+  "stand_row_px": 1180.7,
+  "rise_m": 0.5357
+ }
+}

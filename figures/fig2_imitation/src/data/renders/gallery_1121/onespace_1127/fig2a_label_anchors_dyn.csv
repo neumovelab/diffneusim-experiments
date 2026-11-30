@@ -1,0 +1,7 @@
+group,label,n_ghosts,oldest_t,oldest_pelvis_px,newest_t,newest_pelvis_px,label_box_x0,label_box_y0,label_box_x1,label_box_y1,motion,from_scratch_time_s,epoch
+sidrun,"Walk sideways, run",5,0.70,"1237,603",2.50,"2220,611",2312,592,2732,702,"Walk sideways, run",134.9,584
+crouch,"Crouch-walk, turn-twist 180",5,2.64,"1101,446",5.28,"229,598",680,664,1100,774,"Crouch-walk, turn-twist 180",120.0,511
+turnr,Turn right,4,3.10,"2149,417",4.04,"1492,311",1440,64,1860,174,Turn right,90.0,382
+walk,Walk straight,4,3.86,"1811,256",4.52,"2226,289",2016,16,2436,126,Walk straight,59.8,223
+wave,Wave both arms,4,0.90,"1238,281",2.55,"898,243",896,8,1316,118,Wave both arms,59.8,196
+walkrun,Walk to run,4,2.70,"834,310",3.59,"246,400",288,88,708,198,Walk to run,74.8,315

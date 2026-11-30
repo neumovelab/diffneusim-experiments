@@ -1,0 +1,20 @@
+{
+ "r7_elastic_energy": {
+  "body": "M356C-SRC",
+  "lowest_pelvis_s": 0.93,
+  "last_state_before_flight_s": 1.24,
+  "L_start": 1.0828,
+  "L_end": 0.6119,
+  "peak_shortening_over_vmax_substep": 0.4711,
+  "peak_shortening_over_vmax_control_rate": 0.4609
+ },
+ "r7_rigid_energy": {
+  "body": "M356R-SRC",
+  "lowest_pelvis_s": 0.95,
+  "last_state_before_flight_s": 1.24,
+  "L_start": 1.1938,
+  "L_end": 0.6233,
+  "peak_shortening_over_vmax_substep": 0.78,
+  "peak_shortening_over_vmax_control_rate": 0.7493
+ }
+}

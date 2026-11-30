@@ -1,0 +1,5 @@
+group,label,n_ghosts,oldest_t,oldest_pelvis_px,newest_t,newest_pelvis_px,label_box_x0,label_box_y0,label_box_x1,label_box_y1,box_inside_png,body_pixels_in_box,motion
+handstand,Handstand kick-up,6,1.20,"610,861",4.40,"2446,829",824,664,1244,774,True,0,handstand kick-up
+kick,360 jumping kick,6,1.60,"343,684",3.10,"1443,436",1232,120,1652,230,True,0,360 jumping kick
+dance,Dance jump,6,1.50,"1797,387",4.40,"2489,466",2280,152,2700,262,True,0,dance jump
+pickup,Pick-up,6,0.80,"806,429",3.40,"101,466",208,144,628,254,True,0,pick-up

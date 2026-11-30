@@ -1,0 +1,21 @@
+run,law,seed,epoch,trainer_min,success_pct,source
+geyer_s2,geyer,2,840,8.037,86.73,crossing and last epoch of each seed
+geyer_s2,geyer,2,1080,10.318,92.28,crossing and last epoch of each seed
+geyer_s3,geyer,3,840,8.083,87.35,crossing and last epoch of each seed
+geyer_s3,geyer,3,1080,10.368,91.05,crossing and last epoch of each seed
+geyer_s4,geyer,4,780,7.486,89.2,crossing and last epoch of each seed
+geyer_s4,geyer,4,1080,10.342,93.52,crossing and last epoch of each seed
+elastic_s2,millard,2,900,9.764,91.98,crossing and last epoch of each seed
+elastic_s2,millard,2,1080,11.702,91.05,crossing and last epoch of each seed
+elastic_s3,millard,3,900,9.779,88.58,crossing and last epoch of each seed
+elastic_s3,millard,3,1080,11.716,91.98,crossing and last epoch of each seed
+elastic_s4,millard,4,840,9.132,90.43,crossing and last epoch of each seed
+elastic_s4,millard,4,1080,11.722,91.67,crossing and last epoch of each seed
+elastic_long_s2,millard,2,1080,11.664,91.05,continued seed; every scored checkpoint
+elastic_long_s2,millard,2,1200,12.95,90.43,continued seed; every scored checkpoint
+elastic_long_s2,millard,2,1260,13.592,91.05,continued seed; every scored checkpoint
+elastic_long_s2,millard,2,1320,14.237,93.52,continued seed; every scored checkpoint
+elastic_long_s2,millard,2,1440,15.523,95.06,continued seed; every scored checkpoint
+elastic_long_s2,millard,2,1500,16.167,94.75,continued seed; every scored checkpoint
+geyer_s4,geyer,4,960,9.198,91.05,earlier checkpoints of the first passing seed
+geyer_s4,geyer,4,1020,9.771,91.98,earlier checkpoints of the first passing seed

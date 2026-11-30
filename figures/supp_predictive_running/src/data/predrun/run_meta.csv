@@ -1,0 +1,2 @@
+run,strides,speed_m_s,cadence_steps_min,stride_m,toe_off_pct,eval_mode,cot_F_strides,flight_every_stride
+run_gated_v5p0,116,4.860,239.1,2.440,27.86,mean,3.73,8/8

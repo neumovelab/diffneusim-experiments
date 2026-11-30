@@ -1,0 +1,23 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_cot_net.py",
+   "args": [],
+   "outputs": [
+    "fig_cot_net.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  }
+ ],
+ "inputs": {
+  "data/cot/cot_all_025MPa.csv": "741c91f58da4673a8a942773434ed305b9e656e23e0cf35c19ff76a2278f9edc",
+  "data/cot/cot_all_06MPa.csv": "a77e52fbeadb9703f079c5a9cfd6fb2ccbdf12e2bc8c8d577fd95a352a10023e",
+  "data/cot/cot_more_025MPa.csv": "0ba90966ea186c42ccef2be0c435fcfdb2422cfcdf03ea6174435f31e3b36386",
+  "data/cot/cot_more_06MPa.csv": "0ba90966ea186c42ccef2be0c435fcfdb2422cfcdf03ea6174435f31e3b36386",
+  "data/cot/cot_speed_sweep.csv": "635535c693d6cc7c7bd0942c5712ceab7af1159fc08f4f0d306b96505e490f77"
+ },
+ "pending": {}
+}

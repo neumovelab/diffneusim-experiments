@@ -1,0 +1,5 @@
+label,env_steps_billion,success_pct,sd_pct,source
+GMR-Fit retargeting,2.0,77.67,5.13,MuscleMimic Table 3
+Mocap-Body retargeting,2.0,79.94,3.85,MuscleMimic Table 3
+ablation baseline (GPU evaluation),2.0,82.20,8.02,MuscleMimic Table 6
+final model,15.87,92.62,0.01,MuscleMimic Table 2

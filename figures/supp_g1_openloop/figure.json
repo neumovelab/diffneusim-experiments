@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_simsim.py",
+   "args": [],
+   "outputs": [
+    "fig_simsim.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  }
+ ],
+ "inputs": {
+  "data/g1_openloop/series_b.npz": "536006da8db30b933ee2b6d956d72464222a9dae6467ac24764d221b14f8fe7b"
+ },
+ "pending": {}
+}

@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_predwalk_ton.py",
+   "args": [],
+   "outputs": [
+    "fig_predwalk_ton.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   },
+   "external": [
+    "data/predwalk_ton/human_ton2026.npz",
+    "data/predwalk_ton/rmse_five_models.csv"
+   ],
+   "checked_with": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "date": "2026-11-27",
+    "result": "same drawing (every pixel at 200 dpi)"
+   }
+  }
+ ],
+ "inputs": {
+  "data/speeds/speeds_meta.csv": "77684243bf53866fa7119374f20a25216c9c9e3a974a0f0451845267cfa18a29",
+  "data/speeds/walk_v0p67.csv": "137e6276c2e4d9f4a27a5ce5640ab670a586c5a400bde2bcc47368d3b8a94962",
+  "data/speeds/walk_v0p76.csv": "a1ba057fa189a290bad26f2bc871763f5be4c2cd29abdd06b8c40f6d0820bdc7",
+  "data/speeds/walk_v0p86.csv": "76c6cb594b05df2c03c6804ee1154b12badb6a321febd29eabb91afc02df01e2",
+  "data/speeds/walk_v0p97.csv": "daacd5ac3579c90323d65a3200765b6d0c4e4ef261aa1b3481317b5f022369a5",
+  "data/speeds/walk_v1p06.csv": "524f8d6d85886df738c228d2063c68e43caabc11634feee292ff709dfef7c851",
+  "data/speeds/walk_v1p14.csv": "6a0bcefcdd7eab549e317013ec908f26443fa1eb233efbb2acbee59c6b4e00e4",
+  "data/speeds/walk_v1p25.csv": "38c9bbd774a62eb8999008f292cb10234273d767df87a261ee2fc08ccfada7a2",
+  "data/speeds/walk_v1p34.csv": "389cb6850e43a409ecda95e9acc6c0204a0809aa82e143ba382688905f81d933",
+  "data/speeds/walk_v1p44.csv": "b00e7babc950d69768b8ad3fd238d4a89a8ec08ba67842689aada365e8661b06",
+  "data/speeds/walk_v1p54.csv": "068ac711eaaaa5f4022dc732c1378319ce1964bb1b74a7159d5bc01c73aed4c2",
+  "data/speeds/walk_v1p65.csv": "0d72e3f9ff2712ca1a4257c32aaad918300bf45593c0ad7eba7975097015c5e5",
+  "data/tendon_1121/gait_meta.csv": "cc30b4df157919e82266cf72030f59641b7277a4692dd8a4f61cb15712c74468",
+  "data/tendon_1121/walk_elastic.csv": "8b72883089b0a839f599af800778fbdba9a0016dad29bedcbbe41095f0ca44e6"
+ },
+ "pending": {},
+ "external": {
+  "data/predwalk_ton/human_ton2026.npz": {
+   "sha256": "a47a1892d0ce380d388e3b0e20f9086fbcc87d622b94103f4f4817aea872c04a",
+   "bytes": 43284,
+   "source": "Ton and Song (2026), bioRxiv 2026.06.09.731213",
+   "what": "the human reference curves of Ton and Song's walking figure (their Fig. 2): kinematics from Rose and Gamble (2006), joint moments and ground forces from Camargo et al. (2021), muscle activity from Perry and Burnfield (2010), on a 0 to 100 % gait cycle",
+   "get": "the human data files of Ton and Song's Fig. 2, from its authors, resampled to the gait cycle"
+  },
+  "data/predwalk_ton/rmse_five_models.csv": {
+   "sha256": "36482b2a24032d1038d9239bb18e940e28013d51db1f2a67160aa132b3d6b328",
+   "bytes": 3256,
+   "source": "Ton and Song (2026), bioRxiv 2026.06.09.731213",
+   "what": "the RMSE per variable of Ton and Song's four controllers, from the first author's Fig. 2 code and simulation files, and DiffNeuSim's computed with the same code against the same human data",
+   "get": "the first author's Fig. 2 code and data (Ton and Song's RMSE method applied to all five models)"
+  }
+ }
+}

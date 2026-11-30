@@ -1,0 +1,13 @@
+{
+ "n_clips": 20,
+ "n_passed": 14,
+ "mean_s": 77.02,
+ "sd_s": 28.78,
+ "median_s": 74.8,
+ "min_s": 29.8,
+ "max_s": 134.9,
+ "locomotion_n": 6,
+ "locomotion_mean_s": 79.85,
+ "locomotion_min_s": 59.8,
+ "locomotion_max_s": 104.8
+}

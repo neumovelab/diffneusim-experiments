@@ -1,0 +1,119 @@
+DiffNeuSim experiments: the diffneusim_experiments package
+Copyright 2026 The DiffNeuSim Authors
+
+The diffneusim_experiments package is licensed under the Apache License, Version 2.0
+(see LICENSE), EXCEPT the files in section 1, which derive from DiffRL and
+are for non-commercial use only. The full text of every licence named below
+is in LICENSES/ or beside the files it covers.
+
+This package holds no musculoskeletal body, mesh or robot model file. The
+bodies and the Unitree G1 model it runs on ship in the diffneusim package and
+carry the terms of diffneusim's NOTICE (the bodies are non-commercial). The
+repository root's NOTICE covers the rest of the repository (training
+configs, figures, evaluation, sim2sim).
+
+
+1. DiffRL (NVIDIA Source Code License for DiffRL: NON-COMMERCIAL)
+-----------------------------------------------------------------
+
+DiffRL
+  https://github.com/NVlabs/DiffRL
+  Copyright (c) 2022 NVIDIA CORPORATION. All rights reserved.
+  NVIDIA Source Code License for DiffRL
+  Files: diffneusim_experiments/rl/shac_vec.py (the SHAC trainer; its TD-lambda
+  critic target follows DiffRL's algorithms/shac.py line for line) and
+  diffneusim_experiments/rl/sapo_vec.py (SapoVec subclasses it; the same recursion,
+  through mineral's agents/diffrl/shac.py, which carries NVIDIA's header).
+  These two files are made available under that licence, not under the
+  Apache License: they are redistributed only under it, with a complete copy
+  of it, and they may be used or intended for use non-commercially only (its
+  sections 3.1 and 3.3). Each file states this and retains DiffRL's notices.
+  The paper's SAPO runs train with SapoVec, so training with this package uses
+  this code.
+  diffneusim_experiments/rl/nets_shac.py follows DiffRL's network architecture
+  (models/actor.py, models/critic.py, utils/running_mean_std.py) in code of
+  this project's own.
+  Licence text: LICENSES/LicenseRef-NVIDIA-Source-Code-License-DiffRL.txt
+
+
+2. Third-party code
+-------------------
+
+mineral
+  https://github.com/etaoxing/mineral
+  MIT License. Copyright (c) 2024 etaoxing.
+  Files: diffneusim_experiments/rl/nets_shac.py, TanhTransform and SquashedNormal
+  (ported from mineral/nets/distributions.py).
+  Licence text: LICENSES/MIT-mineral.txt
+
+InstantMimic (at commit 947430eeb70df65eab0595585f357b198f510cc5)
+  https://github.com/Scripter36/InstantMimic
+  Apache License, Version 2.0. Copyright 2026 Ikjun Choi, Geonho Leem.
+  Four modules vendored unchanged in
+  diffneusim_experiments/third_party/instantmimic_947430ee/, with its LICENSE,
+  NOTICE and THIRD_PARTY_NOTICES.md beside them; used for the G1 tracking
+  benchmark's task and metrics. They carry:
+  - IsaacGymEnvs (https://github.com/isaac-sim/IsaacGymEnvs), BSD 3-Clause
+    License, Copyright (c) 2018-2023, NVIDIA Corporation: copysign and
+    get_euler_xyz in instantmimic/motion/quaternion.py;
+  - BeyondMimic (https://github.com/HybridRobotics/whole_body_tracking), MIT,
+    Copyright (c) 2024, The Isaac Lab Project Developers: the tracking task in
+    instantmimic/envs/unitree_g1/tasks/beyondmimic_tracking/ follows it.
+  Licence texts: THIRD_PARTY_NOTICES.md in that folder (both, in full).
+
+
+3. Third-party data
+-------------------
+
+MuscleMimic
+  https://github.com/amathislab/musclemimic, and its model release
+  musclemimic-models 1.0.5 (https://github.com/amathislab/musclemimic_models)
+  Apache License, Version 2.0.
+  Files: diffneusim_experiments/data/reference/musclemimic/myofullbody_mimic_sites.json
+  (the 17 mimic sites of MuscleMimic's full-body tracking config,
+  fullbody/conf_fullbody.yaml, on the MyoFullBody model) and
+  diffneusim_experiments/env/mimic_sites_x14.json (the same sites placed on the
+  engine's body tree).
+  diffneusim_experiments/clips/lists/*.txt name motions of MuscleMimic's
+  retargeted dataset (Hugging Face amathislab/musclemimic-retargeted) and its
+  KIT_KINESIS training and testing split, by name only: no motion data.
+  diffneusim_experiments/clips/convert_musclemimic.py reads MyoFullBody's model
+  from an installed musclemimic-models 1.0.5; no MuscleMimic code is copied.
+
+Rajagopal et al. 2016 full-body gait model, with Lai et al. 2017 and
+Uhlrich et al. 2022
+  https://simtk.org/projects/full_body, https://simtk.org/projects/model-high-flex,
+  https://simtk.org/projects/fbmodpassivecal (RajagopalLaiUhlrich2023.osim in
+  opensim-org/opensim-models)
+  MIT. Copyright (c) 2015, 2016 and 2020, Stanford University.
+  Files: diffneusim_experiments/data/muscle_fit/wang_mass_volume_14t_axfixlegs01.json
+  (factors from the models' F_max and l_opt; its "sources" field).
+  Licence texts: LICENSES/MIT-Rajagopal2016-full_body.txt,
+  LICENSES/MIT-Lai2017-model-high-flex.txt,
+  LICENSES/MIT-Uhlrich2022-fbmodpassivecal.txt
+
+SCONE (training start states)
+  The walking start pose (diffneusim_experiments/data/reference/pose3/) is mapped
+  from SCONE's InitStateGait10.zml (https://github.com/tgeijten/scone-core,
+  Apache License, Version 2.0, at a commit after the 2021-03-05 relicensing;
+  the file is byte-identical to the one at the current main branch). A
+  simulation example state, not measured data, kept by the authors as an
+  exception to the rule of shipping no third-party data.
+
+The other data in the package (data/mirror/) are
+this project's own.
+
+
+4. Not shipped
+--------------
+
+The G1 side-kick motion is PBHC's example/motion_data/Side_kick.pkl
+(https://github.com/TeleHuman/PBHC at ffac5cded61fe78b39b051f09ac2ed0f6a1ccea0),
+CC BY-NC 4.0. It is not shipped; sim2sim/g1/get_clip.sh fetches it and makes
+the G1 clip.
+
+The motion-capture clips of the imitation runs (AMASS: KIT, Transitions, ACCAD)
+are not shipped (AMASS licence, and the terms of MuscleMimic's retargeted
+dataset, which forbid redistributing it or files derived from it). Users
+download that dataset themselves and convert it with
+diffneusim_experiments/clips/convert_musclemimic.py (README, Reference clips).

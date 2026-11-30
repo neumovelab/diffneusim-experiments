@@ -1,0 +1,32 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_jumppair.py",
+   "args": [],
+   "outputs": [
+    "fig_jumppair.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   },
+   "external": [
+    "data/tendon_1121/jump_clip_pelvis_z.csv"
+   ]
+  }
+ ],
+ "inputs": {
+  "data/tendon_1121/jump_elastic.csv": "895aaab459e20171f2ec1584e4c2ae301dbceb8e65a83c669c4d2fbec149483d",
+  "data/tendon_1121/jump_rigid.csv": "ca7aa62dde72ca2a22f1a7dcd2b7b46c3a8d52c9a5f115e2556f2512550cb40a"
+ },
+ "pending": {},
+ "external": {
+  "data/tendon_1121/jump_clip_pelvis_z.csv": {
+   "sha256": "b642c7c78ec668a7e57f91795a7458b5bde349e6e54f6a6c20af92de9f733b7b",
+   "bytes": 8199,
+   "source": "the reference clip of the tracked jump (AMASS motion capture), which the repository does not redistribute",
+   "what": "the reference clip's pelvis height at each 10 ms control step of the tracked jump (columns t_s, pelvis_z_clip_m)",
+   "get": "not distributed: derived from AMASS motion capture, whose licence does not allow redistribution"
+  }
+ }
+}

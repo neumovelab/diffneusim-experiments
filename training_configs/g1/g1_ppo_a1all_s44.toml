@@ -1,0 +1,18 @@
+# The G1 side kick trained by InstantMimic's PPO recipe on the soft-contact engine, captured with every speed-up (A1all), seed 44, 2,048 worlds, to InstantMimic's
+# criterion or 300 active seconds (Supplementary Table S9's G1 rows); --refs = the side-kick motion npz. Arguments: the run's own
+# launch line (its job.log); DN_PATH is recorded only (arm_a takes its route from --capture / --all).
+# Typed config (diffneusim-experiments/1), translated from the legacy task file by diffneusim_experiments.config.convert.
+schema = "diffneusim-experiments/1"
+name = "g1_ppo_a1all_s44"
+
+[run]
+trainer = "g1_ppo"  # trainer (task file key)
+path = "paper"  # DN_PATH
+seed = 44  # --seed
+
+[trainer.g1_ppo]
+npz = "{refs}"  # --npz
+out = "{out}"  # --out
+max_active = 300  # --max-active
+capture = true  # --capture
+all = true  # --all

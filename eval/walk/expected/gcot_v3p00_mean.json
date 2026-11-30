@@ -1,0 +1,296 @@
+{
+ "walk": "gcot_v3p00_mean",
+ "records": [
+  {
+   "record": "ema_start0.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.920104122039785,
+   "strikes_second_half": {
+    "r": 11,
+    "l": 10
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.402001682607589,
+   "duty": {
+    "r": 0.372,
+    "l": 0.346
+   },
+   "flight": 0.282,
+   "flight_per_right_stride": [
+    0.2708333333333333,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2708333333333333,
+    0.2857142857142857,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.4826315789473684,
+   "cadence_strides_spm": 248.63685932388222,
+   "speed_strides": 2.920929715681079,
+   "stride_length_mean_m": 1.409732920673447
+  },
+  {
+   "record": "ema_start1.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.919361976873609,
+   "strikes_second_half": {
+    "r": 10,
+    "l": 11
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.4016268848325626,
+   "duty": {
+    "r": 0.344,
+    "l": 0.378
+   },
+   "flight": 0.278,
+   "flight_per_right_stride": [
+    0.2653061224489796,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2708333333333333,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48210526315789476,
+   "cadence_strides_spm": 248.90829694323142,
+   "speed_strides": 2.920001288069844,
+   "stride_length_mean_m": 1.4077479894063039
+  },
+  {
+   "record": "ema_start2.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.9171923344548296,
+   "strikes_second_half": {
+    "r": 11,
+    "l": 10
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.400743929737028,
+   "duty": {
+    "r": 0.376,
+    "l": 0.342
+   },
+   "flight": 0.282,
+   "flight_per_right_stride": [
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48210526315789476,
+   "cadence_strides_spm": 248.90829694323142,
+   "speed_strides": 2.9177085617348872,
+   "stride_length_mean_m": 1.4066426539732404
+  },
+  {
+   "record": "ema_start3.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.918647244959393,
+   "strikes_second_half": {
+    "r": 10,
+    "l": 11
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.4014791577985504,
+   "duty": {
+    "r": 0.344,
+    "l": 0.378
+   },
+   "flight": 0.278,
+   "flight_per_right_stride": [
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2708333333333333,
+    0.2708333333333333,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48210526315789476,
+   "cadence_strides_spm": 248.90829694323142,
+   "speed_strides": 2.919340240881686,
+   "stride_length_mean_m": 1.4074292950776972
+  },
+  {
+   "record": "ema_start4.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.920626527402,
+   "strikes_second_half": {
+    "r": 11,
+    "l": 10
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.402923244512878,
+   "duty": {
+    "r": 0.364,
+    "l": 0.346
+   },
+   "flight": 0.29,
+   "flight_per_right_stride": [
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2708333333333333,
+    0.2857142857142857,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48315789473684206,
+   "cadence_strides_spm": 248.36601307189545,
+   "speed_strides": 2.9214108976194835,
+   "stride_length_mean_m": 1.4115027389550978
+  },
+  {
+   "record": "ema_start5.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.919522630684522,
+   "strikes_second_half": {
+    "r": 11,
+    "l": 10
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.4023363863622618,
+   "duty": {
+    "r": 0.38,
+    "l": 0.344
+   },
+   "flight": 0.276,
+   "flight_per_right_stride": [
+    0.2916666666666667,
+    0.2916666666666667,
+    0.25,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.25,
+    0.2857142857142857,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48210526315789476,
+   "cadence_strides_spm": 248.90829694323142,
+   "speed_strides": 2.920272069785811,
+   "stride_length_mean_m": 1.4078785346967384
+  },
+  {
+   "record": "ema_start6.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.9193669763905974,
+   "strikes_second_half": {
+    "r": 11,
+    "l": 10
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.401703661429152,
+   "duty": {
+    "r": 0.374,
+    "l": 0.346
+   },
+   "flight": 0.28,
+   "flight_per_right_stride": [
+    0.2916666666666667,
+    0.2708333333333333,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.25
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48210526315789476,
+   "cadence_strides_spm": 248.90829694323142,
+   "speed_strides": 2.9202962846033786,
+   "stride_length_mean_m": 1.4078902087877343
+  },
+  {
+   "record": "ema_start7.dnrec",
+   "frames": 1000,
+   "survived": true,
+   "v_fwd_second_half": 2.9173172169049773,
+   "strikes_second_half": {
+    "r": 10,
+    "l": 11
+   },
+   "n_strides": 19,
+   "cadence_spm": 252.0,
+   "stride_m": 1.4008399142824666,
+   "duty": {
+    "r": 0.344,
+    "l": 0.374
+   },
+   "flight": 0.282,
+   "flight_per_right_stride": [
+    0.2916666666666667,
+    0.30612244897959184,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2708333333333333,
+    0.2857142857142857,
+    0.2916666666666667,
+    0.2916666666666667,
+    0.2916666666666667
+   ],
+   "n_whole_strides": 19,
+   "stride_time_mean_s": 0.48210526315789476,
+   "cadence_strides_spm": 248.90829694323142,
+   "speed_strides": 2.9179405247092465,
+   "stride_length_mean_m": 1.4067544845440367
+  }
+ ],
+ "strides": {
+  "n_whole_strides": 152,
+  "n_records": 8,
+  "stride_time_mean_s": 0.4823026315789473,
+  "cadence_strides_spm": 248.80643841222212,
+  "speed_strides": 2.9197380670600417,
+  "cadence_strike_count_spm_median": 252.0
+ },
+ "cell_printed": {
+  "v_fwd_second_half": [
+   2.92,
+   2
+  ]
+ }
+}

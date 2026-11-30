@@ -1,0 +1,91 @@
+# Jump for height (R18), rigid tendons, draw 2 on M356R-SRC: a fine-tune from the R7 rigid ep1050 EMA slim (--init), 256 worlds x H128, seed 4, 100 frozen + 500 actor epochs, stop at epoch 2,730; the apex reward (E0_APEX, scale 510.9776221029192) in place of tracking, the normaliser held (APEX_RMS_HOLD).
+# Settings: the run's recorded environment in the package's names; arguments: the run's own launch line.
+# E0_ENV14_ACT14 = 1 is not in the run's record (REW14=0 without ACT14: the earlier engine's activation filter, absent from the
+# package): env14's own filter computes the same steps, proven bitwise on this path (R18 elastic d1 rerun for 110 epochs from the
+# R7 slim on this package: every tensor of the stop checkpoint equal to the source run's).
+# Typed config (diffneusim-experiments/1), translated from the legacy task file by diffneusim_experiments.config.convert.
+schema = "diffneusim-experiments/1"
+name = "imitation_jump_r18_rigid_d2"
+
+[run]
+trainer = "imitation"  # trainer (task file key)
+path = "paper"  # DN_PATH
+seed = 4  # --seed
+envs = "fullbody"  # --envs
+algos = "sapo"  # --algos
+n_env = 256  # --n-env
+steps_num = 128  # --steps-num
+epochs = 10000000  # --epochs
+out_dir = "{out}/run"  # --out-dir
+save_ckpts = true  # SUITE_SAVE_CKPTS
+ckpt_every = 0  # SUITE_SAVE_CKPTS_EVERY
+ckpt_at_wall_s = [330, 660, 990, 1320, 1650, 1980, 2310, 2640, 2970, 3300, 3630, 3960, 4290, 4620, 4950, 5280, 5610, 5940, 6270, 6600, 6930, 7260, 7590, 7920, 8250, 8580, 8910, 9240, 9570, 9900, 10230, 10560, 10890, 11220, 11550, 11880, 12210, 12540, 12870, 13200, 13530, 13860, 14190, 14520, 14850, 15180, 15510, 15840, 16170, 16500, 16830, 17160, 17490, 17820, 18150, 18480, 18810, 19140, 19470, 19800, 20130, 20460, 20790, 21120, 21450]  # SUITE_CKPT_AT_WALL_S
+skip_eval_record = true  # SUITE_SKIP_DNREC
+heartbeat = "{out}/heartbeat"  # LEARN_HEARTBEAT
+heartbeat_max_s = 1000000000  # LEARN_HB_MAX_S
+stop_at = 2730  # LEARN_STOP_AT
+
+[model]
+build = "a944653edd64_mmfloor_rampsb3l_n6t12"  # D16_BODY
+case = "{case}"  # E0_MUSCLE_CASE
+dnmodel = "fullbody_contact_spinecoupled_fusedhand_ball_lspine_girdle_millard_stickspin_wrapvia_mtp60k25_trunkfix_toepair_n1_src_rigid.dnmodel"  # FULLBODY_DNMODEL
+qk = "fullbody_contact_spinecoupled_fusedhand_ball_lspine_girdle_millard_stickspin_wrapvia_mtp60k25_trunkfix_toepair_n1_src_rigid_qk.txt"  # FULLBODY_QK
+variant = "mm"  # X14_VARIANT
+
+[model.opt]
+fibre_newton_iters = 6  # ENGINE14_KFIB
+
+[model.opt.reset]
+millard_schedule = [[8, 0.002]]  # X14_MILLARD_EQUIL_SCHEDULE
+millard_f32 = true  # X14_MILLARD_RESET_F32
+
+[task]
+imitation = true  # DN_IMITATION
+control_hz = 100  # DN_CONTROL_HZ
+substeps = 5  # DN_SUBSTEPS
+episode_steps = 30000  # DN_EPISODE
+engine_activation = true  # E0_ENV14_ACT14
+termination_set = "mm"  # E0_TERM
+
+[task.mimic]
+on = true  # DN_IM_MIMIC
+ref = "{refs}"  # DN_REF
+rsi_no_noise = true  # DN_RSI_NO_NOISE
+
+[task.apex]
+on = true  # E0_APEX
+max_steps = 144  # E0_APEX_MAX_STEPS
+
+[reward]
+apex_scale = 510.9776221029192  # E0_APEX_SCALE
+
+[trainer]
+actor_units = [1024, 1024, 512]  # DN_ACTOR_UNITS
+critic_units = [512, 512]  # DN_CRITIC_UNITS
+out_bias = -1.5  # DN_OUT_BIAS
+action_grad_clip = 2.0  # DN_ACTION_GRAD_CLIP
+gamma = 0.999  # DN_GAMMA
+actor_lr = 0.00010002007020070202  # DN_ACTOR_LR
+critic_lr = 0.00024173015181688462  # DN_CRITIC_LR
+ema = true  # LEARN_EMA
+arm = "a1tf32"  # LEARN_ARM
+init_ckpt = "{init}"  # SUITE_INIT_CKPT
+apex_rms_hold = true  # APEX_RMS_HOLD
+
+[trainer.sapo]
+actor_freeze_epochs = 100  # SAPO_ACTOR_FREEZE_EPOCHS
+freeze_critic_bptt = true  # SAPO_FREEZE_CRITIC_BPTT
+init_alpha = 0.0142300012  # SAPO_INIT_ALPHA
+one_bootstrap = "1"  # SAPO_ONE_BOOTSTRAP
+
+[impl]
+fk_compile = true  # DN_FK_COMPILE
+fk_pointwise = true  # DN_FK_POINTWISE
+twist_compile = true  # DN_TWIST_COMPILE
+mimic_compile = true  # DN_MIMIC_COMPILE
+glue = true  # E0_ENV14_GLUE
+rew14 = false  # E0_ENV14_REW14
+levers = ["m1c"]  # E0SPEED_LEVERS
+engine14 = true  # E0_ENGINE14
+equil14 = true  # E0_ENV14_EQUIL14
+tree14 = "{root}"  # E0_TREE14

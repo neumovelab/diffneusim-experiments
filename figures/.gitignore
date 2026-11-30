@@ -1,0 +1,16 @@
+# outputs of check.py: the scripts write next to each figure's README
+/*/fig_*.pdf
+/*/fig_*.png
+/supp_sim2sim_muscle/*_strip.png
+/*/src/*_numbers.txt
+__pycache__/
+# an input at a figure folder's root (the script reads ../fig_strobe_run.png)
+!/supp_predictive_running/fig_strobe_run.png
+# external data (not included), placed where the READMEs say
+human_ton2026.npz
+/supp_g1_overlay/scene/
+rmse_five_models.csv
+ton2026_fig2_reflex_rmse.csv
+fukuchi2017_run_4p5_hka.npz
+/supp_moment_arms/src/data/moment_arms/ref_pose_ranges.csv
+/supp_jump_imitation/src/data/tendon_1121/jump_clip_pelvis_z.csv

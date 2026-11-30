@@ -1,0 +1,21 @@
+worlds,law,arm,ms_per_env_step,processes,sm_clock_medians
+512,millard,forward,1.632,3,2820.0 2820.0 2820.0
+1024,millard,forward,1.803,3,2820.0 2835.0 2835.0
+2048,millard,forward,2.423,3,2820.0 2820.0 2820.0
+4096,millard,forward,4.641,3,2820.0 2820.0 2820.0
+8192,millard,forward,9.306,3,2820.0 2820.0 2805.0
+512,millard,gradient,3.106,3,2820.0 2820.0 2820.0
+1024,millard,gradient,3.628,3,2820.0 2835.0 2835.0
+2048,millard,gradient,5.789,3,2820.0 2820.0 2820.0
+4096,millard,gradient,10.945,3,2820.0 2820.0 2820.0
+8192,millard,gradient,21.578,3,2820.0 2820.0 2805.0
+512,geyer,forward,1.21,3,2820.0 2820.0 2820.0
+1024,geyer,forward,1.33,3,2835.0 2835.0 2835.0
+2048,geyer,forward,1.774,3,2820.0 2820.0 2820.0
+4096,geyer,forward,3.381,3,2820.0 2820.0 2820.0
+8192,geyer,forward,6.756,3,2820.0 2820.0 2820.0
+512,geyer,gradient,2.56,3,2820.0 2820.0 2820.0
+1024,geyer,gradient,3.03,3,2835.0 2835.0 2835.0
+2048,geyer,gradient,4.898,3,2820.0 2820.0 2820.0
+4096,geyer,gradient,9.172,3,2820.0 2820.0 2820.0
+8192,geyer,gradient,18.055,3,2820.0 2820.0 2820.0

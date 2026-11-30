@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.so
+*.egg-info/
+.venv/
+dist/
+build/
+# the Geyer KIT fibre states, placed from the data download (README.md, Data and checkpoints)
+training_configs/imitation_kit/*.fibre_state.npz
+# reference clips converted from MuscleMimic's retargeted motions (AMASS-derived: never commit; README.md, Reference clips)
+/clips/

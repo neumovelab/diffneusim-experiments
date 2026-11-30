@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_u_ablation.py",
+   "args": [],
+   "outputs": [
+    "fig_u_ablation.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  }
+ ],
+ "inputs": {
+  "data/cot/u_ablation.csv": "6bfd6f00465a1b75633d3c187a7ff260cbd40119126ef4cc2d3fd20207ee54dc"
+ },
+ "pending": {}
+}

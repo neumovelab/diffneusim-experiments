@@ -1,0 +1,32 @@
+# R-G1: the Unitree G1 side kick trained by SAPO on the soft-contact engine, seed 43, 2,048 worlds, H 16, 1,500 updates (the EMA policy
+# crosses the easy benchmark at update 810); --refs = the side-kick motion npz (sim2sim/g1/get_clip.sh makes it, sha256 5e269b6d...).
+# Arguments: the run's meta.json (n, H, iters, ckpt_every, residual, ship = False -> --nodr, mode captured, its cfg's actor_lr,
+# critic_iterations, reward_scale and action_box, the easy benchmark's every / dense_until / sparse_every / mpkpe_bar); a replay of the
+# run asserted the replayed cfg equal to the run's. DN_PATH = paper: eager + CUDA-graph capture, the paper's route.
+# Typed config (diffneusim-experiments/1), translated from the legacy task file by diffneusim_experiments.config.convert.
+schema = "diffneusim-experiments/1"
+name = "g1_sapo_s43"
+
+[run]
+trainer = "g1_sapo"  # trainer (task file key)
+path = "paper"  # DN_PATH
+seed = 43  # --seed
+
+[trainer.g1_sapo]
+npz = "{refs}"  # --npz
+out = "{out}"  # --out
+n_env = 2048  # --n
+horizon = 16  # --H
+iters = 1500  # --iters
+actor_lr = 0.004  # --actor-lr
+ckpt_every = 1500  # --ckpt-every
+nodr = true  # --nodr
+residual = true  # --residual
+reward_scale = 50  # --reward-scale
+action_box = 3.0  # --action-box
+critic_iters = 2  # --critic-iters
+capture = true  # --capture
+easy_every = 5  # --easy-every
+easy_dense_until = 1000  # --easy-dense-until
+easy_sparse_every = 100  # --easy-sparse-every
+easy_mpkpe_bar = 0.0805  # --easy-mpkpe-bar

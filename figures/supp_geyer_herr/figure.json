@@ -1,0 +1,54 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_curves_1121.py",
+   "args": [
+    "--complete",
+    "--letter",
+    "a"
+   ],
+   "outputs": [
+    "fig_curves_complete.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  },
+  {
+   "script": "make_fig_success.py",
+   "args": [
+    "--complete"
+   ],
+   "outputs": [
+    "fig_success_complete.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  },
+  {
+   "script": "make_fig_perf_laws.py",
+   "args": [
+    "--both"
+   ],
+   "outputs": [
+    "fig_perf_laws_bothlaws.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   }
+  }
+ ],
+ "inputs": {
+  "data/curves_1121/heldout_return_geyer.csv": "fd56b9e50e5b4abe8237089c5b4bcf282328ab609c14547df80a1f8d6fa5e17d",
+  "data/curves_1121/heldout_return_vs_trainer_minutes.csv": "0b157ced62795cbeec3308ba8858e00822bea5ed3097fde9a3058b6ed3a85e80",
+  "data/curves_1121/musclemimic_reported_success.csv": "34ebde3ed1ebbe965581af20f40c8e5962ad3b7ca5617c4279749165b57888aa",
+  "data/curves_1121/success_rate_checkpoints.csv": "3c8f181ffed1deb85ffa83fb1c2ea4e7dc1d458e40d725f8974879a982f46436",
+  "data/perf/mujoco_warp_world_sweep.csv": "e4d2e9870dbcd9bf71db52ea8b49952dd6abf6a0ecf09e4394c6299d9e7c449d",
+  "data/perf_laws/step_time_both_laws.csv": "f9d3518f71a729a28ae3b7dd3a5d11c51fc4a29ea62f1d399d7396d3e1d535ba"
+ },
+ "pending": {}
+}

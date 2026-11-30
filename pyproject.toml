@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# The runs, results and transfer checks of the paper that introduces DiffNeuSim, and diffneusim_experiments (the tasks, rewards and trainers they ran with).
+# Installing it (pip install -e .) installs the simulator at the matching release (diffneusim 1.1.0) and, with the sim2sim extra,
+# the MuJoCo build the muscle transfer check ran on.
+[project]
+name = "diffneusim-experiments"
+version = "1.1.0"
+description = "DiffNeuSim experiments: the tasks, rewards and trainers (diffneusim_experiments), every training run of the paper as a config, the results, and the MuJoCo transfer checks"
+readme = "README.md"
+requires-python = ">=3.10"
+# The code (diffneusim_experiments/) and its vendored InstantMimic tree are Apache-2.0, except rl/shac_vec.py and rl/sapo_vec.py, which derive
+# from DiffRL (NVIDIA Source Code License for DiffRL, non-commercial); mineral's code is MIT, the IsaacGymEnvs code in the vendored tree
+# BSD-3-Clause, the muscle-fit data MIT. diffneusim_experiments/NOTICE lists every item; the package holds no body or mesh file.
+license = "Apache-2.0 AND MIT AND BSD-3-Clause AND LicenseRef-NVIDIA-Source-Code-License-DiffRL"
+license-files = ["diffneusim_experiments/LICENSE", "diffneusim_experiments/NOTICE", "diffneusim_experiments/LICENSES/*",
+                 "diffneusim_experiments/third_party/instantmimic_947430ee/LICENSE", "diffneusim_experiments/third_party/instantmimic_947430ee/NOTICE",
+                 "diffneusim_experiments/third_party/instantmimic_947430ee/THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "diffneusim==1.1.0",                 # the engine, the same release
+    "numpy",
+    "torch>=2.11",                       # the fused reward node builds (C++17) against torch 2.11 only: install 2.11.0+cu128 first (README)
+    "tomli; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+# clips: the reference-clip converter (python -m diffneusim_experiments.clips.convert_musclemimic): scipy, and MyoFullBody from
+# musclemimic-models 1.0.5 (which brings mujoco); the paper's clips were checked with numpy 2.2.6, scipy 1.15.3, mujoco 3.10.0 (README)
+clips = [
+    "scipy",
+    "musclemimic-models==1.0.5",
+]
+# sim2sim/muscle: mujoco-neumove 3.16.0+neumove1.0 (MuJoCo 3.16.0 with compliant-tendon Millard muscles); wheels for cp311 and cp312
+sim2sim = [
+    "mujoco @ https://github.com/neumovelab/mujoco-neumove/releases/download/v3.16.0%2Bneumove1.0/mujoco-3.16.0%2Bneumove1.0-cp311-cp311-linux_x86_64.whl ; python_version == '3.11' and platform_system == 'Linux' and platform_machine == 'x86_64'",
+    "mujoco @ https://github.com/neumovelab/mujoco-neumove/releases/download/v3.16.0%2Bneumove1.0/mujoco-3.16.0%2Bneumove1.0-cp311-cp311-macosx_11_0_arm64.whl ; python_version == '3.11' and platform_system == 'Darwin' and platform_machine == 'arm64'",
+    "mujoco @ https://github.com/neumovelab/mujoco-neumove/releases/download/v3.16.0%2Bneumove1.0/mujoco-3.16.0%2Bneumove1.0-cp311-cp311-win_amd64.whl ; python_version == '3.11' and platform_system == 'Windows'",
+    "mujoco @ https://github.com/neumovelab/mujoco-neumove/releases/download/v3.16.0%2Bneumove1.0/mujoco-3.16.0%2Bneumove1.0-cp312-cp312-linux_x86_64.whl ; python_version == '3.12' and platform_system == 'Linux' and platform_machine == 'x86_64'",
+    "mujoco @ https://github.com/neumovelab/mujoco-neumove/releases/download/v3.16.0%2Bneumove1.0/mujoco-3.16.0%2Bneumove1.0-cp312-cp312-macosx_11_0_arm64.whl ; python_version == '3.12' and platform_system == 'Darwin' and platform_machine == 'arm64'",
+    "mujoco @ https://github.com/neumovelab/mujoco-neumove/releases/download/v3.16.0%2Bneumove1.0/mujoco-3.16.0%2Bneumove1.0-cp312-cp312-win_amd64.whl ; python_version == '3.12' and platform_system == 'Windows'",
+    "numpy>=1.26",
+    "torch>=2.2",
+]
+
+# diffneusim_experiments: the tasks, rewards and trainers (python -m diffneusim_experiments.run). Its reference data (data/), the vendored code
+# (third_party/) and the fused reward node's CUDA source (bindings/) sit inside it (diffneusim_experiments/_paths.py: LEARN_ROOT).
+[tool.setuptools.packages.find]
+include = ["diffneusim_experiments", "diffneusim_experiments.*"]
+
+[tool.setuptools.package-data]
+diffneusim_experiments = ["data/**/*", "third_party/**/*", "bindings/**/*", "env/mimic_sites_x14.json", "config/CONFIG_REFERENCE.md",
+                    "clips/lists/*.txt", "README.md", "LICENSE", "NOTICE", "LICENSES/*"]
+
+[tool.setuptools.exclude-package-data]
+diffneusim_experiments = ["**/__pycache__/*", "**/*.pyc", "**/*.so"]

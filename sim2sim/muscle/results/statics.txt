@@ -1,0 +1,6 @@
+model 356 muscles, <millard2012 tausmooth actearly>, mujoco 3.16.0
+case states 1820 q (1820, 40) ref40_l (1820, 356)
+tendon length vs case: max |d| 1.638e-15 m (moving-site muscles included)
+  of which knee-driven muscles (8): max |d| 9.992e-16 m
+muscle force vs case refc_F (f64 law), compliant: max 6.133e-08 F_max, p99 2.272e-10
+rigid muscles: max 2.202e-01 F_max (case velocity is a backward difference of the rigid fibre; not comparable at a single state)

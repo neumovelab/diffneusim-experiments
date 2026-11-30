@@ -1,0 +1,21 @@
+clip,category,cap_s,seconds,epoch,result
+KIT_8_WalkingStraightForwards09,locomotion,300,59.8,223,pass
+KIT_11_WalkingStraightForwards02,locomotion,300,74.9,289,pass
+KIT_9_walking_run01,locomotion,300,74.8,314,pass
+KIT_205_walking_run03,locomotion,300,74.8,315,pass
+KIT_348_turn_right09,locomotion,300,90.0,382,pass
+KIT_424_turn_left06,locomotion,300,104.8,450,pass
+jumpinplace_push,jump,300,44.8,186,pass
+punchboxing_jumpinplace,punch,180,29.8,117,pass
+crouchwalk_turntwist180,crawl,180,120.0,511,pass
+walksideways_running,twist,180,134.9,584,pass
+jumpingtwist_stand,jump,300,,,not crossed
+airkick_turntwist180,kick,300,,,discarded (stopped at 135 s)
+dance_turntwist180,dance,180,,,not crossed (one completing checkpoint at 179.98 s; no three in a row)
+sit_jumpinplace,everyday,180,,,not crossed
+dance_jumpinplace,dance,600,59.9,222,pass
+pickup_clip,pick-up,600,90.0,384,pass
+KIT_3_wave_both01,waving,600,59.8,196,pass
+KIT_200_Handstand01,handstand,600,,,not passed (0 of 20 checkpoints complete; final epoch 2745)
+airkick_jumpingtwist360,kick,600,,,not passed (0 of 20 checkpoints complete)
+KIT_291_wave01,waving,600,60.0,250,pass

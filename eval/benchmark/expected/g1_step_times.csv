@@ -1,0 +1,9 @@
+engine,arm,what,ms,ms_process_min,ms_process_max,processes,sm_clock_mhz_median,timer
+DiffNeuSim,adjoint,"adjoint",0.5839,0.5831,0.5860,3,2685,CUDA events
+DiffNeuSim,fwd_taped,"forward, taped",1.2646,1.2627,1.2696,3,2685,CUDA events
+DiffNeuSim,fwd_untaped,"forward",1.2052,1.2026,1.2094,3,2685,CUDA events
+DiffNeuSim,step_grad,"forward + gradient",1.8607,1.8571,1.8677,3,2685,CUDA events
+NablaEngine 0.1.0 (70d0c8c),bwd,"backward",0.6108,0.6064,0.6123,3,2685,its benchmark kit's perf_counter
+NablaEngine 0.1.0 (70d0c8c),fwd,"forward",1.2854,1.2491,1.2894,3,2685,its benchmark kit's perf_counter
+NablaEngine 0.1.0 (70d0c8c),fwd_tape,"forward, taped",1.3157,1.2994,1.3168,3,2685,its benchmark kit's perf_counter
+NablaEngine 0.1.0 (70d0c8c),vjp,"forward + gradient (vjp)",1.9474,1.9386,2.0415,3,2685,its benchmark kit's perf_counter

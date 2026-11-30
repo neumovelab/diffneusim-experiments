@@ -1,0 +1,346 @@
+[
+ {
+  "source_line": 14,
+  "file": "diffneusim_experiments/env/env14.py",
+  "start": 29,
+  "end": 46,
+  "start_text": "def old_to_law(q, qd):",
+  "end_text": "return torch.cat([v[3:6], torch.einsum(\"jin,jn->in\", rotm(q[3:7]), v[0:3]), v[6:]], 0)"
+ },
+ {
+  "source_line": 28,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1164,
+  "end": 1164,
+  "start_text": "MM_LOOKAHEAD, MM_STRIDE = 5, 20    # GoalTrajMimic: n_step_lookahead, n_step_stride (frames; 0.2 s at 100 Hz)",
+  "end_text": "MM_LOOKAHEAD, MM_STRIDE = 5, 20    # GoalTrajMimic: n_step_lookahead, n_step_stride (frames; 0.2 s at 100 Hz)"
+ },
+ {
+  "source_line": 29,
+  "file": "diffneusim_experiments/rl/nets_shac.py",
+  "start": 601,
+  "end": 601,
+  "start_text": "out = (arr - self.mean) / torch.sqrt(self.var + 1e-5)",
+  "end_text": "out = (arr - self.mean) / torch.sqrt(self.var + 1e-5)"
+ },
+ {
+  "source_line": 41,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 328,
+  "end": 338,
+  "start_text": "# Quaternion spans, iterated in dnmodel body order -- identical to the pre-refactor _quat_blocks so",
+  "end_text": "quat_blocks.append((qa, 4))"
+ },
+ {
+  "source_line": 42,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1193,
+  "end": 1193,
+  "start_text": "self._mm_q_scalar = torch.tensor([i for i in range(self.m.nq) if i not in quat_dims], dtype=torch.long, device=dev)",
+  "end_text": "self._mm_q_scalar = torch.tensor([i for i in range(self.m.nq) if i not in quat_dims], dtype=torch.long, device=dev)"
+ },
+ {
+  "source_line": 43,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1194,
+  "end": 1194,
+  "start_text": "self._mm_qd_rest = torch.tensor([i for i in range(self.m.nv) if not va <= i < va + 6], dtype=torch.long, device=dev)",
+  "end_text": "self._mm_qd_rest = torch.tensor([i for i in range(self.m.nv) if not va <= i < va + 6], dtype=torch.long, device=dev)"
+ },
+ {
+  "source_line": 44,
+  "file": "diffneusim_experiments/train/eval_mimic.py",
+  "start": 94,
+  "end": 94,
+  "start_text": "hinge = task._mm_q_scalar[task._mm_q_scalar >= 7]      # every scalar coordinate except the free root's position",
+  "end_text": "hinge = task._mm_q_scalar[task._mm_q_scalar >= 7]      # every scalar coordinate except the free root's position"
+ },
+ {
+  "source_line": 45,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 445,
+  "end": 469,
+  "start_text": "def _build_joint_limits(self):",
+  "end_text": "self._lim_hi = torch.tensor(hi, dtype=torch.float32, device=self.device)[:, None]"
+ },
+ {
+  "source_line": 45,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 514,
+  "end": 514,
+  "start_text": "q0[self._lim_qadr] = torch.clamp(q0[self._lim_qadr], self._lim_lo, self._lim_hi)",
+  "end_text": "q0[self._lim_qadr] = torch.clamp(q0[self._lim_qadr], self._lim_lo, self._lim_hi)"
+ },
+ {
+  "source_line": 53,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1180,
+  "end": 1180,
+  "start_text": "last = {n: i for i, n in enumerate(names)}      # a split stack's LAST body = the frame after all of its joints",
+  "end_text": "last = {n: i for i, n in enumerate(names)}      # a split stack's LAST body = the frame after all of its joints"
+ },
+ {
+  "source_line": 61,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1161,
+  "end": 1162,
+  "start_text": "MM_TERMS = ((\"qpos\", 0.1, 10.0), (\"qvel\", 0.1, 2.0), (\"root_pos\", 0.1, 10.0), (\"root_vel\", 0.1, 10.0),",
+  "end_text": "(\"rpos\", 0.6, 100.0), (\"rquat\", 0.01, 10.0), (\"rvel_rot\", 0.1, 0.1), (\"rvel_lin\", 0.1, 0.1))"
+ },
+ {
+  "source_line": 61,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1196,
+  "end": 1196,
+  "start_text": "self.mm_max_step_reward = float(sum(w for _, w, _ in self.MM_TERMS))",
+  "end_text": "self.mm_max_step_reward = float(sum(w for _, w, _ in self.MM_TERMS))"
+ },
+ {
+  "source_line": 65,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1163,
+  "end": 1163,
+  "start_text": "MM_ET = (1.0, 1.0, 1.0)            # MeanRelativeSiteDeviationWithRoot: mean site (m), root position (m), root angle (rad)",
+  "end_text": "MM_ET = (1.0, 1.0, 1.0)            # MeanRelativeSiteDeviationWithRoot: mean site (m), root position (m), root angle (rad)"
+ },
+ {
+  "source_line": 66,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 177,
+  "end": 179,
+  "start_text": "self.TERM_Z = 0.6",
+  "end_text": "self.UPRIGHT_MIN = float(_SET.get(\"FULLBODY_UPRIGHT_MIN\", \"0.5\"))   # cos-like upright term below this = toppled"
+ },
+ {
+  "source_line": 66,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 191,
+  "end": 191,
+  "start_text": "self.QD_MAX = 60.0",
+  "end_text": "self.QD_MAX = 60.0"
+ },
+ {
+  "source_line": 67,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 192,
+  "end": 192,
+  "start_text": "self.A0 = 0.05",
+  "end_text": "self.A0 = 0.05"
+ },
+ {
+  "source_line": 72,
+  "file": "diffneusim_experiments/rl/nets_shac.py",
+  "start": 297,
+  "end": 349,
+  "start_text": "class ActorSquashedMLP(nn.Module):",
+  "end_text": "return Normal(mu, logstd.exp()).rsample()"
+ },
+ {
+  "source_line": 73,
+  "file": "diffneusim_experiments/rl/nets_shac.py",
+  "start": 123,
+  "end": 140,
+  "start_text": "def _mlp(dims, activation, orthogonal, plain_last=True):",
+  "end_text": "return nn.Sequential(*mods)"
+ },
+ {
+  "source_line": 86,
+  "file": "diffneusim_experiments/rl/nets_shac.py",
+  "start": 346,
+  "end": 347,
+  "start_text": "if deterministic:",
+  "end_text": "return mu"
+ },
+ {
+  "source_line": 93,
+  "file": "diffneusim_experiments/train/eval_mimic.py",
+  "start": 78,
+  "end": 78,
+  "start_text": "algo.actor.load_state_dict(ck[\"actor\"])",
+  "end_text": "algo.actor.load_state_dict(ck[\"actor\"])"
+ },
+ {
+  "source_line": 95,
+  "file": "diffneusim_experiments/train/eval_mimic.py",
+  "start": 79,
+  "end": 80,
+  "start_text": "_r = ck[\"obs_rms\"]",
+  "end_text": "algo.obs_rms.mean, algo.obs_rms.var, algo.obs_rms.count = _r[\"mean\"], _r[\"var\"], _r[\"count\"]"
+ },
+ {
+  "source_line": 106,
+  "file": "diffneusim_experiments/rl/nets_shac.py",
+  "start": 600,
+  "end": 604,
+  "start_text": "def normalize(self, arr):",
+  "end_text": "return out"
+ },
+ {
+  "source_line": 111,
+  "file": "diffneusim_experiments/train/eval_mimic.py",
+  "start": 100,
+  "end": 100,
+  "start_text": "action = torch.tanh(S.policy_action(env, algo, obs, True))",
+  "end_text": "action = torch.tanh(S.policy_action(env, algo, obs, True))"
+ },
+ {
+  "source_line": 112,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 794,
+  "end": 797,
+  "start_text": "def _act_to_excitation(self, actions):",
+  "end_text": "return (0.5 * self.A_MAX * (actions.t().contiguous() + 1.0)).clamp_(0.0, self.A_MAX).contiguous()"
+ },
+ {
+  "source_line": 139,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 134,
+  "end": 138,
+  "start_text": "def _tq_log(q):",
+  "end_text": "return q[1:] * (2.0 * torch.atan2(nv, q[:1]) / nv)"
+ },
+ {
+  "source_line": 146,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 141,
+  "end": 147,
+  "start_text": "def _tq_angle(a, b):",
+  "end_text": "return 2.0 * torch.atan2((c ** 2).sum(0).clamp_min(1e-24).sqrt(), w.abs())"
+ },
+ {
+  "source_line": 155,
+  "file": "diffneusim_experiments/env/env14.py",
+  "start": 29,
+  "end": 46,
+  "start_text": "def old_to_law(q, qd):",
+  "end_text": "return torch.cat([v[3:6], torch.einsum(\"jin,jn->in\", rotm(q[3:7]), v[0:3]), v[6:]], 0)"
+ },
+ {
+  "source_line": 179,
+  "file": "diffneusim_experiments/train/eval_mimic.py",
+  "start": 35,
+  "end": 50,
+  "start_text": "def first_frames(task):",
+  "end_text": "return rsi"
+ },
+ {
+  "source_line": 179,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 952,
+  "end": 964,
+  "start_text": "def _ref_at_frames(self, i0, i1, wf):",
+  "end_text": "return q, qd"
+ },
+ {
+  "source_line": 181,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 514,
+  "end": 514,
+  "start_text": "q0[self._lim_qadr] = torch.clamp(q0[self._lim_qadr], self._lim_lo, self._lim_hi)",
+  "end_text": "q0[self._lim_qadr] = torch.clamp(q0[self._lim_qadr], self._lim_lo, self._lim_hi)"
+ },
+ {
+  "source_line": 181,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 536,
+  "end": 536,
+  "start_text": "self.a[:, env_ids] = a0",
+  "end_text": "self.a[:, env_ids] = a0"
+ },
+ {
+  "source_line": 200,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1210,
+  "end": 1215,
+  "start_text": "# GoalTrajMimic's concise lookahead reads, per frame: the site rpos (world frame), the root position and the",
+  "end_text": "self._mm_goal_root_qvel = torch.cat([R[\"root_vw\"], self.ref_qd[:, va:va + 3].t()], 0).t().contiguous()  # (T, 6)"
+ },
+ {
+  "source_line": 209,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1310,
+  "end": 1326,
+  "start_text": "def mimic_goal_obs(self, phase):",
+  "end_text": "return torch.cat([G[f], look, (k.to(phase.dtype) / T.to(phase.dtype)).unsqueeze(-1)], -1)"
+ },
+ {
+  "source_line": 226,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 663,
+  "end": 691,
+  "start_text": "def _obs(self):",
+  "end_text": "return obs"
+ },
+ {
+  "source_line": 237,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1220,
+  "end": 1247,
+  "start_text": "def _mm_sites(self, pos, quat, tw):",
+  "end_text": "return tuple(x.permute(1, 0, 2) for x in (rpos, rrot, ang, lin))"
+ },
+ {
+  "source_line": 244,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1222,
+  "end": 1223,
+  "start_text": "rpos = p_s - p_main in the WORLD frame; rrot = log(R_main^T R_s); rvel = [R_rel^T w_s - w_main, R_main (v_main - v_s)]",
+  "end_text": "with R_rel = R_main^T R_s and every velocity a world one (MuscleMimic's linear part applies R_main, not its"
+ },
+ {
+  "source_line": 249,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1265,
+  "end": 1297,
+  "start_text": "def _mimic_core(self, q, qd, q_ref, qd_ref, pos, quat, i0, i1, wf):",
+  "end_text": "return r, e, d_rpos, root_p_ref, root_q_ref"
+ },
+ {
+  "source_line": 250,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1261,
+  "end": 1261,
+  "start_text": "self._mm_last = (d_rpos.norm(dim=1).mean(0), (pos[fb] - root_p_ref).norm(dim=0), _tq_angle(quat[fb], root_q_ref))",
+  "end_text": "self._mm_last = (d_rpos.norm(dim=1).mean(0), (pos[fb] - root_p_ref).norm(dim=0), _tq_angle(quat[fb], root_q_ref))"
+ },
+ {
+  "source_line": 277,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1127,
+  "end": 1137,
+  "start_text": "def clip_end(self, phase, dt_ctrl):",
+  "end_text": "return ~self.clip_loop[cid] & (phase * T + df > T - 1.0 + self._CLIP_END_TOL_FRAMES)"
+ },
+ {
+  "source_line": 278,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1068,
+  "end": 1088,
+  "start_text": "def advance_phase(self, phase, dt_ctrl):",
+  "end_text": ""
+ },
+ {
+  "source_line": 290,
+  "file": "diffneusim_experiments/train/eval_mimic.py",
+  "start": 102,
+  "end": 112,
+  "start_text": "fail_now = task.mimic_failed() & alive",
+  "end_text": "alive = alive & ~fail_now & ~done"
+ },
+ {
+  "source_line": 290,
+  "file": "diffneusim_experiments/rl/gpu_fullbody_vec_env.py",
+  "start": 1057,
+  "end": 1082,
+  "start_text": "bad_height = (self.q[2] < self.TERM_Z) | (self.q[2] > self.HIGH_Z)",
+  "end_text": "done = (~finite) | bad_height | toppled | diverged | timeout | out_of_lane | clip_end | stepfail"
+ },
+ {
+  "source_line": 292,
+  "file": "diffneusim_experiments/rl/imitation.py",
+  "start": 1127,
+  "end": 1137,
+  "start_text": "def clip_end(self, phase, dt_ctrl):",
+  "end_text": "return ~self.clip_loop[cid] & (phase * T + df > T - 1.0 + self._CLIP_END_TOL_FRAMES)"
+ }
+]

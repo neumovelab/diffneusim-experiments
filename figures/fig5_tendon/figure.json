@@ -1,0 +1,87 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_tendonwalk_compact.py",
+   "args": [],
+   "outputs": [
+    "fig_tendonwalk_compact.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   },
+   "external": [
+    "data/predwalk_ton/human_ton2026.npz",
+    "data/predwalk_ton/ton2026_fig2_reflex_rmse.csv"
+   ]
+  },
+  {
+   "script": "make_fig_sprint_strobe.py",
+   "args": [],
+   "outputs": [
+    "fig_sprint_strobe.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   },
+   "checked_with": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "date": "2026-11-27",
+    "platform": "x86-64",
+    "result": "same drawing (every pixel at 200 dpi)"
+   }
+  },
+  {
+   "script": "make_fig_jump_vertical_run2.py",
+   "args": [
+    "--width",
+    "1.692"
+   ],
+   "outputs": [
+    "fig_jump_vertical.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   },
+   "checked_with": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "date": "2026-11-28",
+    "platform": "x86-64",
+    "result": "same drawing (every pixel at 200 dpi)"
+   }
+  }
+ ],
+ "inputs": {
+  "data/renders/r17_scene_1124/SHA256SUMS": "731ae4178dbb578e733c1fe85ec7edd9a8df86e92fbe28b056466ba8caacd4ee",
+  "data/renders/r17_scene_1124/fig9b_FINAL_d_ortho_gap2p0_pitch35_rigidtint_blue.csv": "362043f4d132967b627b0e8e10694d341e4cf982e46a36000826f54beffb9e6c",
+  "data/renders/r17_scene_1124/fig9b_FINAL_d_ortho_gap2p0_pitch35_rigidtint_blue.png": "3d02aa508bf51e1d4f797634be05fb7ea7cf01375a5555683be7e8a92e17e989",
+  "data/renders/r18_run2_1126/SHA256SUMS": "7fb0b7178bd718d2861fe6bc55ef58a3ffb606d6e02278af202cbec5e1b154a6",
+  "data/renders/r18_run2_1126/r18_vertical_v3_best.csv": "71f8a29bcfd7c9b113bad2ecce6f75f3bce99ebbbad18ba957560c1ddb1ebbf2",
+  "data/renders/r18_run2_1126/r18_vertical_v3_best_lines.json": "606ebe82a796593109b830064b3c98ebda0583c9d404b005465a4802b771eec4",
+  "data/renders/r18_run2_1126/r18_vertical_v3_best_lines.png": "1c492727fcd74d5b61342cc8a5467850b6fbd5cef81927130546935e2107fda5",
+  "data/tendon_1121/gait_meta.csv": "cc30b4df157919e82266cf72030f59641b7277a4692dd8a4f61cb15712c74468",
+  "data/tendon_1121/walk_elastic.csv": "8b72883089b0a839f599af800778fbdba9a0016dad29bedcbbe41095f0ca44e6",
+  "data/tendon_1121/walk_rigid.csv": "266c55e9eedd3373cf7fcd1541a50ab5f4f85d7c73ea4e7cb951ce33be9ecbe9"
+ },
+ "pending": {},
+ "external": {
+  "data/predwalk_ton/human_ton2026.npz": {
+   "sha256": "a47a1892d0ce380d388e3b0e20f9086fbcc87d622b94103f4f4817aea872c04a",
+   "bytes": 43284,
+   "source": "Ton and Song (2026), bioRxiv 2026.06.09.731213",
+   "what": "the human reference curves of Ton and Song's walking figure (their Fig. 2): kinematics from Rose and Gamble (2006), joint moments and ground forces from Camargo et al. (2021), muscle activity from Perry and Burnfield (2010), on a 0 to 100 % gait cycle",
+   "get": "the human data files of Ton and Song's Fig. 2, from its authors, resampled to the gait cycle"
+  },
+  "data/predwalk_ton/ton2026_fig2_reflex_rmse.csv": {
+   "sha256": "590221ca5339941630a1d9ab96accdb985a3b475f210b8cba5ddab3ab1d0725c",
+   "bytes": 360,
+   "source": "Ton and Song (2026), bioRxiv 2026.06.09.731213",
+   "what": "the RMSE bar segments of Ton and Song's reflex-based model, read from the raster of their Fig. 2",
+   "get": "their Fig. 2 (bar segments read from the bottom of each bar, kinetics in %)"
+  }
+ }
+}

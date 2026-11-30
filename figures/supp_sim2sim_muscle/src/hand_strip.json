@@ -1,0 +1,33 @@
+{
+ "job": "hand_strip",
+ "motion": "hand",
+ "times_s": [
+  0.5,
+  1.75,
+  3.0,
+  4.21,
+  5.5
+ ],
+ "width": 2000,
+ "height": 2000,
+ "files": [
+  "hand_strip_t0.50s.png",
+  "hand_strip_t1.75s.png",
+  "hand_strip_t3.00s.png",
+  "hand_strip_t4.21s.png",
+  "hand_strip_t5.50s.png",
+  "hand_strip.png"
+ ],
+ "yaw_deg": -173.8,
+ "offset_xy": [
+  0.6043423471805439,
+  0.7015626343819553
+ ],
+ "camera": {
+  "phi": -90.0,
+  "pitch": 8.0,
+  "fov": 30.0,
+  "dist": 4.9,
+  "target": "fixed at (0.549, 0.041, 1.0)"
+ }
+}

@@ -1,0 +1,12 @@
+held-out (R14 ep1320 EMA, 108 clips, 3.16.0+neumove1.0)
+  mean normalised return: MuJoCo 0.85958, DiffNeuSim 0.85955
+  failed: MuJoCo 2 ['KIT_3_walk_with_left_support06_FrqONi5_poses', 'KIT_3_walk_with_left_support06_poses'], DiffNeuSim 2 ['KIT_3_walk_with_left_support06_FrqONi5_poses', 'KIT_3_walk_with_left_support06_poses'], same clips: True
+  per-clip difference: mean +0.00003, sd 0.00008, min -0.00016, max +0.00045; within 0.001 on 108 clips
+  mean site deviation: MuJoCo 3.16 cm
+single-clip policies (30, 25 distinct checkpoints)
+  rule code: pass/fail agrees on 28/30, same fail step on 28/30; disagree: ['scratch_crouchwalk_turntwist180', 'imt_15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180']
+  rule own: pass/fail agrees on 30/30, same fail step on 25/30; disagree: []
+  rule table2: pass/fail agrees on 30/30, same fail step on 23/30; disagree: []
+  specialist (5): code-rule return difference max |d| 0.0100; hinge deg mean vs DiffNeuSim's record 0.015 to 0.260
+  fig2a (6): code-rule return difference max |d| 0.1634; hinge deg mean vs DiffNeuSim's record 0.014 to 0.227
+  benchmark (19): code-rule return difference max |d| 0.1634; hinge deg mean vs DiffNeuSim's record 0.005 to 1.008

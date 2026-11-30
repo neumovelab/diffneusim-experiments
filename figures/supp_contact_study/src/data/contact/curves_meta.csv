@@ -1,0 +1,12 @@
+floor,seed,strides,speed_m_s,cadence_steps_min,toe_off_pct,eval_mode
+C0,3,56,1.2128,120.9,59.71,sampled
+C0,4,53,1.217,116.9,60.9,sampled
+C0,5,51,1.2161,117.6,59.97,sampled
+C0,6,51,1.2204,114.0,59.65,sampled
+C1,3,171,1.2791,380.9,67.96,sampled
+C1,4,68,1.1783,159.1,62.7,sampled
+C1,5,63,1.1788,149.9,60.79,sampled
+C1,6,126,1.1866,283.9,70.36,sampled
+C2,4,52,1.1899,129.5,60.08,sampled
+C2,5,57,1.177,136.6,59.99,sampled
+C2,6,56,1.1771,132.7,59.78,sampled

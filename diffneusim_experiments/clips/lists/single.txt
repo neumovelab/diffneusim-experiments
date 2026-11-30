@@ -1,0 +1,23 @@
+# The single-clip runs' clips: one motion key per line, then the configs that pass it to --refs (oneclip/, specialists/, jump/).
+# Keys of amathislab/musclemimic-retargeted (MyoFullBody/gmr/<key>.npz), except the four marked "local": not in that release,
+# retargeted with MuscleMimic's own GMR-Fit pipeline from AMASS (README, Reference clips). Names only, no motion data.
+KIT/8/WalkingStraightForwards09_poses  # oneclip_01_kit8
+KIT/11/WalkingStraightForwards02_poses  # oneclip_02_kit11
+KIT/9/walking_run01_poses  # oneclip_03_kit9
+KIT/205/walking_run03_poses  # oneclip_04_kit205
+KIT/348/turn_right09_poses  # oneclip_05_kit348
+KIT/424/turn_left06_poses  # oneclip_06_kit424
+Transitions_mocap/mazen_c3d/jumpingtwist_stand_poses  # oneclip_07_jumpingtwist
+Transitions_mocap/mazen_c3d/jumpinplace_push_poses  # oneclip_08_jumpinplace, jump/ (R7 and R18, elastic and rigid)
+Transitions_mocap/mazen_c3d/airkick_turntwist180_poses  # oneclip_09_airkick180
+Transitions_mocap/mazen_c3d/punchboxing_jumpinplace_poses  # oneclip_11_punchboxing
+Transitions_mocap/mazen_c3d/dance_turntwist180_poses  # oneclip_13_dance180
+Transitions_mocap/mazen_c3d/crouchwalk_turntwist180_poses  # oneclip_15_crouchwalk
+Transitions_mocap/mazen_c3d/walksideways_running_poses  # oneclip_17_walksideways
+Transitions_mocap/mazen_c3d/sit_jumpinplace_poses  # oneclip_19_sitjump
+Transitions_mocap/mazen_c3d/dance_jumpinplace_poses  # oneclip_21_dancejump, specialist_dance
+ACCAD/Male1General_c3d/General A5 - Pick Up Box_poses  # local; oneclip_22_pickup, specialist_pickup
+KIT/200/Handstand01_poses  # local; oneclip_23_handstand, specialist_handstand
+Transitions_mocap/mazen_c3d/airkick_jumpingtwist360_poses  # oneclip_24_kick360, kick360_k356
+KIT/291/wave01_poses  # local; oneclip_25_kit291wave
+KIT/3/wave_both01_poses  # local; oneclip_26_kit3wave

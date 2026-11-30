@@ -1,0 +1,33 @@
+{
+ "job": "kick_strip",
+ "motion": "kick",
+ "times_s": [
+  0.5,
+  1.5,
+  2.55,
+  3.33,
+  5.0
+ ],
+ "width": 1500,
+ "height": 2000,
+ "files": [
+  "kick_strip_t0.50s.png",
+  "kick_strip_t1.50s.png",
+  "kick_strip_t2.55s.png",
+  "kick_strip_t3.33s.png",
+  "kick_strip_t5.00s.png",
+  "kick_strip.png"
+ ],
+ "yaw_deg": -8.5,
+ "offset_xy": [
+  -0.0008511200153992323,
+  -0.00020452981743126973
+ ],
+ "camera": {
+  "phi": -90.0,
+  "pitch": 8.0,
+  "fov": 30.0,
+  "dist": 5.0,
+  "target": "fixed at (-0.082, -0.253, 0.95)"
+ }
+}

@@ -1,0 +1,1158 @@
+# Every input of eval/, by sha256. `path` is relative to the inputs root (DIFFNEUSIM_EVAL_INPUTS, default eval/inputs/).
+# `python eval/inputs.py link DIR...` fills the root from any folders that hold the files; `python eval/inputs.py check` verifies it.
+# No file here is in git, and none is distributed with this release. The imitation records also hold q_ref, the reference poses
+# retargeted from the KIT and CMU clips (third-party data).
+
+[tracking]
+what = "Supplementary Tables S8 and S12 (tracking accuracy): the scoring records of the one-clip policies and specialists, and the generalist's Table 2 re-score"
+
+[tracking.oneclip]
+what = "the scoring record of each one-clip policy from scratch, the first of three successive completing checkpoints (EMA): one deterministic rollout from frame 0 on its own clip, written by the run's scorer (q, q_ref, mm, rew, done, clip_end)"
+01_KIT_8_WalkingStraightForwards09 = { path = "tracking/oneclip/01_KIT_8_WalkingStraightForwards09_rec.npz", sha256 = "c25def9cf3b4a82e3bbef9622b2b8c73431c2e3ea22b036618669c49b8e69f8e", bytes = 225752, frames = 633, checkpoint_sha256 = "b599e879222fee32a8c13543e7b91415ba42989188f67954757d9e7ccc9ce974" }
+02_KIT_11_WalkingStraightForwards02 = { path = "tracking/oneclip/02_KIT_11_WalkingStraightForwards02_rec.npz", sha256 = "c12892252ecb8523295e52375aff79ba3a88364e811cf7f12934a2bd420e18fb", bytes = 191060, frames = 535, checkpoint_sha256 = "0ab757f97bd11c6454ea2fd1e902747346408c80baf399c0f31e46cd39d2c879" }
+03_KIT_9_walking_run01 = { path = "tracking/oneclip/03_KIT_9_walking_run01_rec.npz", sha256 = "b633e3d0b383a6e8cc5841bcf6c1c0c51048ad95d9c908dba81e1743d94bd0f5", bytes = 170174, frames = 476, checkpoint_sha256 = "d132460d0dd690675140d57bf410ebafcd7ceb3f4a25a96e634fc8bea6f0ab9d" }
+04_KIT_205_walking_run03 = { path = "tracking/oneclip/04_KIT_205_walking_run03_rec.npz", sha256 = "b2d10826622fefdb44eae577dd05e75271ab9bd6664046f71a881643d384a9a2", bytes = 183272, frames = 513, checkpoint_sha256 = "8a96fabd02bdc4a3b5d9cf6b5bb00f4a782e60d513f27b11dbb68964e8653e50" }
+05_KIT_348_turn_right09 = { path = "tracking/oneclip/05_KIT_348_turn_right09_rec.npz", sha256 = "52b8c0d1eab04ae22f9fd31be51cc25face74e937d4db6c7cc3de1c81d2ac225", bytes = 233540, frames = 655, checkpoint_sha256 = "7310adbc65ec54aecf43ac88db49cba2fc4be8803a85057037eb80b46ea3493e" }
+06_KIT_424_turn_left06 = { path = "tracking/oneclip/06_KIT_424_turn_left06_rec.npz", sha256 = "6139f68dfe61ec1fd063275d6d0b56e0aaf965a436c82e227df376c84d7850a2", bytes = 253010, frames = 710, checkpoint_sha256 = "20f56e10fa52eecbfd6ccf1d904519dd6ae9327c5ad5b87374890585d3dc610d" }
+08_Transitions_mocap_mazen_c3d_jumpinplace_push = { path = "tracking/oneclip/08_Transitions_mocap_mazen_c3d_jumpinplace_push_rec.npz", sha256 = "b17fd91231e50ca4572dc19d7ffc4f692892bc93df7b8f9cd74e8b9b1ba3ca32", bytes = 210176, frames = 589, checkpoint_sha256 = "a53763d032c1c5b59144c30bca43e97e601f3c698be9269a95e81b8b38d93496" }
+11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace = { path = "tracking/oneclip/11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace_rec.npz", sha256 = "32e2f33773a734ee61a446f7c9f23fd9264ba9024f8b72405b1c92cfd8e7db04", bytes = 210530, frames = 590, checkpoint_sha256 = "f66c9a7b6071fd248ad66d3ec6299e4dccdf90e51ab3f1607afe5d735f0e0b10" }
+15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180 = { path = "tracking/oneclip/15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180_rec.npz", sha256 = "a74adacda9ccacd5ce37ff590a2ffc219e89b26f17b2e69589913ed7b8b8052e", bytes = 346466, frames = 974, checkpoint_sha256 = "a52b3eb6dbaed7c803542a06ad755fee22efac433cf9a6820eca37bb183adb9e" }
+17_Transitions_mocap_mazen_c3d_walksideways_running = { path = "tracking/oneclip/17_Transitions_mocap_mazen_c3d_walksideways_running_rec.npz", sha256 = "4db9c25d0e4113ee37eca55fd9733f55c241e8e0397b86eec9b2556da0635ed1", bytes = 258320, frames = 725, checkpoint_sha256 = "5a8ba37b904b96ba81960da4496df5a1b256a561a9f2732465421eecfdbeada1" }
+21_dance_jumpinplace = { path = "tracking/oneclip/21_dance_jumpinplace_rec.npz", sha256 = "b5f7d0bfd88d0a15e7fcd8e9c8288a714fb2245f315984986223bd71e27e84e8", bytes = 278852, frames = 783, checkpoint_sha256 = "6cac9a29a011b9894d0e4092ff5bf168b468212121cdd783979a5b948d1b56b4" }
+22_pickup_clip = { path = "tracking/oneclip/22_pickup_clip_rec.npz", sha256 = "040be708060245c64eb37dfa71f24bfd56b4dad5f91598f3e64999bfba701189", bytes = 165218, frames = 462, checkpoint_sha256 = "f66a107234dab0960e96f35a832b641abe28720e779839a763d8ea19d96e09ee" }
+25_KIT_291_wave01 = { path = "tracking/oneclip/25_KIT_291_wave01_rec.npz", sha256 = "85d37bb5f3ada8eca349f9833a859a6a7e550f90a2c5a666bb7fb6f2c3cae097", bytes = 132296, frames = 369, checkpoint_sha256 = "416fa6d4118d2eb19ce33c7dee9dd811176d999537e0e2daffdde2b7e40b5440" }
+26_KIT_3_wave_both01 = { path = "tracking/oneclip/26_KIT_3_wave_both01_rec.npz", sha256 = "1087c12c800478366165be9ed6f08ac1a533d5bd757af1b44e69a33c88eddc34", bytes = 141500, frames = 395, checkpoint_sha256 = "c6396cfd72770e71e9746fb1d7a5e89a01b4be0bb85c96a5df9ab3172afb5b31" }
+
+[tracking.specialists]
+what = "the scoring record of each specialist fine-tuned from the generalist, at the checkpoint the paper quotes (EMA): one deterministic rollout from frame 0 on its own clip, written by the run's scorer (q, q_ref, mm, rew, done, clip_end)"
+dance_R2 = { path = "tracking/specialists/dance_R2_rec.npz", sha256 = "81f2e9b275fff7bcc3ee8b63f5bd2c62e363113814aa37bc083e07edff5e92b5", bytes = 278852, frames = 783, checkpoint_sha256 = "fc9b6c1c646a68487bf04086ffe63752a9c69ef5e1cbb16f63e9211860efc8a7" }
+pickup_R2 = { path = "tracking/specialists/pickup_R2_rec.npz", sha256 = "fdd4e925db9c11d3c51700c1f371f86d96cb50e47bc8cff13f5f1f201a72179e", bytes = 165218, frames = 462, checkpoint_sha256 = "16680a7968f6c34c57bc78a593f8aee13ca0152e9a82c21d57166fcadad34333" }
+handstand_R2 = { path = "tracking/specialists/handstand_R2_rec.npz", sha256 = "aec3cc22c0f262d5699cdd710f75377a276210a8a171f4b198a213d7f916eb95", bytes = 221858, frames = 622, checkpoint_sha256 = "034110bf362b4d5d02c91b3b7c61601e9318a4d59d389832ad41ffe80e001e78" }
+kick360_k356 = { path = "tracking/specialists/kick360_k356_rec.npz", sha256 = "24bcb82f07b7cc89e1da548acc4f56835cb6a2c2cec2d49cb76452290504d6df", bytes = 250178, frames = 702, checkpoint_sha256 = "e01938bbfd43e1c63e1b4d6366b0df745ac4c44312c30620c7af9306f83a7c69" }
+
+[tracking.generalist]
+what = "the generalist at epoch 1,080 (EMA), training seeds 2 to 4: the paper's Table 2 JSON, the re-score of the same checkpoint by the same scorer (which also saves the poses it scored), and per evaluation seed 0 to 2 the per-clip errors and the captured q / q_ref"
+[tracking.generalist.s2]
+checkpoint_sha256 = "001c33eb3e573e9d683a73b28bbcb85ced5fa27f2a5f026b85e6d5c26120da17"
+table2_json = { path = "tracking/generalist/s2/s2_old_ep1080_ema_mmproto_sto.json", sha256 = "ffabc58174c8b2f7ebc064095d527459702bc98c4d78ae87db66e659078171c8", bytes = 519901, what = "the paper's Table 2 output for this seed" }
+rescore_json = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto.json", sha256 = "947b871f661ceb53232af6bc30ee1bd6b76d93df62ee2ef93de194f8ae7222df", bytes = 519901, what = "the re-score's output" }
+errors_s0 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s0.npz", sha256 = "42c2c3519338ad53e094aa8a7e89a07aaa8cb0735cb1fa9ce6cf56a38858bd98", bytes = 2760500, what = "evaluation seed 0: per clip, per-step errors, mm and valid-step counts" }
+errors_s1 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s1.npz", sha256 = "f28f4ab170f81b1210bbf3a66c6a4e7cefc16504f0351dba3224db690dda2bbe", bytes = 2760134, what = "evaluation seed 1: per clip, per-step errors, mm and valid-step counts" }
+errors_s2 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s2.npz", sha256 = "3958cc68f177fb48e3784c7cffcc033ed8499fc8bbe10fb0c4bdeccc05784068", bytes = 2759894, what = "evaluation seed 2: per clip, per-step errors, mm and valid-step counts" }
+qcap_s0 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s0_qcap.npz", sha256 = "b13bcedf839a84afce644e45745af9b11f779beea53d1082ab9a7d5f0faf1dde", bytes = 18192007, what = "evaluation seed 0: per clip, the q and q_ref the scorer read" }
+qcap_s1 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s1_qcap.npz", sha256 = "a5bbc7094f976aa959b7764a0389e37f9a8c59f0386a220798acd5a170ef7bd9", bytes = 18192256, what = "evaluation seed 1: per clip, the q and q_ref the scorer read" }
+qcap_s2 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s2_qcap.npz", sha256 = "e140db0a2c0cbef587d0126e7c4fa0a5ddc467d476ee90c690a21192f7030b22", bytes = 18192179, what = "evaluation seed 2: per clip, the q and q_ref the scorer read" }
+
+[tracking.generalist.s3]
+checkpoint_sha256 = "82e171b061b18c1e013c460c3dc1d194890724c11d67bd6cc75c5e5d72b73e8f"
+table2_json = { path = "tracking/generalist/s3/s3_old_ep1080_ema_mmproto_sto.json", sha256 = "ac67a4bcfda2e658fcdfa8f54c47f199f5a80b33871f741c36d409813233457e", bytes = 519524, what = "the paper's Table 2 output for this seed" }
+rescore_json = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto.json", sha256 = "7ea0fc886a518d599d7a5804aac5e268fa65a437032d6cf1b7dabaaf7429910e", bytes = 519524, what = "the re-score's output" }
+errors_s0 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s0.npz", sha256 = "23ff8eab80eb2165dee4bb94a1b4da68dcec95de2723a4abd0d81213e09a5b03", bytes = 2761584, what = "evaluation seed 0: per clip, per-step errors, mm and valid-step counts" }
+errors_s1 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s1.npz", sha256 = "3bcab959db2d1e37cd9aabc3efb99fc8da0e00187d427b5f00cdd26adad897fc", bytes = 2761203, what = "evaluation seed 1: per clip, per-step errors, mm and valid-step counts" }
+errors_s2 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s2.npz", sha256 = "b71419ac74969ac1dcafb13c3097bd94e209b5a1c0b13f7cf90c0fce35ed83aa", bytes = 2761031, what = "evaluation seed 2: per clip, per-step errors, mm and valid-step counts" }
+qcap_s0 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s0_qcap.npz", sha256 = "65cf36d92ea0a2a6dac0ce0c772df4e1270e8abcacad2ab3fa607ba73c3b5cfe", bytes = 18200671, what = "evaluation seed 0: per clip, the q and q_ref the scorer read" }
+qcap_s1 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s1_qcap.npz", sha256 = "9611a5e634e15011362fbc0a058ca9201d310e14946bdec2b672180904a26ce3", bytes = 18200622, what = "evaluation seed 1: per clip, the q and q_ref the scorer read" }
+qcap_s2 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s2_qcap.npz", sha256 = "f95261a77214a965e457adb91529ad64f983f6e85ba12bfd61699fe892719d47", bytes = 18200851, what = "evaluation seed 2: per clip, the q and q_ref the scorer read" }
+
+[tracking.generalist.s4]
+checkpoint_sha256 = "5e8c5d452bb5bb0206f02a927b50c2475d50810d334fe52c6a3e9c0afd4a7f77"
+table2_json = { path = "tracking/generalist/s4/s4_old_ep1080_ema_mmproto_sto.json", sha256 = "9061d273a7ec53fe6c128f9df435578e74bb9c5008f5f558afb70201cc34c4a4", bytes = 519681, what = "the paper's Table 2 output for this seed" }
+rescore_json = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto.json", sha256 = "2cc2be9be5533cbeb262ea8ab264d59f62975c03aebb4e585985ee32bcf1ad5a", bytes = 519681, what = "the re-score's output" }
+errors_s0 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s0.npz", sha256 = "62bafcadd57f0a3cf1fcc8f6094350aac13a3ba6dbc34f8d110fe4645be0ee99", bytes = 2759175, what = "evaluation seed 0: per clip, per-step errors, mm and valid-step counts" }
+errors_s1 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s1.npz", sha256 = "ee73ff7f22459bfc8c9cec3ab26e59910e283c069d9803663ba260706f1baad1", bytes = 2759191, what = "evaluation seed 1: per clip, per-step errors, mm and valid-step counts" }
+errors_s2 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s2.npz", sha256 = "425b4fc38e009def20262a15218a2913cda76c736b5bdfe54f0346e3cea5a73e", bytes = 2758644, what = "evaluation seed 2: per clip, per-step errors, mm and valid-step counts" }
+qcap_s0 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s0_qcap.npz", sha256 = "c97da37e35a736ba1051250d7274aef39fba319eec5cba8bb3479cfa02e335f7", bytes = 18168750, what = "evaluation seed 0: per clip, the q and q_ref the scorer read" }
+qcap_s1 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s1_qcap.npz", sha256 = "1a4a33b3ca871c424ffb61eeb6d405db24fd618f4029becd62576a5c0e772cad", bytes = 18169234, what = "evaluation seed 1: per clip, the q and q_ref the scorer read" }
+qcap_s2 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s2_qcap.npz", sha256 = "dc659cedefe7ef16fe2249213583206c5b7027c8944f0082f55ef7c14f04ac7a", bytes = 18169412, what = "evaluation seed 2: per clip, the q and q_ref the scorer read" }
+
+[table2]
+what = "MuscleMimic's Table 2 protocol on our generalists (the scorer's JSON and per evaluation seed its per-clip errors): the 108 held-out KIT clips, sampled actions, evaluation seeds 0 to 2"
+[table2.generalist_s2]
+what = "the generalist, training seed 2, epoch 1,080 (EMA); the same files as [tracking.generalist.s2]"
+checkpoint_sha256 = "001c33eb3e573e9d683a73b28bbcb85ced5fa27f2a5f026b85e6d5c26120da17"
+json = { path = "tracking/generalist/s2/s2_old_ep1080_ema_mmproto_sto.json", sha256 = "ffabc58174c8b2f7ebc064095d527459702bc98c4d78ae87db66e659078171c8", bytes = 519901 }
+errors_s0 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s0.npz", sha256 = "42c2c3519338ad53e094aa8a7e89a07aaa8cb0735cb1fa9ce6cf56a38858bd98", bytes = 2760500 }
+errors_s1 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s1.npz", sha256 = "f28f4ab170f81b1210bbf3a66c6a4e7cefc16504f0351dba3224db690dda2bbe", bytes = 2760134 }
+errors_s2 = { path = "tracking/generalist/s2/ep1080_ema_mmproto_sto_s2.npz", sha256 = "3958cc68f177fb48e3784c7cffcc033ed8499fc8bbe10fb0c4bdeccc05784068", bytes = 2759894 }
+
+[table2.generalist_s3]
+what = "the generalist, training seed 3, epoch 1,080 (EMA); the same files as [tracking.generalist.s3]"
+checkpoint_sha256 = "82e171b061b18c1e013c460c3dc1d194890724c11d67bd6cc75c5e5d72b73e8f"
+json = { path = "tracking/generalist/s3/s3_old_ep1080_ema_mmproto_sto.json", sha256 = "ac67a4bcfda2e658fcdfa8f54c47f199f5a80b33871f741c36d409813233457e", bytes = 519524 }
+errors_s0 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s0.npz", sha256 = "23ff8eab80eb2165dee4bb94a1b4da68dcec95de2723a4abd0d81213e09a5b03", bytes = 2761584 }
+errors_s1 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s1.npz", sha256 = "3bcab959db2d1e37cd9aabc3efb99fc8da0e00187d427b5f00cdd26adad897fc", bytes = 2761203 }
+errors_s2 = { path = "tracking/generalist/s3/ep1080_ema_mmproto_sto_s2.npz", sha256 = "b71419ac74969ac1dcafb13c3097bd94e209b5a1c0b13f7cf90c0fce35ed83aa", bytes = 2761031 }
+
+[table2.generalist_s4]
+what = "the generalist, training seed 4, epoch 1,080 (EMA); the same files as [tracking.generalist.s4]"
+checkpoint_sha256 = "5e8c5d452bb5bb0206f02a927b50c2475d50810d334fe52c6a3e9c0afd4a7f77"
+json = { path = "tracking/generalist/s4/s4_old_ep1080_ema_mmproto_sto.json", sha256 = "9061d273a7ec53fe6c128f9df435578e74bb9c5008f5f558afb70201cc34c4a4", bytes = 519681 }
+errors_s0 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s0.npz", sha256 = "62bafcadd57f0a3cf1fcc8f6094350aac13a3ba6dbc34f8d110fe4645be0ee99", bytes = 2759175 }
+errors_s1 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s1.npz", sha256 = "ee73ff7f22459bfc8c9cec3ab26e59910e283c069d9803663ba260706f1baad1", bytes = 2759191 }
+errors_s2 = { path = "tracking/generalist/s4/ep1080_ema_mmproto_sto_s2.npz", sha256 = "425b4fc38e009def20262a15218a2913cda76c736b5bdfe54f0346e3cea5a73e", bytes = 2758644 }
+
+[table2.r14_ep1320]
+what = "the seed-2 generalist run on to epoch 1,500 (R14, the KIT training clips), training seed 2, epoch 1,320 (EMA): its crossing of MuscleMimic's success"
+checkpoint_sha256 = "143fa9f81d11e4e63fb29947457b99c59b587be4e154949437e9bd5382ee2565"
+json = { path = "table2/r14_ep1320/ep1320_ema_mmproto_sto.json", sha256 = "0121bae390a45abf92d87e29d4f717c7f6028cea483a9396838c29db698e3600", bytes = 518986 }
+errors_s0 = { path = "table2/r14_ep1320/ep1320_ema_mmproto_sto_s0.npz", sha256 = "c2e67ddf2729a2ef09ed2467520bb5f19ef0f742637e47f75bdc0f0b9af6048f", bytes = 2763257 }
+errors_s1 = { path = "table2/r14_ep1320/ep1320_ema_mmproto_sto_s1.npz", sha256 = "51ac22fbfcff3bf93db44df6949703e2ad54b168d73c5b1700725bbbbcc2f1eb", bytes = 2762826 }
+errors_s2 = { path = "table2/r14_ep1320/ep1320_ema_mmproto_sto_s2.npz", sha256 = "33fd76b4caa7ce8a3a7570b24d56d136bf1951664539ac7e0d4918c40eb3fe22", bytes = 2763088 }
+
+[table2.r14_ep1500]
+what = "the same run at its end, epoch 1,500 (EMA)"
+checkpoint_sha256 = "7b5c95bdfabdcb189a53687757b71bbf32a9d7b465bc1c9a2964d0c7ac60127e"
+json = { path = "table2/r14_ep1500/ep1500_ema_mmproto_sto.json", sha256 = "7ff423a16c8350dc6c40907ed36c436fb1bde55f3aced5dbd89cab399fa0827c", bytes = 518463 }
+errors_s0 = { path = "table2/r14_ep1500/ep1500_ema_mmproto_sto_s0.npz", sha256 = "cc5279df51a5375cef4fc36df3dd9695441050d059cb18befb8f0bcd151838f5", bytes = 2764865 }
+errors_s1 = { path = "table2/r14_ep1500/ep1500_ema_mmproto_sto_s1.npz", sha256 = "71d22da0ce81b2fb0dc57f9a5d2e5d43317c8b8a693892afa14f3e03e1cb4959", bytes = 2764809 }
+errors_s2 = { path = "table2/r14_ep1500/ep1500_ema_mmproto_sto_s2.npz", sha256 = "3dc855974094f5f6b8a24dcde59d24d205d5310b72e6b636d96d3d7cff119dc1", bytes = 2764245 }
+
+[table2.r14_ep1080]
+what = "the seed-2 generalist run on to epoch 1,500 (R14, the KIT training clips), training seed 2, epoch 1,080 (EMA): a point of its success curve (Fig. 2b)"
+json = { path = "table2/r14_ep1080/ep1080_ema_mmproto_sto.json", sha256 = "adda58026b5049e355c53c8936fdcee0ae887156e8370a6cfe83720860e391c8", bytes = 519901 }
+errors_s0 = { path = "table2/r14_ep1080/ep1080_ema_mmproto_sto_s0.npz", sha256 = "42c2c3519338ad53e094aa8a7e89a07aaa8cb0735cb1fa9ce6cf56a38858bd98", bytes = 2760500 }
+errors_s1 = { path = "table2/r14_ep1080/ep1080_ema_mmproto_sto_s1.npz", sha256 = "f28f4ab170f81b1210bbf3a66c6a4e7cefc16504f0351dba3224db690dda2bbe", bytes = 2760134 }
+errors_s2 = { path = "table2/r14_ep1080/ep1080_ema_mmproto_sto_s2.npz", sha256 = "3958cc68f177fb48e3784c7cffcc033ed8499fc8bbe10fb0c4bdeccc05784068", bytes = 2759894 }
+
+[table2.r14_ep1200]
+what = "the seed-2 generalist run on to epoch 1,500 (R14, the KIT training clips), training seed 2, epoch 1,200 (EMA): a point of its success curve (Fig. 2b)"
+json = { path = "table2/r14_ep1200/ep1200_ema_mmproto_sto.json", sha256 = "57ce47cb2121dec2b9221eea35f39485b50fda86dffaae781bc87865a2732781", bytes = 520169 }
+errors_s0 = { path = "table2/r14_ep1200/ep1200_ema_mmproto_sto_s0.npz", sha256 = "f89929b243e525690324d867f4559f10327fbb906838fcaccb3516ac10b580f7", bytes = 2761834 }
+errors_s1 = { path = "table2/r14_ep1200/ep1200_ema_mmproto_sto_s1.npz", sha256 = "24fe312364dcae595a3d7978afe15ec11e60d52e9f3c0c62fc86168e15ed1b91", bytes = 2761736 }
+errors_s2 = { path = "table2/r14_ep1200/ep1200_ema_mmproto_sto_s2.npz", sha256 = "6bbece24f9da5d48aee2723a643550f43736ad4dbcd5fa22c2ae1bfa472903e2", bytes = 2761519 }
+
+[table2.r14_ep1260]
+what = "the seed-2 generalist run on to epoch 1,500 (R14, the KIT training clips), training seed 2, epoch 1,260 (EMA): a point of its success curve (Fig. 2b)"
+json = { path = "table2/r14_ep1260/ep1260_ema_mmproto_sto.json", sha256 = "6706ef236a258d023c5a77db8113d8d501caafa6ce4477d458a3f031b0823c2b", bytes = 520003 }
+errors_s0 = { path = "table2/r14_ep1260/ep1260_ema_mmproto_sto_s0.npz", sha256 = "6594d5f27999add05195d41e25bc72be862f3ffb30c9512efab5fa0edf57b7fc", bytes = 2762390 }
+errors_s1 = { path = "table2/r14_ep1260/ep1260_ema_mmproto_sto_s1.npz", sha256 = "527a7bcea86b3504a5f060ce2e03789cb5516c24a13a3de72fa1a6e4b892b51e", bytes = 2762449 }
+errors_s2 = { path = "table2/r14_ep1260/ep1260_ema_mmproto_sto_s2.npz", sha256 = "da121c1a3988b4ce86bb046b02b16b93b796a2f77139b22c9565450fefd1da9f", bytes = 2762358 }
+
+[table2.r14_ep1440]
+what = "the seed-2 generalist run on to epoch 1,500 (R14, the KIT training clips), training seed 2, epoch 1,440 (EMA): a point of its success curve (Fig. 2b)"
+json = { path = "table2/r14_ep1440/ep1440_ema_mmproto_sto.json", sha256 = "9014268a5b501678c9f210f4ca4bf651b7cf92d4b1b30239375b1f89676ed196", bytes = 518433 }
+errors_s0 = { path = "table2/r14_ep1440/ep1440_ema_mmproto_sto_s0.npz", sha256 = "a0e95c1e86150eab92ea21d214327590092980b19f7e19dca0f88a49ff56c9d2", bytes = 2764189 }
+errors_s1 = { path = "table2/r14_ep1440/ep1440_ema_mmproto_sto_s1.npz", sha256 = "c3f6153dfd1f11cb5d05e2d202483c1212ed9accd6e8445bb2d85ddb270e29d6", bytes = 2764636 }
+errors_s2 = { path = "table2/r14_ep1440/ep1440_ema_mmproto_sto_s2.npz", sha256 = "bf1a14873a1ad62f8b8c44c2ffdac30425e242a44b2c80e3ddfed17cbdf0bf6f", bytes = 2763825 }
+
+[jump]
+what = "the tracked jump-in-place (R7), elastic and rigid tendons, epoch 1,050 (EMA): one deterministic rollout each from frame 0 of the jump clip (q, q_ref, rew, mm, done, clip_end, dt), re-rolled from the checkpoint for the paper's renders; it gives the scoring rollout's rise and flight exactly"
+r7_elastic = { path = "jump/r7_elastic_ep1050_ema_rec.npz", sha256 = "8c004a7f3fbbe28aa3e92192da9257f8d4519bd9b61499943873c2b5c586f5b3", bytes = 210176, body = "M356C-SRC", checkpoint_sha256 = "794b4e6abd9d7c1a474983530af00c8a1a178be2fbc0832fb17ff2b3ffe47bff" }
+r7_rigid = { path = "jump/r7_rigid_ep1050_ema_rec.npz", sha256 = "7c1c701628353a100f51aad043b3df96117d7a8ac13ebb513b9225bc4608b6dc", bytes = 210176, body = "M356R-SRC", checkpoint_sha256 = "49752fc3b29a38871daf833542edee0dcb80d2c9d9628cd66fe031b7ef09e724" }
+r7_elastic_energy = { path = "jump/r7_elastic_ep1050_energy.npz", sha256 = "bece74991198b513aca6029e3139f7ee2ba7d036654ba39203fbd129fd1b7741", bytes = 37017063, body = "M356C-SRC", what = "the same checkpoint's rollout re-run with every substep's fibre length and activation recorded (lce_in, lce, a per 2 ms substep); its control-step q equals the scorer's rollout bitwise" }
+r7_rigid_energy = { path = "jump/r7_rigid_ep1050_energy.npz", sha256 = "4343757b3ddd2c65b7e12b068bd91b28cb846b3eb5ecfe363cbd354c96d50abd", bytes = 37017063, body = "M356R-SRC", what = "as r7_elastic_energy, for the rigid-tendon body" }
+
+[benchmark]
+what = "the step-time benchmark's start states (Fig. 1c): the held-out corpus of recorded states (q, the law-chart qd, the contact warm start, u, a), fibre lengths equilibrated once on each law's case; the first n states are timed"
+corpus_millard = { path = "benchmark/c8192_e0w3c_heldout_v2_m356csrc.npz", sha256 = "6fe5e5cfe5e21ecfbd1dec751dd086f2f232c53e70eded04ff67d06e43abee12", bytes = 43878392, body = "M356C-SRC", what = "8,192 states, fibres equilibrated on M356C-SRC (Millard et al.)" }
+corpus_geyer = { path = "benchmark/c8192_e0w3c_heldout_v2_g356src.npz", sha256 = "4bd894dbaa2a7fb76f1d69c1e8759ca33200e6bc28d29169d61e7f0799fa23b1", bytes = 43878392, body = "G356-SRC", what = "the same 8,192 states, fibres equilibrated on G356-SRC (Geyer and Herr)" }
+
+[grad_precision]
+what = "Supplementary Table S2's recorded run: the production gradient over 1, 4 and 16 control steps against float64 finite differences of the CPU law (32 states per cell, 4 directional pairs per state)"
+gpu = { path = "grad_precision/gpu.npz", sha256 = "e19a97aa8de3aac2f89c06721b76f584f30f503629d3804b865243e7e1e0f8af", bytes = 9978, body = "M356C-SRC", what = "the production directional derivatives and their finiteness" }
+fd_law = { path = "grad_precision/fd_law.npz", sha256 = "673594e7e8127422111c5c351f8164da62e7c067910befde41a8e6d17771ce37", bytes = 56830, body = "M356C-SRC", what = "the float64 central differences per step size and which pairs are kinked" }
+prep = { path = "grad_precision/prep.npz", sha256 = "4954014cfcb7522cca2625017cf8f5adbc5dfbfe8cb85c72ca5edd896e75dba0", bytes = 1879924, body = "M356C-SRC", what = "the start states and directions (the run's input record; not read by table.py)" }
+
+[jump_r18]
+what = "the jump for height (R18, Supplementary Note 11, abstract): per run, the scorer's apex curve (one deterministic rollout per saved Polyak checkpoint, COM apex rise above standing over the first flight). Run 2 of each arm scored at the scoring env's 1.4 m pelvis ceiling and with it lifted to 10 m; run 2's elastic later saves (2699, 2704) scored apart (late). checkpoint_sha256: the run's best policy (10.7 MB slim, actor + EMA)"
+elastic_run1 = { path = "jump_r18/elastic_run1.curve.json", sha256 = "31dd61794afb601c69ebcc7de5d3ed14257a470e089f0061f9641ba339bc5b10", bytes = 1890, body = "M356C-SRC", ceiling_m = 1.4, run = 1, checkpoint = "fullbody_sapo_ep0411_ema", checkpoint_sha256 = "56bffaaf790be7f5aa1b6b7fc8d0480bef1705aa41539bd8adbcbe74041015cc" }
+elastic_run2_ceiling1p4 = { path = "jump_r18/elastic_run2_ceiling1p4.curve.json", sha256 = "2264e19cd2ce0d0f2cbd8d81c523204669a58232b22b5d852e22d4443d959713", bytes = 1388, body = "M356C-SRC", ceiling_m = 1.4, run = 2 }
+elastic_run2_ceiling10 = { path = "jump_r18/elastic_run2_ceiling10.curve.json", sha256 = "097f09195ed437ededa4ecb8faf1fc533648aff93ce0a363e054f359300e29bc", bytes = 1386, body = "M356C-SRC", ceiling_m = 10.0, run = 2, checkpoint = "fullbody_sapo_ep0452_ema", checkpoint_sha256 = "8a336b91f6f2a38d7c8bf22738b75817eeb018723ea88e0413e733d923bd6baf" }
+elastic_run2_late = { path = "jump_r18/elastic_run2_late.curve.json", sha256 = "a7821955caa951745dd8753c75db9815560e18f2491502488a3cea30e5336394", bytes = 509, body = "M356C-SRC", ceiling_m = 1.4, run = 2 }
+elastic_run3 = { path = "jump_r18/elastic_run3.curve.json", sha256 = "84a1790ee7e4d4d204dcfcadd69a1ef80e244734871158ea2714939ab9dd6d11", bytes = 1890, body = "M356C-SRC", ceiling_m = 1.4, run = 3, checkpoint = "fullbody_sapo_ep0446_ema", checkpoint_sha256 = "9a430cb1691f5a07ae3c8cfd78b7d57a35fab250da8ec2653c43abce7cae657c" }
+rigid_run1 = { path = "jump_r18/rigid_run1.curve.json", sha256 = "055c3c94462be5675fa283168b27f31102b011ec86327df04aeb09da5a35481e", bytes = 2137, body = "M356R-SRC", ceiling_m = 1.4, run = 1, checkpoint = "fullbody_sapo_ep0356_ema", checkpoint_sha256 = "e093224226839bb5a51591d479910956cf2025f35d518afc3926139e4098176a" }
+rigid_run2_ceiling1p4 = { path = "jump_r18/rigid_run2_ceiling1p4.curve.json", sha256 = "fe6b4e8a4503940a7016877e0712fabf9d7f2a5da88cef14af069a35cbdb7b12", bytes = 1891, body = "M356R-SRC", ceiling_m = 1.4, run = 2 }
+rigid_run2_ceiling10 = { path = "jump_r18/rigid_run2_ceiling10.curve.json", sha256 = "fe6b4e8a4503940a7016877e0712fabf9d7f2a5da88cef14af069a35cbdb7b12", bytes = 1891, body = "M356R-SRC", ceiling_m = 10.0, run = 2, checkpoint = "fullbody_sapo_ep0302_ema", checkpoint_sha256 = "302fc829dc07b9f925e98111c31a52b845def47e0ab304fce535d916a44d8ab0" }
+rigid_run3 = { path = "jump_r18/rigid_run3.curve.json", sha256 = "7f9de375994a1f0d04572f311155960757d51287aaeecdbafbd7de80d447f675", bytes = 2133, body = "M356R-SRC", ceiling_m = 1.4, run = 3, checkpoint = "fullbody_sapo_ep0298_ema", checkpoint_sha256 = "8697714e7437a560321e01f470839e0f9eb5bdc096ec1b78a0007fbb723cfeec" }
+
+[static_force]
+what = "the jump for height's (R18) rollout records read by Supplementary Note 11's static-force analysis: one deterministic rollout of each run's best checkpoint (q per control step)"
+r18_run1_elastic = { path = "static_force/r18_run1_elastic_rec.npz", sha256 = "5ded19590c7b66c539dcbf3dc827a027a3eaf06e824d575c6b60a4e42ef1c763", bytes = 404654, body = "M356C-SRC", what = "run 1's best (fullbody_sapo_ep0411_ema, actor epoch 311)" }
+r18_run1_rigid = { path = "static_force/r18_run1_rigid_rec.npz", sha256 = "a333fbb6673c1ca526d4b1542fe7c0f721139f5c3a3186cfc3a3654198614c22", bytes = 308030, body = "M356R-SRC", what = "run 1's best (fullbody_sapo_ep0356_ema, actor epoch 256)" }
+r18_run2_elastic = { path = "static_force/r18_run2_elastic_rec.npz", sha256 = "f2bb9fd75e1cbd9a8b635760a769e520dec63b8133518fcc0f68470bfb5dc02d", bytes = 68576, body = "M356C-SRC", what = "run 2's best (fullbody_sapo_ep0452_ema, actor epoch 352), scored with the ceiling lifted" }
+r18_run2_rigid = { path = "static_force/r18_run2_rigid_rec.npz", sha256 = "2e4009d3c276b3c0eab7512ffd4c566058b7acbd1accb35b75e110b143ce97b7", bytes = 112472, body = "M356R-SRC", what = "run 2's best (fullbody_sapo_ep0302_ema, actor epoch 202), scored with the ceiling lifted" }
+
+[walk]
+what = "the walking policies' evaluation records: 8 starts x 10 s, sampled actions, EMA epoch 2,000 (q, qvel, activation with l_ce, per 10 ms)"
+[walk.x016_1]
+what = "the kept walking policy (elastic tendons, 1.3 m/s command, seed 4)"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "3510b88535acbd5d96b064dbf04521d9053df1a23a41d338b75818f398908518"
+start0 = { path = "walk/x016_1/ema_start0.dnrec", sha256 = "220cdafa1ee69724a5c156470cf6cb46f8dca544e7d16e6cedb0618ca6058b62", bytes = 38668718 }
+start1 = { path = "walk/x016_1/ema_start1.dnrec", sha256 = "1f20a53ec2b517a14a14b0a3c6b053bd1feab7ee5c6f5737560e700879d2f05b", bytes = 38668718 }
+start2 = { path = "walk/x016_1/ema_start2.dnrec", sha256 = "225e10d7445778a0e75d96e20ddeeb6dd8fcfc46a8c33c764b006a9bd769beeb", bytes = 38668718 }
+start3 = { path = "walk/x016_1/ema_start3.dnrec", sha256 = "9f1354cea62b6443b4a5b4a964d0db08d12c524d346db339c24709d89f7936f9", bytes = 38668718 }
+start4 = { path = "walk/x016_1/ema_start4.dnrec", sha256 = "faca3c7892c079d421ebfb629565e5f5cc767ee5e61931a0828b27b2337683e9", bytes = 38668718 }
+start5 = { path = "walk/x016_1/ema_start5.dnrec", sha256 = "afc0c90492cdb9e710244c97a991fe319d506334f884213d50f679e25035f926", bytes = 38668718 }
+start6 = { path = "walk/x016_1/ema_start6.dnrec", sha256 = "e7f67d70a910be3360e304b4ec0af781b7b34632f7e80bc2b4ff248b1db732b0", bytes = 38668717 }
+start7 = { path = "walk/x016_1/ema_start7.dnrec", sha256 = "206b3e1380e2432f8cc43eb853a5bc7283cc86898ab6913e3b5cd8bcab6e6521", bytes = 38668718 }
+
+[walk.r8]
+what = "the same reward on the rigid-tendon body (seed 4)"
+body = "M290R-SRC"
+law = "d16_soft_law_77dbb7213f26e821_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "b8f549d0f239be9481b8491d073624fca74917fdd0551475f7f94491705fd13b"
+start0 = { path = "walk/r8/ema_ep2000_all8_start0.dnrec", sha256 = "eee74f05eb8a2296545087a3b7584717047187d1ad0112009f245690f029cd6d", bytes = 38675218 }
+start1 = { path = "walk/r8/ema_ep2000_all8_start1.dnrec", sha256 = "4f72be64365f5aa691d5a5f70bba62f33a47503ba55ede0549f17b7420460e46", bytes = 38675218 }
+start2 = { path = "walk/r8/ema_ep2000_all8_start2.dnrec", sha256 = "f37b01598f681223926dfdabe60ef23f5ec6205e06a051620db0e63b8684cfe1", bytes = 38675218 }
+start3 = { path = "walk/r8/ema_ep2000_all8_start3.dnrec", sha256 = "e55f3f8710fa73bc72a7ea73319a12a687ca43662ad21d643ba0712689d19d16", bytes = 38675218 }
+start4 = { path = "walk/r8/ema_ep2000_all8_start4.dnrec", sha256 = "a68aab18c9e0795e8440e879e1f682911f3d3f65064eaeb07ce2c7be72206558", bytes = 38675218 }
+start5 = { path = "walk/r8/ema_ep2000_all8_start5.dnrec", sha256 = "b288ff7e717e6d09a7ecb09111bb73453b9f8eac26a5142bb0d4bb1d419f7f70", bytes = 38675218 }
+start6 = { path = "walk/r8/ema_ep2000_all8_start6.dnrec", sha256 = "4fc17b7b50193eaa37a032907309c11d8e301dbcb07a55e25546f00f10fb8549", bytes = 38675218 }
+start7 = { path = "walk/r8/ema_ep2000_all8_start7.dnrec", sha256 = "52c4f2947d2f13e6ba18430da25019b15a5badf73660684c9488876a376884a5", bytes = 38675218 }
+
+[walk.a01_elastic]
+what = "the sprint with the speed rewarded without a target (A01, elastic tendons, seed 3, EMA epoch 5,000): mean-action records, equal to the scored records"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+start0 = { path = "walk/a01_elastic/ema_mean_start0.dnrec", sha256 = "a7f9c60ed460564055736d7f9218b989e2893d27499b70d29bf3d40b2540a71b", bytes = 38668717 }
+start1 = { path = "walk/a01_elastic/ema_mean_start1.dnrec", sha256 = "3f34badcf6bc51ac84a01e11ff2e3aad6fb428eba5bb8789e36db5522ca1b49e", bytes = 38668717 }
+start2 = { path = "walk/a01_elastic/ema_mean_start2.dnrec", sha256 = "ceeccc9382ca5efab0411f0be633a51848ca57f7e6aac32b76c8818c73e8ecb9", bytes = 38668717 }
+start3 = { path = "walk/a01_elastic/ema_mean_start3.dnrec", sha256 = "8f68d0cb9dfc2c93bdbba957ef942d62393cb552bdbd3a64201cce8633b89d34", bytes = 38668718 }
+start4 = { path = "walk/a01_elastic/ema_mean_start4.dnrec", sha256 = "19154128b93348b05c94584eda93ec56a49dcbf625eb05b2514c51e2bb009b1c", bytes = 38668718 }
+start5 = { path = "walk/a01_elastic/ema_mean_start5.dnrec", sha256 = "61d89b5ea68cae95c0ac23f028bba739a3379fdc6192c468a24e865b48dfffb2", bytes = 38668717 }
+start6 = { path = "walk/a01_elastic/ema_mean_start6.dnrec", sha256 = "13549d15d2885b28863cb4079f347afd11e5bfdfe097eea5f0e4216bd175ca6f", bytes = 38668716 }
+start7 = { path = "walk/a01_elastic/ema_mean_start7.dnrec", sha256 = "0a1fa650cd5040bacca224405af03d48894899204c8c53f973a2da8399ad351f", bytes = 38668717 }
+
+
+[table2.millard_s2_ep0900]
+what = "the generalist, M356C-SRC (Millard muscles), training seed 2, epoch 900 (EMA): a point of Fig. 2b"
+json = { path = "table2/millard_s2_ep0900/ep0900_ema_mmproto_sto.json", sha256 = "c678458d49f0ae094b52cc6acf7ab74bbde3900ea72a000d95bcc0881a50ff91", bytes = 519429 }
+errors_s0 = { path = "table2/millard_s2_ep0900/ep0900_ema_mmproto_sto_s0.npz", sha256 = "3e4e6ec9d2df5d15e9cef0d200e72627effb53a80cd68633c6d80130f2371e6b", bytes = 2758089 }
+errors_s1 = { path = "table2/millard_s2_ep0900/ep0900_ema_mmproto_sto_s1.npz", sha256 = "b41280e287a0200be28574fff6b81f7ee00a5777b0b49359a557c078a7d2db37", bytes = 2758142 }
+errors_s2 = { path = "table2/millard_s2_ep0900/ep0900_ema_mmproto_sto_s2.npz", sha256 = "b7c7bb3f3849f65c9eb12fa3eccd4e128eeba2dcfe5e55deea0ab55c37cc62db", bytes = 2757800 }
+
+[table2.millard_s3_ep0900]
+what = "the generalist, M356C-SRC (Millard muscles), training seed 3, epoch 900 (EMA): a point of Fig. 2b"
+json = { path = "table2/millard_s3_ep0900/ep0900_ema_mmproto_sto.json", sha256 = "e059fdd9fe098ffabb20035c6480e9cb57546e7c26e96d42b50e5e06307b02bf", bytes = 520361 }
+errors_s0 = { path = "table2/millard_s3_ep0900/ep0900_ema_mmproto_sto_s0.npz", sha256 = "5dbd577f14961e7aa32ef47a0cf46cebd68744028ee1f1c945f5aef67b4c9639", bytes = 2755587 }
+errors_s1 = { path = "table2/millard_s3_ep0900/ep0900_ema_mmproto_sto_s1.npz", sha256 = "742eaa19c595ed4e5d7a42882848fdfb7dc86c421e3cf10cc53e5cc24d1619db", bytes = 2755876 }
+errors_s2 = { path = "table2/millard_s3_ep0900/ep0900_ema_mmproto_sto_s2.npz", sha256 = "3fd72b549ddcb67d01e13c9a22ccad31da4ff34dfd17b395149f8e7010caa10c", bytes = 2756062 }
+
+[table2.millard_s4_ep0840]
+what = "the generalist, M356C-SRC (Millard muscles), training seed 4, epoch 840 (EMA): a point of Fig. 2b"
+json = { path = "table2/millard_s4_ep0840/ep0840_ema_mmproto_sto.json", sha256 = "098a7f6f4c3498a32d1f7bdbac1e628b2b2eea0950d13d7a5f3398e527f1cefd", bytes = 519609 }
+errors_s0 = { path = "table2/millard_s4_ep0840/ep0840_ema_mmproto_sto_s0.npz", sha256 = "fa69dcc6df6505f7cd4acd469cd35ba2a96c05c0ad17dabde4041a9b799a0c3b", bytes = 2754944 }
+errors_s1 = { path = "table2/millard_s4_ep0840/ep0840_ema_mmproto_sto_s1.npz", sha256 = "a2b683628d73e5380815144f2acfcb8b08c555776a45ebf186b4241807a09889", bytes = 2755162 }
+errors_s2 = { path = "table2/millard_s4_ep0840/ep0840_ema_mmproto_sto_s2.npz", sha256 = "2c03e14d6800ab992ca8ae08c8fc957bceece32f4252fbf31874c142bf48e2cf", bytes = 2754860 }
+
+[table2.geyer_s2_ep0840]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 2, epoch 840 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s2_ep0840/ep0840_ema_mmproto_sto.json", sha256 = "0e00001f60003982a98163746bbd3df67f493508279e59af551d0b71fe637c80", bytes = 521815 }
+errors_s0 = { path = "table2/geyer_s2_ep0840/ep0840_ema_mmproto_sto_s0.npz", sha256 = "2dda9eadb695cbff7a62ff226c5553c94c09b19a65646147abaa8939db698e0e", bytes = 2756473 }
+errors_s1 = { path = "table2/geyer_s2_ep0840/ep0840_ema_mmproto_sto_s1.npz", sha256 = "a2c0fc2946324f6cfcd165c429cbe3fdb0852d3a26c42ee8d8a3961b7af44da0", bytes = 2755718 }
+errors_s2 = { path = "table2/geyer_s2_ep0840/ep0840_ema_mmproto_sto_s2.npz", sha256 = "49f68bb1975db77c4e4fd519c708aed1690ead47811561d065c2c9a6f6e907c3", bytes = 2755971 }
+
+[table2.geyer_s2_ep1080]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 2, epoch 1,080 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s2_ep1080/ep1080_ema_mmproto_sto.json", sha256 = "ab14215d654117dbdbec4f7b957a354b87c0ddac2b14cf2fcafb224cc3913155", bytes = 519520 }
+errors_s0 = { path = "table2/geyer_s2_ep1080/ep1080_ema_mmproto_sto_s0.npz", sha256 = "9631c6216d8e11ae7b6817e5988a57fd7e238a9f8a7b7e041f15301e112763f8", bytes = 2762410 }
+errors_s1 = { path = "table2/geyer_s2_ep1080/ep1080_ema_mmproto_sto_s1.npz", sha256 = "413d16939a600c488d1a17fcfab511e7548083e756e7136f6c30ed3749f01996", bytes = 2761713 }
+errors_s2 = { path = "table2/geyer_s2_ep1080/ep1080_ema_mmproto_sto_s2.npz", sha256 = "7f9d7c6fed82aaa49053684de5df1d722b9a723f7a195381cda7f77c167c880d", bytes = 2761842 }
+
+[table2.geyer_s3_ep0840]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 3, epoch 840 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s3_ep0840/ep0840_ema_mmproto_sto.json", sha256 = "226de2e765496b3eeffde42f1d5defaa1452ee92917b9dd0ecc14ef57cc0eb6d", bytes = 521173 }
+errors_s0 = { path = "table2/geyer_s3_ep0840/ep0840_ema_mmproto_sto_s0.npz", sha256 = "2c59aebd93ae506da77acad3a1445c228bfb308ec8c1ff9c413113fbddc7d830", bytes = 2757662 }
+errors_s1 = { path = "table2/geyer_s3_ep0840/ep0840_ema_mmproto_sto_s1.npz", sha256 = "af35b84d8d59b79a074c83a78469e993a2db82c5b2f6f57f9d3da1f56174ce22", bytes = 2758039 }
+errors_s2 = { path = "table2/geyer_s3_ep0840/ep0840_ema_mmproto_sto_s2.npz", sha256 = "c75c18b61c492da1c43ff1fecceeca5c9a6b545d697e29ea15eafeece31d154b", bytes = 2757713 }
+
+[table2.geyer_s3_ep1080]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 3, epoch 1,080 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s3_ep1080/ep1080_ema_mmproto_sto.json", sha256 = "c391bd2714e187a9371cff2cd271593c63af944d3c04bb7237d6296841da8ffc", bytes = 520024 }
+errors_s0 = { path = "table2/geyer_s3_ep1080/ep1080_ema_mmproto_sto_s0.npz", sha256 = "0ab325bdf12d4076160e4517dee947757582f693b4f57837977689d873f4dbe2", bytes = 2762577 }
+errors_s1 = { path = "table2/geyer_s3_ep1080/ep1080_ema_mmproto_sto_s1.npz", sha256 = "8f4476dbced4b22048ad9d8e414ee7244c0954239c293d55a1c5ec76cb76ceea", bytes = 2762435 }
+errors_s2 = { path = "table2/geyer_s3_ep1080/ep1080_ema_mmproto_sto_s2.npz", sha256 = "2818fe2d85e6aff7d790cc4609840e22e392e6ac49af880cae838f2f0690f66c", bytes = 2762762 }
+
+[table2.geyer_s4_ep0780]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 4, epoch 780 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s4_ep0780/ep0780_ema_mmproto_sto.json", sha256 = "0087a38e7942a544053da452b040f98da8d94aef7d249b9c1dbb2f9d2d4563ef", bytes = 520711 }
+errors_s0 = { path = "table2/geyer_s4_ep0780/ep0780_ema_mmproto_sto_s0.npz", sha256 = "9fe589edbc25bf222cdf9017bb02b8546cb1a2b56533e60f494da0ccc4e5816e", bytes = 2758256 }
+errors_s1 = { path = "table2/geyer_s4_ep0780/ep0780_ema_mmproto_sto_s1.npz", sha256 = "c8d01328e5e2c32fbf4ae6d92d90e84787896f3bb1f8f96a7daff75e16d6f150", bytes = 2757953 }
+errors_s2 = { path = "table2/geyer_s4_ep0780/ep0780_ema_mmproto_sto_s2.npz", sha256 = "0c986e9b9d9b430cebc709d59504561c8834a24ff8fe06d168f9d00d6e8a6a42", bytes = 2757646 }
+
+[table2.geyer_s4_ep0960]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 4, epoch 960 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s4_ep0960/ep0960_ema_mmproto_sto.json", sha256 = "189c7c2194d6d0d9dfe709a23bc665f40f4246046c783bd81b5456f2a826b263", bytes = 519950 }
+errors_s0 = { path = "table2/geyer_s4_ep0960/ep0960_ema_mmproto_sto_s0.npz", sha256 = "8629cffb2c1db0bb18c98b1e9457371fdb5b3565266fcefca01f87345a433541", bytes = 2757752 }
+errors_s1 = { path = "table2/geyer_s4_ep0960/ep0960_ema_mmproto_sto_s1.npz", sha256 = "4875022ac85831c82ac328e24d56233f80792f61ed3515801ad827e0d570e672", bytes = 2758383 }
+errors_s2 = { path = "table2/geyer_s4_ep0960/ep0960_ema_mmproto_sto_s2.npz", sha256 = "9f5c3536940bd3c3dd716f4de76daa4963c382f2da39f1f9c63904d98b696f12", bytes = 2757878 }
+
+[table2.geyer_s4_ep1020]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 4, epoch 1,020 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s4_ep1020/ep1020_ema_mmproto_sto.json", sha256 = "fc4773bd96df844ce0fb12c095bf9f3900cfc99bf4dcfceb41bd634d95cf2c54", bytes = 519513 }
+errors_s0 = { path = "table2/geyer_s4_ep1020/ep1020_ema_mmproto_sto_s0.npz", sha256 = "589f26f1b25eb28f5dc731bc34c090ce253ac7d3de4ca47541f9359ec953fd0a", bytes = 2758379 }
+errors_s1 = { path = "table2/geyer_s4_ep1020/ep1020_ema_mmproto_sto_s1.npz", sha256 = "5869291df3b7ef0037c09f4cd06ef23f3d1fbe0050156fb76424c3e2b41a1af9", bytes = 2758218 }
+errors_s2 = { path = "table2/geyer_s4_ep1020/ep1020_ema_mmproto_sto_s2.npz", sha256 = "58ab309d43a3c7e149cc57653eb533f3a83280553568e52b87719fade95c8d14", bytes = 2757949 }
+
+[table2.geyer_s4_ep1080]
+what = "the generalist, G356-SRC (Geyer muscles), training seed 4, epoch 1,080 (EMA): a point of Fig. 2b"
+json = { path = "table2/geyer_s4_ep1080/ep1080_ema_mmproto_sto.json", sha256 = "4bac4d6a619413039bbef237ecb3f9e52c35cd194afa2332084801856e73968e", bytes = 518900 }
+errors_s0 = { path = "table2/geyer_s4_ep1080/ep1080_ema_mmproto_sto_s0.npz", sha256 = "7cb318efaa1361b574024b9975f686249ed6a422a6f77be5bc59a950f9868d0b", bytes = 2758646 }
+errors_s1 = { path = "table2/geyer_s4_ep1080/ep1080_ema_mmproto_sto_s1.npz", sha256 = "e31a4f8d4e27cc70d9df9074237c6a0f9c61d143cd3409c0030769c2370be65e", bytes = 2758445 }
+errors_s2 = { path = "table2/geyer_s4_ep1080/ep1080_ema_mmproto_sto_s2.npz", sha256 = "37172e44238e6d0dabccb5a43bd783aebd3ffeb46d13efcc78bd3a544efa32fa", bytes = 2758053 }
+
+[oneclip_time]
+what = "one-clip imitation from scratch, 20 clips: per run the scorer's rows (one deterministic rollout of the EMA actor from frame 0 per saved checkpoint) and the trainer's logged clock per epoch"
+[oneclip_time.01_KIT_8_WalkingStraightForwards09]
+clip = "KIT_8_WalkingStraightForwards09"
+category = "locomotion"
+cap_s = 300.0
+scores = { path = "oneclip_time/01_KIT_8_WalkingStraightForwards09/t/js_s/jump_scores.json", sha256 = "2cf6aebf50f7f526b931a441e66a49f2f986d19d53113e6dd0e85cef9cecd901", bytes = 5887 }
+clock = { path = "oneclip_time/01_KIT_8_WalkingStraightForwards09/t/run/fullbody_sapo_partial.json", sha256 = "f0b4f51ea7d9c444db8fa34aaa4a25fc1edd4562297b1981f4278c8a97ecd9c3", bytes = 13688 }
+read = { path = "oneclip_time/01_KIT_8_WalkingStraightForwards09/t/read.json", sha256 = "11fddae20114be741422f67ce3abfef2ca5fcc2d4abad2ccdbf617ac4cd6e9bc", bytes = 2141 }
+
+[oneclip_time.02_KIT_11_WalkingStraightForwards02]
+clip = "KIT_11_WalkingStraightForwards02"
+category = "locomotion"
+cap_s = 300.0
+scores = { path = "oneclip_time/02_KIT_11_WalkingStraightForwards02/t/js_s/jump_scores.json", sha256 = "b23eeea44b8f58e5de95bb2daa38b7b7b1feca381895e31a7c658fa92a26c7be", bytes = 7012 }
+clock = { path = "oneclip_time/02_KIT_11_WalkingStraightForwards02/t/run/fullbody_sapo_partial.json", sha256 = "43fade7eb9645d55e60adfa007a39e8430f9d12c855066b8e53b22a0d3ecb21a", bytes = 13721 }
+read = { path = "oneclip_time/02_KIT_11_WalkingStraightForwards02/t/read.json", sha256 = "151061284a2008cd8d6e322f981409aef97fc57ca1625ff6751360f9cceb807c", bytes = 2413 }
+
+[oneclip_time.03_KIT_9_walking_run01]
+clip = "KIT_9_walking_run01"
+category = "locomotion"
+cap_s = 300.0
+scores = { path = "oneclip_time/03_KIT_9_walking_run01/t/js_s/jump_scores.json", sha256 = "0d8d1ab474552453f8e7f7e65eef3d56c38722eb1032fc7a159249cfffef635d", bytes = 6947 }
+clock = { path = "oneclip_time/03_KIT_9_walking_run01/t/run/fullbody_sapo_partial.json", sha256 = "fad4b3749d4dcefe4dc39b8341ba3a5b118a420633560546bf1ff4a39a09fe79", bytes = 14131 }
+read = { path = "oneclip_time/03_KIT_9_walking_run01/t/read.json", sha256 = "8aa3e6ff848b90a6437895df5bb272427082eaf77bba1133901e6f9813e12bd4", bytes = 2407 }
+
+[oneclip_time.04_KIT_205_walking_run03]
+clip = "KIT_205_walking_run03"
+category = "locomotion"
+cap_s = 300.0
+scores = { path = "oneclip_time/04_KIT_205_walking_run03/t/js_s/jump_scores.json", sha256 = "4bde841a4677c0a1e9a7750a19e77fcd4bfa78ea030a242208e40ec941c5f800", bytes = 6953 }
+clock = { path = "oneclip_time/04_KIT_205_walking_run03/t/run/fullbody_sapo_partial.json", sha256 = "b7c6e9f759ec9c6cb56cf14912d6068369e2c3284710a224c777ee5c473182c9", bytes = 13730 }
+read = { path = "oneclip_time/04_KIT_205_walking_run03/t/read.json", sha256 = "966e9d608c5d6b53a1d11245d7256e15ed6812c322da9aed3d2da83464d563dd", bytes = 2408 }
+
+[oneclip_time.05_KIT_348_turn_right09]
+clip = "KIT_348_turn_right09"
+category = "locomotion"
+cap_s = 300.0
+scores = { path = "oneclip_time/05_KIT_348_turn_right09/t/js_s/jump_scores.json", sha256 = "74dba1cd5ba8c6f951a8497208af41c7cff958e47c8c596a60b05e6516722279", bytes = 8067 }
+clock = { path = "oneclip_time/05_KIT_348_turn_right09/t/run/fullbody_sapo_partial.json", sha256 = "367974c7233fb6186dc740d8163f811ba658c31a2c7d9d38373299bd3ba2d91c", bytes = 14088 }
+read = { path = "oneclip_time/05_KIT_348_turn_right09/t/read.json", sha256 = "c60639d6c781a536d25f2d37a6c75eb8dd7b278a8302ecc90b273f7b766d0d19", bytes = 2679 }
+
+[oneclip_time.06_KIT_424_turn_left06]
+clip = "KIT_424_turn_left06"
+category = "locomotion"
+cap_s = 300.0
+scores = { path = "oneclip_time/06_KIT_424_turn_left06/t/js_s/jump_scores.json", sha256 = "99fd11e71357e57fcf2479f63f7024cc5b6662a04f776c0505c856e40d2b474d", bytes = 9195 }
+clock = { path = "oneclip_time/06_KIT_424_turn_left06/t/run/fullbody_sapo_partial.json", sha256 = "5bc2855ec4ed0a565f11be4a29024610a22ea2889d246ba24600ed117b12db64", bytes = 14121 }
+read = { path = "oneclip_time/06_KIT_424_turn_left06/t/read.json", sha256 = "bbcf927f40cc53097c4561ddf75345cfdce46c7f3f8d47f860af10a8fad3b6e6", bytes = 2946 }
+
+[oneclip_time.07_Transitions_mocap_mazen_c3d_jumpingtwist_stand]
+clip = "jumpingtwist_stand"
+category = "jump"
+cap_s = 300.0
+scores = { path = "oneclip_time/07_Transitions_mocap_mazen_c3d_jumpingtwist_stand/t/js_s/jump_scores.json", sha256 = "152ba564b98f45983ae7aa297561a07eb81de0f5fe831fd5d4fa0633e4e1e8c5", bytes = 11575 }
+clock = { path = "oneclip_time/07_Transitions_mocap_mazen_c3d_jumpingtwist_stand/t/run/fullbody_sapo_partial.json", sha256 = "57f448bc4542849f2568946943f82ae91efd1af621f6b4c2d9771434b2ce2d66", bytes = 9720 }
+read = { path = "oneclip_time/07_Transitions_mocap_mazen_c3d_jumpingtwist_stand/t/read.json", sha256 = "8c260b1e85e26faece054a34c33b594886894298c5a7dc845c168bf7a1c4463e", bytes = 3534 }
+
+[oneclip_time.08_Transitions_mocap_mazen_c3d_jumpinplace_push]
+clip = "jumpinplace_push"
+category = "jump"
+cap_s = 300.0
+scores = { path = "oneclip_time/08_Transitions_mocap_mazen_c3d_jumpinplace_push/t/js_s/jump_scores.json", sha256 = "9959ddb02d0c800e66f6bf64b4bc9ee05649dc8cd8e7e784cf3fa69ad1c1ad4e", bytes = 5060 }
+clock = { path = "oneclip_time/08_Transitions_mocap_mazen_c3d_jumpinplace_push/t/run/fullbody_sapo_partial.json", sha256 = "7e8291ca4ac33586053b63eba8a3cc5d457d47fedd726a4834f1048b86832172", bytes = 13756 }
+read = { path = "oneclip_time/08_Transitions_mocap_mazen_c3d_jumpinplace_push/t/read.json", sha256 = "2c982c291598c481942d172ed3c9cc4f629a9188d950364830b6d0c888b5ae34", bytes = 1887 }
+
+[oneclip_time.09_Transitions_mocap_mazen_c3d_airkick_turntwist180]
+clip = "airkick_turntwist180"
+category = "kick"
+cap_s = 300.0
+scores = { path = "oneclip_time/09_Transitions_mocap_mazen_c3d_airkick_turntwist180/t/js_s/jump_scores.json", sha256 = "c53dd9fb27cdb52ef7d4a03695463a254dff703cbadd24cf58f6ce3cafc9ad72", bytes = 9414 }
+clock = { path = "oneclip_time/09_Transitions_mocap_mazen_c3d_airkick_turntwist180/t/run/fullbody_sapo_partial.json", sha256 = "84740fcf22905fab480805a21da689a1efed10814055f9334bcb8ea4f1d2b65f", bytes = 14140 }
+
+[oneclip_time.11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace]
+clip = "punchboxing_jumpinplace"
+category = "punch"
+cap_s = 180.0
+scores = { path = "oneclip_time/11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace/t/js_s/jump_scores.json", sha256 = "9481accf06179e21e4e6b7b307b3e4c50d2529b0fbe62c6840a2e7355d8dbad2", bytes = 3943 }
+clock = { path = "oneclip_time/11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace/t/run/fullbody_sapo_partial.json", sha256 = "4ca8b0815dda40b45a83b3f20af58b6d7152f8f9ae30366f041cf38dd0d439eb", bytes = 8842 }
+read = { path = "oneclip_time/11_Transitions_mocap_mazen_c3d_punchboxing_jumpinplace/t/read.json", sha256 = "691f107f470daf2c3ff63fe8245aa4b9eb505c8b61379c6d0c0ec3a1c84cf645", bytes = 1622 }
+
+[oneclip_time.13_Transitions_mocap_mazen_c3d_dance_turntwist180]
+clip = "dance_turntwist180"
+category = "dance"
+cap_s = 180.0
+scores = { path = "oneclip_time/13_Transitions_mocap_mazen_c3d_dance_turntwist180/t/js_s/jump_scores.json", sha256 = "074359f9112187f2e866f0c7079b56152b4726d042712f44f855c0628b21f7c5", bytes = 13055 }
+clock = { path = "oneclip_time/13_Transitions_mocap_mazen_c3d_dance_turntwist180/t/run/fullbody_sapo_partial.json", sha256 = "2a467b111b6dc31d7f7f2eadd0faa99f635a893b6241d7367126a7a5b774f541", bytes = 8368 }
+read = { path = "oneclip_time/13_Transitions_mocap_mazen_c3d_dance_turntwist180/t/read.json", sha256 = "d655867469d40f3af059cc831e5935cd0a90d03a428a3ddb290a6f27957fafac", bytes = 4069 }
+
+[oneclip_time.15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180]
+clip = "crouchwalk_turntwist180"
+category = "crawl"
+cap_s = 180.0
+scores = { path = "oneclip_time/15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180/t/js_s/jump_scores.json", sha256 = "797166a689d017b837b5f5c7388f4c326863b208e534d3129c355e00d97da727", bytes = 10529 }
+clock = { path = "oneclip_time/15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180/t/run/fullbody_sapo_partial.json", sha256 = "e46b0735a09aaceeced4762738d150dd4883c649da2ee092579b7b3594c0bd66", bytes = 8812 }
+read = { path = "oneclip_time/15_Transitions_mocap_mazen_c3d_crouchwalk_turntwist180/t/read.json", sha256 = "590717fa91dc802f31097859294f6b16462b1abe024152c2d6c1c257378719de", bytes = 3253 }
+
+[oneclip_time.17_Transitions_mocap_mazen_c3d_walksideways_running]
+clip = "walksideways_running"
+category = "twist"
+cap_s = 180.0
+scores = { path = "oneclip_time/17_Transitions_mocap_mazen_c3d_walksideways_running/t/js_s/jump_scores.json", sha256 = "be0c70f6c8b75c840dcae21aeb8f6044ea0e989f553888eca22c3e4f6e98e483", bytes = 11702 }
+clock = { path = "oneclip_time/17_Transitions_mocap_mazen_c3d_walksideways_running/t/run/fullbody_sapo_partial.json", sha256 = "4461d1bdd94ca7f84dd8ae854977250134abf7f9b99c1143f9593b83de3c5b2c", bytes = 8364 }
+read = { path = "oneclip_time/17_Transitions_mocap_mazen_c3d_walksideways_running/t/read.json", sha256 = "11f6037bab3385ddf2bbfcd84a173b526ccf179b99b3313fbb446f06cc0a3863", bytes = 3528 }
+
+[oneclip_time.19_Transitions_mocap_mazen_c3d_sit_jumpinplace]
+clip = "sit_jumpinplace"
+category = "everyday"
+cap_s = 180.0
+scores = { path = "oneclip_time/19_Transitions_mocap_mazen_c3d_sit_jumpinplace/t/js_s/jump_scores.json", sha256 = "b19408b53edcae268cf09d0b0f0bf74750f4cd4bf29b6f5faa72f27ab4c72456", bytes = 14284 }
+clock = { path = "oneclip_time/19_Transitions_mocap_mazen_c3d_sit_jumpinplace/t/run/fullbody_sapo_partial.json", sha256 = "6840071fe8d37dd1cb4098cee6e6f4d6630866bb596b16316d4c7c30710d1034", bytes = 8844 }
+read = { path = "oneclip_time/19_Transitions_mocap_mazen_c3d_sit_jumpinplace/t/read.json", sha256 = "f428677876239e083d66133b2c2ca184c7ea2940baf90e12db3d88d4c1680210", bytes = 4072 }
+
+[oneclip_time.21_dance_jumpinplace]
+clip = "dance_jumpinplace"
+category = "dance"
+cap_s = 600.0
+scores = { path = "oneclip_time/21_dance_jumpinplace/t/js_s/jump_scores.json", sha256 = "f270ebb571db30c8d41cac67c8a3e12298ce2da82be04ebc0d22cb1f06e4b958", bytes = 3868 }
+clock = { path = "oneclip_time/21_dance_jumpinplace/t/run/fullbody_sapo_partial.json", sha256 = "07d39e250b9fbd26d7c44eb78f4d871d3e4480e7ea335b8e31aa981e6d5c9b1b", bytes = 19074 }
+read = { path = "oneclip_time/21_dance_jumpinplace/t/read.json", sha256 = "38d94b9760dc043007316ff854c9977a1144724d8e077e50475c5e6fb06dc85f", bytes = 1596 }
+
+[oneclip_time.22_pickup_clip]
+clip = "pickup_clip"
+category = "pick-up"
+cap_s = 600.0
+scores = { path = "oneclip_time/22_pickup_clip/t/js_s/jump_scores.json", sha256 = "43550ad77509700e604b4ffe065a9fc25cbee51b32ddc27f0b16be0458dcfd33", bytes = 4831 }
+clock = { path = "oneclip_time/22_pickup_clip/t/run/fullbody_sapo_partial.json", sha256 = "43c4f3662bec9c8cda3fa77febc1533d4d2b4ab6952510eaab8a1ea0bcb7272c", bytes = 18630 }
+read = { path = "oneclip_time/22_pickup_clip/t/read.json", sha256 = "89bc13a73c5fe65378cc1d838298483b55c93d0d8338f3ea5630c7afa6ad7448", bytes = 1864 }
+
+[oneclip_time.23_KIT_200_Handstand01]
+clip = "KIT_200_Handstand01"
+category = "handstand"
+cap_s = 600.0
+scores = { path = "oneclip_time/23_KIT_200_Handstand01/t/js_s/jump_scores.json", sha256 = "5eb1ac01d647f4cf6a7191abde67f986d36946886ff914ebe5b7a7a35a90da7a", bytes = 21894 }
+clock = { path = "oneclip_time/23_KIT_200_Handstand01/t/run/fullbody_sapo_partial.json", sha256 = "26540bec9970785fc1620498f2ee8d669e418f4de9ec1266023596d863bc5db7", bytes = 18542 }
+read = { path = "oneclip_time/23_KIT_200_Handstand01/t/read.json", sha256 = "fef5651f4c450be1f496b39b804038fe8c7c3c33e697bb6dc34bc321b3fd47b4", bytes = 6235 }
+
+[oneclip_time.24_airkick_jumpingtwist360]
+clip = "airkick_jumpingtwist360"
+category = "kick"
+cap_s = 600.0
+scores = { path = "oneclip_time/24_airkick_jumpingtwist360/t/js_s/jump_scores.json", sha256 = "b9fe2af0141bd3a90ce49e327bf075eccbd7a5a3603251cef177151ceb632213", bytes = 21464 }
+clock = { path = "oneclip_time/24_airkick_jumpingtwist360/t/run/fullbody_sapo_partial.json", sha256 = "4dd0b7a0dbc2d2d77c2ee8ddcce8ae798601429cdfc1c6b0ea2ab1c81eaddba2", bytes = 19021 }
+read = { path = "oneclip_time/24_airkick_jumpingtwist360/t/read.json", sha256 = "4f1c29d7a3d861c05da4c1219bb12789bb56358679673e936d4b0046c58c5dda", bytes = 6243 }
+
+[oneclip_time.25_KIT_291_wave01]
+clip = "KIT_291_wave01"
+category = "waving"
+cap_s = 600.0
+scores = { path = "oneclip_time/25_KIT_291_wave01/t/js_s/jump_scores.json", sha256 = "4c52ded4d56b7e52336015b2276b179951ff6068002178fe1be321f280e4b5bd", bytes = 3863 }
+clock = { path = "oneclip_time/25_KIT_291_wave01/t/run/fullbody_sapo_partial.json", sha256 = "137c6fcc288173b6cba63c2b5e79c42dfd7d1e39cf790f95bb2f275934420f5c", bytes = 19100 }
+read = { path = "oneclip_time/25_KIT_291_wave01/t/read.json", sha256 = "eb86157690772eb8766a64c6987605d71ae6c28e0dcce766d253646aeb8e20f3", bytes = 1598 }
+
+[oneclip_time.26_KIT_3_wave_both01]
+clip = "KIT_3_wave_both01"
+category = "waving"
+cap_s = 600.0
+scores = { path = "oneclip_time/26_KIT_3_wave_both01/t/js_s/jump_scores.json", sha256 = "fe8c9a1844a29f0ee73a271a7dabd8c327272447a8a0154b374c18e430487b8c", bytes = 3874 }
+clock = { path = "oneclip_time/26_KIT_3_wave_both01/t/run/fullbody_sapo_partial.json", sha256 = "1eab97c5920cca21016feccbb7e6d9e18659247538b62ad1930eb58c156b45d3", bytes = 19123 }
+read = { path = "oneclip_time/26_KIT_3_wave_both01/t/read.json", sha256 = "eadbac7b687c915699175b9769718194101252a24fb07745933fca23b4b83c2f", bytes = 1601 }
+
+[walk.r17rigid_s2_mean]
+what = "the sprint with Bolt's speed reward on the rigid-tendon body (R17, seed 2, EMA epoch 2,000): mean-action records, 8 starts"
+body = "M290R-SRC"
+law = "d16_soft_law_77dbb7213f26e821_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "725d67bece1c9e204bf1a129ab9f11c00426f1a549d75cca79f8fa50730fa16e"
+start0 = { path = "walk/r17rigid_s2_mean/ema_mean_start0.dnrec", sha256 = "7fd53b009c81c04ff681ee42acfb83deec4b56d210e5aa16b50023aedd3f5eae", bytes = 38675217 }
+start1 = { path = "walk/r17rigid_s2_mean/ema_mean_start1.dnrec", sha256 = "cd8f693b4f23c298573a1b007afffc7e6d2ea942cbe6f333690f71804b0ce5c7", bytes = 4754936 }
+start2 = { path = "walk/r17rigid_s2_mean/ema_mean_start2.dnrec", sha256 = "8ed48cf222237140af309cb0a37aaa8686ee8922d86639e16da33e63d9ccb52e", bytes = 38675218 }
+start3 = { path = "walk/r17rigid_s2_mean/ema_mean_start3.dnrec", sha256 = "5bdcd45f552ec7cd770202dfdbd45f43a300ea9ba55e22aa536ff6b0c1a7d80f", bytes = 9890889 }
+start4 = { path = "walk/r17rigid_s2_mean/ema_mean_start4.dnrec", sha256 = "12c215368cb5c474f61c7f43b8a04c7e3510fe281d39408a64ddba544bc9fe03", bytes = 38675217 }
+start5 = { path = "walk/r17rigid_s2_mean/ema_mean_start5.dnrec", sha256 = "c8d6e3bce4169fef4d76a8a0d336deb099e7575442e3b9457dc8c70a654737a5", bytes = 38675215 }
+start6 = { path = "walk/r17rigid_s2_mean/ema_mean_start6.dnrec", sha256 = "419afd6913bb0749671b568692e1737e771be6505e4da3c326df49a83693e19f", bytes = 38675217 }
+start7 = { path = "walk/r17rigid_s2_mean/ema_mean_start7.dnrec", sha256 = "9d088877c7ae8a107d62c2c4fa8972e827160cbd56e4d7cf6570dd57b3f36253", bytes = 5866448 }
+
+[cot]
+what = "the predictive walking and running policies of the cost-of-transport figure: per policy its COT read (per start and the median) and its gait-class read"
+[cot.points.PCOT_walk_v1p73_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p73_cur_x016_s3/cot_cell.json", sha256 = "3955b6501dcec5353c785548a2e952f3e9adc1a6f9a7fbe2b69ec420fb34291c", bytes = 19681 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_cur_x016_s3/pcot_read.json", sha256 = "e35b15db92a49bf0ce48931c26e6fd4e800fdd8f853705e36649e0379c41a3d0", bytes = 13754 }
+[cot.points.PCOT_walk_v1p83_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p83_cur_x016_s3/cot_cell.json", sha256 = "4518e46e1c1b206e9409099715b4dcc4a584918d7324d98121f1138c4b989ed6", bytes = 19659 }
+pcot_read = { path = "cot/PCOT_walk_v1p83_cur_x016_s3/pcot_read.json", sha256 = "3f9bc195e4a603d4ad5a5d394e8e2dba038884c32e5e3f70d988dd5c27166ceb", bytes = 13939 }
+[cot.points.PCOT_walk_v1p93_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p93_cur_x016_s3/cot_cell.json", sha256 = "dafb5accb224cbc69029a754f7ec1bb145c16046c168d25cc477f118ffaebd44", bytes = 19668 }
+pcot_read = { path = "cot/PCOT_walk_v1p93_cur_x016_s3/pcot_read.json", sha256 = "c5fa651cff6083151def4b4204f2ca7ee30d317ea5973cc4232ef364e4997079", bytes = 14239 }
+[cot.points.PCOT_walk_v2p03_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p03_cur_x016_s3/cot_cell.json", sha256 = "4c0f74ca428b6206f53ca1e5124535bad043ef431c6f4d869eacaff1fc99bdb6", bytes = 19652 }
+pcot_read = { path = "cot/PCOT_walk_v2p03_cur_x016_s3/pcot_read.json", sha256 = "8b296acee7600bdf33515033e6de30d494badb1d54e66528f598394ffd6a7dfd", bytes = 14025 }
+[cot.points.PCOT_walk_v2p13_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p13_cur_x016_s3/cot_cell.json", sha256 = "ce95d95d3cd235ab114a2b3a1582b95322bd5618ac23bd120b7ab78aa3d7fee2", bytes = 19665 }
+pcot_read = { path = "cot/PCOT_walk_v2p13_cur_x016_s3/pcot_read.json", sha256 = "f4f0de949c6698f86a01a23a492c7dde4ba37c3e6ac38b86912a73455fa5397e", bytes = 14280 }
+[cot.points.PCOT_walk_v2p23_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p23_cur_x016_s3/cot_cell.json", sha256 = "db86eda267381a2f7042a47b7ef8d265cefedf83591a1ebf22dd1548cf79f208", bytes = 19662 }
+pcot_read = { path = "cot/PCOT_walk_v2p23_cur_x016_s3/pcot_read.json", sha256 = "80eb6f372b2dd70910238a33a053561246618508acdf74cb11a3a0e8c5928dec", bytes = 14335 }
+[cot.points.PCOT_walk_v2p33_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p33_cur_x016_s3/cot_cell.json", sha256 = "4047054913909f9c12abb020f390978861fc2551f4f166430ca1dd4340f5a55f", bytes = 19660 }
+pcot_read = { path = "cot/PCOT_walk_v2p33_cur_x016_s3/pcot_read.json", sha256 = "bfcdea8185118065801d56029f1b0f731e7b9d88b13a148321b8a3375ca15427", bytes = 14666 }
+[cot.points.PCOT_walk_v2p43_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p43_cur_x016_s3/cot_cell.json", sha256 = "b89054440762ed60eaf46bf88383222223e3f1b779492b7855b005743ea4c6e6", bytes = 19645 }
+pcot_read = { path = "cot/PCOT_walk_v2p43_cur_x016_s3/pcot_read.json", sha256 = "8d5a7df300c376b23621daa01df68f9edcd6f91fb45f4a8976146b59d4d38f18", bytes = 14627 }
+[cot.points.PCOT_walk_v2p53_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p53_cur_x016_s3/cot_cell.json", sha256 = "6e23e841002bbb000135148eebac1a0cc5e4e227748148962e650629355c2cd5", bytes = 19686 }
+pcot_read = { path = "cot/PCOT_walk_v2p53_cur_x016_s3/pcot_read.json", sha256 = "2a38021ce22fc1526c4c8d519c0251651223a1d91423dce5ab02440085b25840", bytes = 15347 }
+[cot.points.PCOT_walk_v2p63_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p63_cur_x016_s3/cot_cell.json", sha256 = "0816cc0a0d0e88d2414dae4842f58a3a8cbf9e47987a2fd22e501f464f15e007", bytes = 19647 }
+pcot_read = { path = "cot/PCOT_walk_v2p63_cur_x016_s3/pcot_read.json", sha256 = "0cdb34f10b5d8de045cea646070692809070e23d2fdb80777383dddab3c2bbf8", bytes = 14466 }
+[cot.points.PCOT_walk_v2p73_cur_x016_s3]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p73_cur_x016_s3/cot_cell.json", sha256 = "3d345b2040755fabc12212f720601a16dc67cfa6d7053f2bfdee21c41d626042", bytes = 19666 }
+pcot_read = { path = "cot/PCOT_walk_v2p73_cur_x016_s3/pcot_read.json", sha256 = "b927a0b7534ebb9b29f10088a545f71bed6ea82ec4a8c6df74563f36c4f33e9e", bytes = 15754 }
+[cot.points.PCOT_walk_v1p73_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p73_cur_x016_s4/cot_cell.json", sha256 = "042924162416b5dbea628a1533b4a4b2b1dac7a044ac47cab12088520c398851", bytes = 19691 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_cur_x016_s4/pcot_read.json", sha256 = "8ef8264be1cfb9418e68fcc6e7a45251e22a5c3af38fc939566972f644f8acd5", bytes = 13821 }
+[cot.points.PCOT_walk_v1p83_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p83_cur_x016_s4/cot_cell.json", sha256 = "15d0d66690cb9cd07fdb1cc0eb0a2072082e03569542c6625e108e94579a7a23", bytes = 19674 }
+pcot_read = { path = "cot/PCOT_walk_v1p83_cur_x016_s4/pcot_read.json", sha256 = "829cd793c305109167bb122bb5b9a0a601865115d999446f6e329ea22d55ec6d", bytes = 13889 }
+[cot.points.PCOT_walk_v1p93_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p93_cur_x016_s4/cot_cell.json", sha256 = "44e4fc2dd86d05fd3e237773117ac95ba39a2b2ba95873e8c706b0c9e0a1a73c", bytes = 19674 }
+pcot_read = { path = "cot/PCOT_walk_v1p93_cur_x016_s4/pcot_read.json", sha256 = "77b2270b00d02e7f6d42ec5d9364b159cdf31875d57d4cf2cf7eadccb472850a", bytes = 13841 }
+[cot.points.PCOT_walk_v2p03_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p03_cur_x016_s4/cot_cell.json", sha256 = "b26a683af679e252022b05dcc060b6b894e6abe75c79f05c734fc4d379ffa1c5", bytes = 19687 }
+pcot_read = { path = "cot/PCOT_walk_v2p03_cur_x016_s4/pcot_read.json", sha256 = "928d6d2e57dec5eeb9962c7ed48d71b699f9756d4f1815220452ef76d3bc24d3", bytes = 14220 }
+[cot.points.PCOT_walk_v2p13_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p13_cur_x016_s4/cot_cell.json", sha256 = "86783f644885b0dea72abc3f4cd9861654a8cb0e23799a255e94ad60562d3da0", bytes = 19656 }
+pcot_read = { path = "cot/PCOT_walk_v2p13_cur_x016_s4/pcot_read.json", sha256 = "2aedee566a467c3f43f7f3988f5f4b3fc98df3df3cddd90608aa051217bcedc7", bytes = 14219 }
+[cot.points.PCOT_walk_v2p23_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p23_cur_x016_s4/cot_cell.json", sha256 = "22c70566a3779001e226acf836a7ae83cada389fc53e9473e5e0b95d56654bfe", bytes = 19645 }
+pcot_read = { path = "cot/PCOT_walk_v2p23_cur_x016_s4/pcot_read.json", sha256 = "111b56dd8d362a174e20a8c020ad0b9bf24cd85a68a20065247b10da20634bba", bytes = 14364 }
+[cot.points.PCOT_walk_v2p33_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p33_cur_x016_s4/cot_cell.json", sha256 = "ee38063f985934ce2660864cc9c320cf1703f4c10d7161dd82c0aca2a4019c17", bytes = 19641 }
+pcot_read = { path = "cot/PCOT_walk_v2p33_cur_x016_s4/pcot_read.json", sha256 = "01662cf9a09167d7eb2c01fb2ab93a52afaa092ecf797af3500b4fdf0277132c", bytes = 14412 }
+[cot.points.PCOT_walk_v2p43_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p43_cur_x016_s4/cot_cell.json", sha256 = "e67626d10e428d05473e07ec97f621bbc643f2a76872f6488c2e7549cac075c0", bytes = 19654 }
+pcot_read = { path = "cot/PCOT_walk_v2p43_cur_x016_s4/pcot_read.json", sha256 = "cd484c84235ea77fe1747d6f8435abb058eda91486a6a2bd17a9caacf9bef0e7", bytes = 14119 }
+[cot.points.PCOT_walk_v2p53_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p53_cur_x016_s4/cot_cell.json", sha256 = "767b9655ae81522015ef5d88f50838454296ea1e3f05e4d8aa1971f224b110de", bytes = 19657 }
+pcot_read = { path = "cot/PCOT_walk_v2p53_cur_x016_s4/pcot_read.json", sha256 = "fedfca87322e819d8560a6f6097b3a9e0443bb416bfd1b90d8ad1220227a1933", bytes = 14802 }
+[cot.points.PCOT_walk_v2p63_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p63_cur_x016_s4/cot_cell.json", sha256 = "7586e92378913672d23cdf3c572bb7bdbeda2e0b85126195925d387a52ae67a5", bytes = 19685 }
+pcot_read = { path = "cot/PCOT_walk_v2p63_cur_x016_s4/pcot_read.json", sha256 = "44bb4a2f3be8d9dc982eecbb907397c6e76f1d558da824a28e81c7255d4da6e6", bytes = 14785 }
+[cot.points.PCOT_walk_v2p73_cur_x016_s4]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p73_cur_x016_s4/cot_cell.json", sha256 = "50ee2358ad5f3418c16f7f4ff70c9278935d74b60c8fce81c228794a8ad3c97e", bytes = 19654 }
+pcot_read = { path = "cot/PCOT_walk_v2p73_cur_x016_s4/pcot_read.json", sha256 = "19f8d8e4cc2eaf5dad6a122b7d0f68f7522850ca6e8c61c002c0adc35a08aada", bytes = 15725 }
+[cot.points.PCOT_walk_v1p73_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p73_cur_x016_s5/cot_cell.json", sha256 = "f838d96135dcaee45be944a890ef598eddba13703b4d3c46db37566eb3e71973", bytes = 19703 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_cur_x016_s5/pcot_read.json", sha256 = "f119e6eff4d2359ca5d1df97ba44cc4074ab61f26b684ac5ca3dfe8c782b5aff", bytes = 13457 }
+[cot.points.PCOT_walk_v1p83_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p83_cur_x016_s5/cot_cell.json", sha256 = "1e4ca1e659d5f0c9dcb271e1a1c28e058744f7d8dfc5c75c3401c8fa0721e7cb", bytes = 19659 }
+pcot_read = { path = "cot/PCOT_walk_v1p83_cur_x016_s5/pcot_read.json", sha256 = "007fb833e27d897df836ecce7e3be54abc5dd796f22c15729154cfdbe749f4f0", bytes = 13939 }
+[cot.points.PCOT_walk_v1p93_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p93_cur_x016_s5/cot_cell.json", sha256 = "599f1a4b73396720cd05fcc1776af4c10e0cdc36a1cd0387c93c32012d30de30", bytes = 19680 }
+pcot_read = { path = "cot/PCOT_walk_v1p93_cur_x016_s5/pcot_read.json", sha256 = "ce3ab91b06ce7de701b1fafec22a1472a09dbdf7d9c1e1e812c78249dbe0be2c", bytes = 14163 }
+[cot.points.PCOT_walk_v2p03_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p03_cur_x016_s5/cot_cell.json", sha256 = "23b01829410913a4f14f36cc3ac2307ee27a3ffcf7d85152bde8e0297c56ff26", bytes = 19666 }
+pcot_read = { path = "cot/PCOT_walk_v2p03_cur_x016_s5/pcot_read.json", sha256 = "bf27c817420572be091ca9454bb1ca573454f874013f90c98f357d3ba1e3aa3f", bytes = 13976 }
+[cot.points.PCOT_walk_v2p13_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p13_cur_x016_s5/cot_cell.json", sha256 = "d1809a124dde51f3f697889f0000e4812aa5e4d29f454c5c0344ff112c30bea0", bytes = 19648 }
+pcot_read = { path = "cot/PCOT_walk_v2p13_cur_x016_s5/pcot_read.json", sha256 = "0d907c143b4b68a844386d1af43f8297cd75a05ea9ccd4f02d337056ea16daff", bytes = 14576 }
+[cot.points.PCOT_walk_v2p23_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p23_cur_x016_s5/cot_cell.json", sha256 = "d20ca8ff03fdd893bcc6eb2feefb1262a863d478e2c4a8e925097701841cde5b", bytes = 19651 }
+pcot_read = { path = "cot/PCOT_walk_v2p23_cur_x016_s5/pcot_read.json", sha256 = "891cc74ae30f745656987b723deaf184ddb2159057b463127cff325728ff3145", bytes = 14645 }
+[cot.points.PCOT_walk_v2p33_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p33_cur_x016_s5/cot_cell.json", sha256 = "f02fdb49b40f8ac0e1a705be4e167eb2e61650d52e9b0ce83f7e13233b1b8449", bytes = 19658 }
+pcot_read = { path = "cot/PCOT_walk_v2p33_cur_x016_s5/pcot_read.json", sha256 = "7faa07a33ef3b06b47bc5389add5ed1403d0d623f8089ff00c0309c6526da5c5", bytes = 14213 }
+[cot.points.PCOT_walk_v2p43_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p43_cur_x016_s5/cot_cell.json", sha256 = "da59541c55b168e3cc98300e3b1a13c31d99da0b60ed6fb7b4cae46c0767657a", bytes = 19644 }
+pcot_read = { path = "cot/PCOT_walk_v2p43_cur_x016_s5/pcot_read.json", sha256 = "6ec627c17a0754b70e4a53fb73bd389593abefc19237c7c667ff86af164b5ee9", bytes = 14415 }
+[cot.points.PCOT_walk_v2p53_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p53_cur_x016_s5/cot_cell.json", sha256 = "b850432c213b39c67c630e5f2cd36f5768989b9dd7c1e8cdde821af5c601216b", bytes = 19679 }
+pcot_read = { path = "cot/PCOT_walk_v2p53_cur_x016_s5/pcot_read.json", sha256 = "7e7e31cf302def3dfa5c0001dd90946ab5124439519b3fa046f595e82ca01226", bytes = 14671 }
+[cot.points.PCOT_walk_v2p63_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p63_cur_x016_s5/cot_cell.json", sha256 = "88a4c690864263840115b2daf35561dd07619b8a8f3f06819c2082e3e3bfd20a", bytes = 19667 }
+pcot_read = { path = "cot/PCOT_walk_v2p63_cur_x016_s5/pcot_read.json", sha256 = "f8548678bd0d759d99d8a8977d98e6584a964d2deed079d7f586bc0f3cb036e5", bytes = 15056 }
+[cot.points.PCOT_walk_v2p73_cur_x016_s5]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p73_cur_x016_s5/cot_cell.json", sha256 = "ccb9fba749f20a2a7d917b2cce75429fa67e3c8361597b448c173594f84a5643", bytes = 19668 }
+pcot_read = { path = "cot/PCOT_walk_v2p73_cur_x016_s5/pcot_read.json", sha256 = "45cd8df03e6237c08091dcf4f87e13a0359725e2c4fdcd5b2dbfa56fbd059db5", bytes = 14669 }
+[cot.points.PCOT_walk_v1p73_cur_x016_s6]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p73_cur_x016_s6/cot_cell.json", sha256 = "afbbf645829c6e07ebe69f9180884b38fe5585e00f0cc1b2ab8b5c00bf9b790c", bytes = 19687 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_cur_x016_s6/pcot_read.json", sha256 = "ebb324dfc409a7f337a25e21d4b73323048dc299403529c25496a2d49a2faa2f", bytes = 13466 }
+[cot.points.PCOT_walk_v1p83_cur_x016_s6]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p83_cur_x016_s6/cot_cell.json", sha256 = "6e3a9691339624a70edac111f4f5fc05d018449f45555c4a77b93562871a4de4", bytes = 19719 }
+pcot_read = { path = "cot/PCOT_walk_v1p83_cur_x016_s6/pcot_read.json", sha256 = "e8e86f9c53e150ccb43de141031f6425136e1be06f7838a4bc55335d79e7a2a2", bytes = 13450 }
+[cot.points.PCOT_walk_v1p93_cur_x016_s6]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p93_cur_x016_s6/cot_cell.json", sha256 = "b709efa4be2eea3dae4e79dcb1d40d16b9d0bb46061b24c3a020590b09934bec", bytes = 19637 }
+pcot_read = { path = "cot/PCOT_walk_v1p93_cur_x016_s6/pcot_read.json", sha256 = "a8686d144f8eb664a8ba87a6f4e28cdcaa270f570308aa154c1bd671fb375971", bytes = 13671 }
+[cot.points.PCOT_walk_v2p03_cur_x016_s6]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v2p03_cur_x016_s6/cot_cell.json", sha256 = "560afc6535287bb0d907d5135bad0c321c2e494a11c3c89410283618ed22aa02", bytes = 19660 }
+pcot_read = { path = "cot/PCOT_walk_v2p03_cur_x016_s6/pcot_read.json", sha256 = "c2724ecdf3f3392b0991ffc20474d1283c63813ecf94d09a2ddbb4e3e9b7600b", bytes = 13923 }
+[cot.points.PCOT_walk_v1p73_cur_x016_s7]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p73_cur_x016_s7/cot_cell.json", sha256 = "ec91a76d7e2034f0119efaf978fd45f971c0597f6f1cb02931d2ec2c4a9210e9", bytes = 19679 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_cur_x016_s7/pcot_read.json", sha256 = "60ad443417b9653f0f3b01b9f0fdba78edf1a40ba6c08e3a6132e346169bd227", bytes = 13546 }
+[cot.points.PCOT_walk_v1p83_cur_x016_s7]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p83_cur_x016_s7/cot_cell.json", sha256 = "7a1d773fdda78fbef5cee75b6cadc22107026e2d3562619f2f748bb86ebf6132", bytes = 19681 }
+pcot_read = { path = "cot/PCOT_walk_v1p83_cur_x016_s7/pcot_read.json", sha256 = "b2b547d6f1b7a29a8c24c19d51f6e520f562c4411e0c59d428fe02e9479e2dcc", bytes = 13952 }
+[cot.points.PCOT_walk_v1p93_cur_x016_s7]
+kind = "pcot"
+training = "cold, curriculum ramp"
+cot_cell = { path = "cot/PCOT_walk_v1p93_cur_x016_s7/cot_cell.json", sha256 = "558e154b67545838b4c4345de8aa61f5567a6c45013baea7b7eee36872dde2ef", bytes = 19682 }
+pcot_read = { path = "cot/PCOT_walk_v1p93_cur_x016_s7/pcot_read.json", sha256 = "619dadb932803a0063bb62ac5e38995995225b1251013abf7a03e484d881ebc1", bytes = 14214 }
+[cot.points.PCOT_walk_v0p73_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p73_x016_s3/cot_cell.json", sha256 = "2500bf24b0a883c60ad13065333f3d7ea3f0abc45ebe389aa70b253fd05444dc", bytes = 17544 }
+pcot_read = { path = "cot/PCOT_walk_v0p73_x016_s3/pcot_read.json", sha256 = "3c8aae072d0cde7c6d1965514829d2c548515ace0ff702973cea4ec90a9b8aaf", bytes = 12481 }
+[cot.points.PCOT_walk_v0p83_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p83_x016_s3/cot_cell.json", sha256 = "97035b8bcd8bb568812f266db8c4ad277da02b4be963d1a64f5f5cf784b09eb0", bytes = 19724 }
+pcot_read = { path = "cot/PCOT_walk_v0p83_x016_s3/pcot_read.json", sha256 = "b68d9223d93472edb7f2b4e79df2386b6f7ecf6c0e7214a6cb8b53bd129d5591", bytes = 13169 }
+[cot.points.PCOT_walk_v0p93_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p93_x016_s3/cot_cell.json", sha256 = "09dfd5ccd0adf932ebf66eae06357b5f265fbb3e8aeff40e5189f56fb90a6544", bytes = 19741 }
+pcot_read = { path = "cot/PCOT_walk_v0p93_x016_s3/pcot_read.json", sha256 = "ec50686fa108c9279645c3aeb888087864d9019c63dfe69e6b85c0000a136366", bytes = 13220 }
+[cot.points.PCOT_walk_v1p03_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p03_x016_s3/cot_cell.json", sha256 = "f4954a10833cf417bf5d514e5e640e6968d7e92a4de5b175c5ec9e39032ce427", bytes = 19742 }
+pcot_read = { path = "cot/PCOT_walk_v1p03_x016_s3/pcot_read.json", sha256 = "b9d9fc3791281d2024906c9b173f0c64f0806c7f506492b0738e33b54e20d69e", bytes = 12768 }
+[cot.points.PCOT_walk_v1p13_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p13_x016_s3/cot_cell.json", sha256 = "564135be5c01258a15e7cd59126509f92114b6b25ca3f307dd447369cebed272", bytes = 19754 }
+pcot_read = { path = "cot/PCOT_walk_v1p13_x016_s3/pcot_read.json", sha256 = "3fe8ed8e713d5b683aa244a5ec24b5e8b9d7f7962d0f5ea4c1a55ff04b625de6", bytes = 13262 }
+[cot.points.PCOT_walk_v1p23_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p23_x016_s3/cot_cell.json", sha256 = "2b0d359a7d8236b9ca6de305537dff9008c1924e1f9d8df859af506c0e69b3f2", bytes = 19740 }
+pcot_read = { path = "cot/PCOT_walk_v1p23_x016_s3/pcot_read.json", sha256 = "8350823e94b9bbbaaababca6791fd4dee95c83527030e9e2e56551e02d138ef2", bytes = 13244 }
+[cot.points.PCOT_walk_v1p33_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p33_x016_s3/cot_cell.json", sha256 = "a3e1a938e07021e0d5e5572c17834a6bffa50d033f0160a7fa625226b9d86439", bytes = 19689 }
+pcot_read = { path = "cot/PCOT_walk_v1p33_x016_s3/pcot_read.json", sha256 = "44938bbe4342350e95ca96ce057978657f95b97da1dff0550eccc736b645b505", bytes = 13275 }
+[cot.points.PCOT_walk_v1p43_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p43_x016_s3/cot_cell.json", sha256 = "abb9999aa4100a26b2a737cb497bee0d8823613ff1a59c56880c114630b40461", bytes = 19669 }
+pcot_read = { path = "cot/PCOT_walk_v1p43_x016_s3/pcot_read.json", sha256 = "a03c6e82ca63235cdbc0489fb12b170a73753bd14ea163a00fa2ef6d8bf15f11", bytes = 13159 }
+[cot.points.PCOT_walk_v1p53_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p53_x016_s3/cot_cell.json", sha256 = "dd6513855be47083c37e079c5e06679f244eda3fe72e01c2495c8b3d9896a3c6", bytes = 19676 }
+pcot_read = { path = "cot/PCOT_walk_v1p53_x016_s3/pcot_read.json", sha256 = "569b05a5688734662cdd00959ac76cbe3d638b1aba2482f7c45d093be86a2444", bytes = 13504 }
+[cot.points.PCOT_walk_v1p63_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p63_x016_s3/cot_cell.json", sha256 = "1e6d9e842ad256561842d7ea078d7fc9a867ad482874866159d28e825035cfb4", bytes = 19684 }
+pcot_read = { path = "cot/PCOT_walk_v1p63_x016_s3/pcot_read.json", sha256 = "bac0d1f5fef7fc19bea4c2112b1e63fee8ee8b51a8908db2b802e83331b4eef0", bytes = 13584 }
+[cot.points.PCOT_walk_v1p73_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p73_x016_s3/cot_cell.json", sha256 = "b016d9211a72567f2271e43c3bca3e43fc62f3af7f4ce23459c8dcc53f12755e", bytes = 19665 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_x016_s3/pcot_read.json", sha256 = "f1fa66c1518575e87e971391e93d277288a60a98f76bae8ff19c64ced3f7af81", bytes = 13916 }
+[cot.points.PCOT_walk_v0p73_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p73_x016_s4/cot_cell.json", sha256 = "7a0ec62e57c8cde9c80d9fb7e450fe4233167afcd48d675314f61fe7d99ca1ec", bytes = 19717 }
+pcot_read = { path = "cot/PCOT_walk_v0p73_x016_s4/pcot_read.json", sha256 = "411ccea9b5d9b73c4b21f3eb12fadb9291007896a64bb9a3a2c4a6825d825132", bytes = 13119 }
+[cot.points.PCOT_walk_v0p83_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p83_x016_s4/cot_cell.json", sha256 = "67be4bf46024b4056c3b8f89827a7c86ffb91e1d23e6fdbf437ef73b9beaa37f", bytes = 19712 }
+pcot_read = { path = "cot/PCOT_walk_v0p83_x016_s4/pcot_read.json", sha256 = "87a4e7a690c4005ee39b3394a4a7509601b0aaffbd7c68839063506999d87047", bytes = 13023 }
+[cot.points.PCOT_walk_v0p93_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p93_x016_s4/cot_cell.json", sha256 = "ac5830c7ae6ffebd7c3da6d300fd2c2523706e5fbc81c56a04c4d7e6815029b0", bytes = 19703 }
+pcot_read = { path = "cot/PCOT_walk_v0p93_x016_s4/pcot_read.json", sha256 = "ba64115ab261bc06a1bc5e734b737ddb4c4911aad80cb1450f93c5c1094a9926", bytes = 13131 }
+[cot.points.PCOT_walk_v1p03_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p03_x016_s4/cot_cell.json", sha256 = "34f8ea31d8aa2190d85dabfd4e839b481d74e2fa2c87c22844a667ac16566f63", bytes = 19760 }
+pcot_read = { path = "cot/PCOT_walk_v1p03_x016_s4/pcot_read.json", sha256 = "e5f4c6b7bb3555303fab89c0543942b2bb12b70a4091ed451fb72a17587a335a", bytes = 12711 }
+[cot.points.PCOT_walk_v1p13_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p13_x016_s4/cot_cell.json", sha256 = "4efd20916a39fc47d837850b615be600347063c8b4947ba72ba045a429606c2f", bytes = 19746 }
+pcot_read = { path = "cot/PCOT_walk_v1p13_x016_s4/pcot_read.json", sha256 = "a39c7dc1a09f8ebe18c434a1720fe92a2a8e07f5f3778c88271d930211fe0833", bytes = 13196 }
+[cot.points.PCOT_walk_v1p23_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p23_x016_s4/cot_cell.json", sha256 = "660617d366b5e24cabe3d6c741227fcb995d3fb78083204c999fa7e87001b5d3", bytes = 19732 }
+pcot_read = { path = "cot/PCOT_walk_v1p23_x016_s4/pcot_read.json", sha256 = "647b0064ca97275a7d67ae9b2f8cdd1c776ac4487cbb0b4066e99a8203f612ee", bytes = 13137 }
+[cot.points.PCOT_walk_v1p33_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p33_x016_s4/cot_cell.json", sha256 = "9d62bb375edb055184d184cbc836123bbfa405d848b4ac02b11058d4c5bb3d7a", bytes = 19745 }
+pcot_read = { path = "cot/PCOT_walk_v1p33_x016_s4/pcot_read.json", sha256 = "a29177903ccd87f2339e9b0b12f80588d2825791ccf893ca90dccad7e62eb829", bytes = 13421 }
+[cot.points.PCOT_walk_v1p43_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p43_x016_s4/cot_cell.json", sha256 = "29a32b814a4493a6274a5dcfcbc7c8cb85e1b67e7167503e0b539753af310087", bytes = 19699 }
+pcot_read = { path = "cot/PCOT_walk_v1p43_x016_s4/pcot_read.json", sha256 = "cf501efa59db1ca151ede031eaa926da65384a20959a6381e54493b0287deb93", bytes = 13091 }
+[cot.points.PCOT_walk_v1p53_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p53_x016_s4/cot_cell.json", sha256 = "9658e6585316bb8e698be963acad9fd4563f043bff60425d57bad996e69507e9", bytes = 19698 }
+pcot_read = { path = "cot/PCOT_walk_v1p53_x016_s4/pcot_read.json", sha256 = "2a2e7e66c62595188d9d31cf36223fd8cdb87c4363573018971e22b8ec46077b", bytes = 13558 }
+[cot.points.PCOT_walk_v1p63_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p63_x016_s4/cot_cell.json", sha256 = "f5a3c6fbfba3b3f3dceed17dfdd0442e170335c914dcb4c64cafb9bc58af6dc3", bytes = 19698 }
+pcot_read = { path = "cot/PCOT_walk_v1p63_x016_s4/pcot_read.json", sha256 = "5ce1858b40eb7b64045234b7541a2022d4d442b7626af2362e2f0b80edd60e25", bytes = 13528 }
+[cot.points.PCOT_walk_v1p73_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p73_x016_s4/cot_cell.json", sha256 = "d2dcbbd43c972f6a37a95bddc6b17764070a818f0c553f1796d4d2c4445a11b6", bytes = 19687 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_x016_s4/pcot_read.json", sha256 = "611e66df14fdc38f65445a996f05b95ae5fe0ddf974787a23bc57f5c9071d2f7", bytes = 13721 }
+[cot.points.PCOT_walk_v0p73_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p73_x016_s5/cot_cell.json", sha256 = "fc7d206b29fab6f622c6abc576706eb7ba276e89bfc33a1cd2f91654e416e5c1", bytes = 19710 }
+pcot_read = { path = "cot/PCOT_walk_v0p73_x016_s5/pcot_read.json", sha256 = "d46e1afde44243959d7451508f433931f0c05b601e00de6e4cb28b378ac09a8f", bytes = 13070 }
+[cot.points.PCOT_walk_v0p83_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p83_x016_s5/cot_cell.json", sha256 = "67e58bba7c0d0316dd40357b81e5cf4b8510f3bc52557f69e553b216cf935122", bytes = 19711 }
+pcot_read = { path = "cot/PCOT_walk_v0p83_x016_s5/pcot_read.json", sha256 = "c6bbec1b5b4cfc0af3e6f0b0ad0d397946bf863dc3b2121a53bb5c65fd5928e0", bytes = 13282 }
+[cot.points.PCOT_walk_v0p93_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p93_x016_s5/cot_cell.json", sha256 = "8b87964d774bb9bd0d7ecba67c7e9f8cc0c341aa0e7dff96fcc7b37cf34098a7", bytes = 19702 }
+pcot_read = { path = "cot/PCOT_walk_v0p93_x016_s5/pcot_read.json", sha256 = "34dc98196f523f50a13250917970c800b702b3655b77ac1b064c7fae6c39c98c", bytes = 13238 }
+[cot.points.PCOT_walk_v1p03_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p03_x016_s5/cot_cell.json", sha256 = "6c96caa4366d53123593e17a14ff0b58dc1afaaff7e74fc33b694fa094482696", bytes = 19750 }
+pcot_read = { path = "cot/PCOT_walk_v1p03_x016_s5/pcot_read.json", sha256 = "1ce343ff944f0389d1a6d5524294ca7b2a085e4e36762004e850b5d3bb05f41a", bytes = 13015 }
+[cot.points.PCOT_walk_v1p13_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p13_x016_s5/cot_cell.json", sha256 = "cbb58d14751d2353860da66f76b3f8ab297aac9f1f557bf850441141b68aabad", bytes = 19702 }
+pcot_read = { path = "cot/PCOT_walk_v1p13_x016_s5/pcot_read.json", sha256 = "1fb126052adcdce1050abaf0782f21651cdbef7d1c077a972b4424efadf543e7", bytes = 13029 }
+[cot.points.PCOT_walk_v1p23_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p23_x016_s5/cot_cell.json", sha256 = "92dbf6c78ae71795b3bf15149934b2a091ce6309f90319f68d686e8e05975e0c", bytes = 19748 }
+pcot_read = { path = "cot/PCOT_walk_v1p23_x016_s5/pcot_read.json", sha256 = "e74530a58a90256d301613329ed2b14754464ae3bd53e23083ddb50c468ebf5d", bytes = 13113 }
+[cot.points.PCOT_walk_v1p33_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p33_x016_s5/cot_cell.json", sha256 = "5c5198f68ce149bd5db2522f2fd53471d76f32f6a635b9869e8f58eab8ba45cb", bytes = 19715 }
+pcot_read = { path = "cot/PCOT_walk_v1p33_x016_s5/pcot_read.json", sha256 = "ddaf6497cb32d3300e5e1e87d03b93fb3a90fc3c05fa4b6b3043447d71a51b91", bytes = 13159 }
+[cot.points.PCOT_walk_v1p43_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p43_x016_s5/cot_cell.json", sha256 = "c63ba731ae4cb130fbcc52bdc3e9b46732878260b872ec0296efa1db49e65b95", bytes = 19711 }
+pcot_read = { path = "cot/PCOT_walk_v1p43_x016_s5/pcot_read.json", sha256 = "9e88ece019bb40f3f50582d3ab5d0099cbe94deddb0f3659068c186cb6ed53ef", bytes = 13050 }
+[cot.points.PCOT_walk_v1p53_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p53_x016_s5/cot_cell.json", sha256 = "102000dfce483459999b5d8111c9c9de08a3d42013dc8dbf50d591952efe3dea", bytes = 19703 }
+pcot_read = { path = "cot/PCOT_walk_v1p53_x016_s5/pcot_read.json", sha256 = "da5d31918b578ac7087a56189ed9b3cc4dfb5864f8a66893cf5e6960a6fe9461", bytes = 13584 }
+[cot.points.PCOT_walk_v1p63_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p63_x016_s5/cot_cell.json", sha256 = "654d7821de93c2dfc2efc1a6185f563b00fa55858ec879191a961efb9f7ce4b2", bytes = 19688 }
+pcot_read = { path = "cot/PCOT_walk_v1p63_x016_s5/pcot_read.json", sha256 = "44f97e7a24297cd36480fa1e7432d3bc7bea7cbad92cf49996acd0623abb4076", bytes = 13420 }
+[cot.points.PCOT_walk_v1p73_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p73_x016_s5/cot_cell.json", sha256 = "bec5cd01c71418c25ead3647497986fa0887d820a6f243f316cf45a1e572a05e", bytes = 19693 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_x016_s5/pcot_read.json", sha256 = "0981757c579ce6cd0bbac34836af5c7f58b894ee34732b367e6f0747297bfd1c", bytes = 13361 }
+[cot.points.PCOT_walk_v1p53_x016_s6]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p53_x016_s6/cot_cell.json", sha256 = "1acec3d3d59eab082f91d64d71abc1ec2353c7e20bfea2a9672078cbd8b185ef", bytes = 19677 }
+pcot_read = { path = "cot/PCOT_walk_v1p53_x016_s6/pcot_read.json", sha256 = "a5c63a8e11c1db81ed706960e8285c5ec75cd81ce50a781003789b162d8505fd", bytes = 13914 }
+[cot.points.PCOT_walk_v1p63_x016_s6]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p63_x016_s6/cot_cell.json", sha256 = "254989a9565fb11774a93299273aafff49ff347e28f268d96bda62b183f86652", bytes = 19693 }
+pcot_read = { path = "cot/PCOT_walk_v1p63_x016_s6/pcot_read.json", sha256 = "7aa38ca7d57823a7959941e5f084d10ea3cbd8027d28085d4c88a6ba3fc45724", bytes = 13521 }
+[cot.points.PCOT_walk_v1p73_x016_s6]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p73_x016_s6/cot_cell.json", sha256 = "baa14905e52af65017de46eaa217e512402ed185f9ef08cd88458cf0f23fad94", bytes = 19673 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_x016_s6/pcot_read.json", sha256 = "133d2d504983d8b6a2ab2f72e57f8db893986dd2a4a52de17af98ff20e238995", bytes = 14023 }
+[cot.points.PCOT_walk_v1p53_x016_s7]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p53_x016_s7/cot_cell.json", sha256 = "0055d22db4a1f9d7adc2c8d305014156ec47729b48d2fbedb57ff1d6046971cc", bytes = 19692 }
+pcot_read = { path = "cot/PCOT_walk_v1p53_x016_s7/pcot_read.json", sha256 = "f22422c0fd573a5f41618396c2663f493e6d27947e1e4790aba6261c78cebd77", bytes = 13411 }
+[cot.points.PCOT_walk_v1p63_x016_s7]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p63_x016_s7/cot_cell.json", sha256 = "6b60361f753346b99fcd59932d2ec2c54ab771f92daea7e9eb1f4369a0ae5ac2", bytes = 19674 }
+pcot_read = { path = "cot/PCOT_walk_v1p63_x016_s7/pcot_read.json", sha256 = "74dead9944e45d4759d0d4b4bcca1b1626c501f0ce713115f49e78b8fd228a69", bytes = 13509 }
+[cot.points.PCOT_walk_v1p73_x016_s7]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v1p73_x016_s7/cot_cell.json", sha256 = "10d7b4604436ddb6e47800a4984d92157b5b9855214bf5193a873a26afd4f0fd", bytes = 19661 }
+pcot_read = { path = "cot/PCOT_walk_v1p73_x016_s7/pcot_read.json", sha256 = "bbf424275562bbd3acf1f5ac2318de2846bf1c8482c9fbf4ba17542587da9ee4", bytes = 14000 }
+[cot.points.X16W_walk_v3p00_warm_v2p73_s5]
+kind = "chain"
+training = "warm, running chain"
+cot_cell = { path = "cot/X16W_walk_v3p00_warm_v2p73_s5/cot_cell.json", sha256 = "81ad1dd902e8c5138a696ee2e73399155e4a79fcbe0072fa1640eb022773b3da", bytes = 19620 }
+pcot_read = { path = "cot/X16W_walk_v3p00_warm_v2p73_s5/pcot_read.json", sha256 = "59e0a6ad4f6c1753df6917c1890b3a5c1b8f7a31ab3cc38e5589075025239fb3", bytes = 14653 }
+[cot.points.X16W_walk_v3p25_warm_v3p00_s5]
+kind = "chain"
+training = "warm, running chain"
+cot_cell = { path = "cot/X16W_walk_v3p25_warm_v3p00_s5/cot_cell.json", sha256 = "bebfe320c8e9f001d4b2da523ad75249664f4c83e823a61ce4d0c13538e25656", bytes = 19660 }
+pcot_read = { path = "cot/X16W_walk_v3p25_warm_v3p00_s5/pcot_read.json", sha256 = "712d6b9b206c0715ae97610a99e0ead4f78af16e47ae7479d2c2558b3e900f7f", bytes = 13949 }
+[cot.points.X16W_walk_v3p50_warm_v3p25_s5]
+kind = "chain"
+training = "warm, running chain"
+cot_cell = { path = "cot/X16W_walk_v3p50_warm_v3p25_s5/cot_cell.json", sha256 = "18feb7be1e76d4571471c191c7b34c4dd3c12a8356a5effbb3fe575e18d5075c", bytes = 19597 }
+pcot_read = { path = "cot/X16W_walk_v3p50_warm_v3p25_s5/pcot_read.json", sha256 = "2e74f74c78398d3b6ff2fcacc4063241c95e4411362de792c047a37272f412df", bytes = 14939 }
+[cot.points.X16W_walk_v3p75_warm_v3p50_s5]
+kind = "chain"
+training = "warm, running chain"
+cot_cell = { path = "cot/X16W_walk_v3p75_warm_v3p50_s5/cot_cell.json", sha256 = "79f2863acb4b1efe90d17a7225aa62dd5fe15886f2ec69ed28bcc136845de293", bytes = 19601 }
+pcot_read = { path = "cot/X16W_walk_v3p75_warm_v3p50_s5/pcot_read.json", sha256 = "dde42968694628f56bca007a6e2f3f67de9061faac3f8c7c847cdb4e36886188", bytes = 14041 }
+[cot.points.X16W_walk_v3p875_warm_v3p75_s5]
+kind = "chain"
+training = "warm, running chain"
+cot_cell = { path = "cot/X16W_walk_v3p875_warm_v3p75_s5/cot_cell.json", sha256 = "36d30888b4aa4adf399d1ce23c9f7944abfa49fb0e41e68959c6d2febca304d3", bytes = 19603 }
+pcot_read = { path = "cot/X16W_walk_v3p875_warm_v3p75_s5/pcot_read.json", sha256 = "fc86420995a0cb6be287412a9996e0406f4c3ba3223cf3e609e9c9c0731b88bc", bytes = 12664 }
+[cot.points.X16W_walk_v4p00_warm_v3p75_s5]
+kind = "chain"
+training = "warm, running chain"
+cot_cell = { path = "cot/X16W_walk_v4p00_warm_v3p75_s5/cot_cell.json", sha256 = "2e4a6f2a3c7191b0b88e883ef8feed04300c76c7a9b0a82c95d92f8db5fc40d2", bytes = 19585 }
+pcot_read = { path = "cot/X16W_walk_v4p00_warm_v3p75_s5/pcot_read.json", sha256 = "bfe3d1652bf6f1ee8dba32326b1bf70c0a7bfe357910101c71e75c27130af007", bytes = 12709 }
+[cot.points.X16W_walk_v1p63_warm_v1p53_s3]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p63_warm_v1p53_s3/cot_cell.json", sha256 = "3e9d95005af7096f6ad4b15d14bf9ea5dd6d652483317dbe1cc9dc34ecb2b459", bytes = 19707 }
+pcot_read = { path = "cot/X16W_walk_v1p63_warm_v1p53_s3/pcot_read.json", sha256 = "1dc72340afe502ca8938a80070cdd3ae80fb73a12eda810c0497ba3e21cfc676", bytes = 13578 }
+[cot.points.X16W_walk_v1p73_warm_v1p63_s3]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p73_warm_v1p63_s3/cot_cell.json", sha256 = "24034216d3d4c916a84eef785099b42ba5f28e8261bd83b39944dac950a9a287", bytes = 19681 }
+pcot_read = { path = "cot/X16W_walk_v1p73_warm_v1p63_s3/pcot_read.json", sha256 = "48a180665fca62b6162dccee19f2da567e5846439d278cd9218667737f4955e9", bytes = 13568 }
+[cot.points.X16W_walk_v1p83_warm_v1p73_s3]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p83_warm_v1p73_s3/cot_cell.json", sha256 = "4dda7452e084dcbb145cd6e0c80b7a4eecc5000d0453716b6ca7e54d1aad18ff", bytes = 19700 }
+pcot_read = { path = "cot/X16W_walk_v1p83_warm_v1p73_s3/pcot_read.json", sha256 = "3bc16b97ccde3ca08e9d75c1ee7b3ca21950236b88cb4c4bfa1eca13236fb332", bytes = 13701 }
+[cot.points.X16W_walk_v1p93_warm_v1p83_s3]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p93_warm_v1p83_s3/cot_cell.json", sha256 = "01e3da1ec3a56a6ed8f8dbaf3f74a74a43d3c773df22db4c97e40df9d71dfca0", bytes = 19696 }
+pcot_read = { path = "cot/X16W_walk_v1p93_warm_v1p83_s3/pcot_read.json", sha256 = "cce9e1c6123add24adb7e9ef2f6477b61258ea1b72fdf5f372cb61c3a0fdca6d", bytes = 13748 }
+[cot.points.X16W_walk_v2p03_warm_v1p93_s3]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p03_warm_v1p93_s3/cot_cell.json", sha256 = "34300e7277013393647ee8f5ad6c0d9dcdaf7af5e9240f9950730b3e287f8c01", bytes = 19673 }
+pcot_read = { path = "cot/X16W_walk_v2p03_warm_v1p93_s3/pcot_read.json", sha256 = "88021feb63e5d3e383e6922764f15e310a81d1328190fd24b152f6a6b47085ad", bytes = 13879 }
+[cot.points.X16W_walk_v1p63_warm_v1p53_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p63_warm_v1p53_s4/cot_cell.json", sha256 = "c5f57cb0adaacbc6bbd13c85c4537be7f6a93f14355c3dcc6b83ee30dd237bcc", bytes = 19684 }
+pcot_read = { path = "cot/X16W_walk_v1p63_warm_v1p53_s4/pcot_read.json", sha256 = "b133783ef29ce744db4d6d3bced5865a2f8b4bb2bb0747a7b03f0443a80b984c", bytes = 13800 }
+[cot.points.X16W_walk_v1p73_warm_v1p63_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p73_warm_v1p63_s4/cot_cell.json", sha256 = "d4b3b5a51510a0e32a5356c5115294a307e18a133dd6d6a6ff322fc25629d6be", bytes = 19686 }
+pcot_read = { path = "cot/X16W_walk_v1p73_warm_v1p63_s4/pcot_read.json", sha256 = "4ea9eeff841a741180dba8c736ac7da202c3a3ea1debc40e7d5b5847c67124e6", bytes = 13710 }
+[cot.points.X16W_walk_v1p83_warm_v1p73_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p83_warm_v1p73_s4/cot_cell.json", sha256 = "84d9b7a8c68906ed2a51ffe382b2b1a308d66597c66aa5dc0758532cddf17c12", bytes = 19719 }
+pcot_read = { path = "cot/X16W_walk_v1p83_warm_v1p73_s4/pcot_read.json", sha256 = "526b72f1b4dbb0ef036ad6c21ce93cf1d319415f18c0131003c681f9e6461527", bytes = 13825 }
+[cot.points.X16W_walk_v1p93_warm_v1p83_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p93_warm_v1p83_s4/cot_cell.json", sha256 = "4d9d9224bc7cf50b4fa15a6c6821b1511be2ea011bee35419d8fb0dadc63851c", bytes = 19703 }
+pcot_read = { path = "cot/X16W_walk_v1p93_warm_v1p83_s4/pcot_read.json", sha256 = "fd1718e6c6f3665384f2e2a1b55fba2cdf166e2d218167e2b784f14a14832936", bytes = 13865 }
+[cot.points.X16W_walk_v2p03_warm_v1p93_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p03_warm_v1p93_s4/cot_cell.json", sha256 = "7bd045a00cf1adfed52b2795101eb797ff7cc11320b7b899d5871b10951980a3", bytes = 19679 }
+pcot_read = { path = "cot/X16W_walk_v2p03_warm_v1p93_s4/pcot_read.json", sha256 = "3612422bad16ce0c5444d9ea86c2f3f1f74d864b329d8a7ce70d416e6d66a059", bytes = 14046 }
+[cot.points.X16W_walk_v2p13_warm_v2p03_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p13_warm_v2p03_s4/cot_cell.json", sha256 = "1311c7b4a88027d11629bd3a3a47f96f13d399d2e04ac3ed4ea829a9621da1b4", bytes = 19687 }
+pcot_read = { path = "cot/X16W_walk_v2p13_warm_v2p03_s4/pcot_read.json", sha256 = "bc211de916dbd73bca3d4b62d2884419e2cc5ca2f363f463d635362dc113bc2d", bytes = 14279 }
+[cot.points.X16W_walk_v2p23_warm_v2p13_s4]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p23_warm_v2p13_s4/cot_cell.json", sha256 = "97b140d02fed2c624e5251d5fec75818eebbb312eaa68a5e68a066c6a3e10958", bytes = 19650 }
+pcot_read = { path = "cot/X16W_walk_v2p23_warm_v2p13_s4/pcot_read.json", sha256 = "e2f412e84ba490911d4cef9e3b1cd706c36b781071e128d60e34ca0a845de22b", bytes = 14829 }
+[cot.points.X16W_walk_v1p63_warm_v1p53_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p63_warm_v1p53_s5/cot_cell.json", sha256 = "d104c43f2a5c9686674622f9870455d355691ebe84d3ddc92533b5b6c52468b2", bytes = 19663 }
+pcot_read = { path = "cot/X16W_walk_v1p63_warm_v1p53_s5/pcot_read.json", sha256 = "b8af7e23ed2036570c9d0d309a1fdf105f5ece71cf5f07d5840f5781698e03dd", bytes = 13502 }
+[cot.points.X16W_walk_v1p73_warm_v1p63_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p73_warm_v1p63_s5/cot_cell.json", sha256 = "2cdcaec6830d4fef49d46ad42c53a294f016c012b8f843672dcc5b45e97890ec", bytes = 19691 }
+pcot_read = { path = "cot/X16W_walk_v1p73_warm_v1p63_s5/pcot_read.json", sha256 = "00fd39b3adae5b1ceb0f11c9ffba298214b3d5ba2d1d43078287891eadf2622e", bytes = 13820 }
+[cot.points.X16W_walk_v1p83_warm_v1p73_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p83_warm_v1p73_s5/cot_cell.json", sha256 = "07af3783e70f3500341c00eb1cb25216d4568cd14e4e88e82fc733cf080d4efb", bytes = 19664 }
+pcot_read = { path = "cot/X16W_walk_v1p83_warm_v1p73_s5/pcot_read.json", sha256 = "fcc698948438aa90dc484054b356eeda34cc7c85dc9edf8f3b5347b14d99a2b7", bytes = 13803 }
+[cot.points.X16W_walk_v1p93_warm_v1p83_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v1p93_warm_v1p83_s5/cot_cell.json", sha256 = "ea60bb26c10aa2aaf09b49b08c26dd9793eac5ecea4bc2db4cf954909f6a32a9", bytes = 19706 }
+pcot_read = { path = "cot/X16W_walk_v1p93_warm_v1p83_s5/pcot_read.json", sha256 = "ae7ce2d9aed954a11033565965505e5b379fe908179400d030b5042610e7ed88", bytes = 13815 }
+[cot.points.X16W_walk_v2p03_warm_v1p93_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p03_warm_v1p93_s5/cot_cell.json", sha256 = "e97821e33268b34418175d413db9e4be20d1c5c7c14ee3b2ae92b18624c88db7", bytes = 19652 }
+pcot_read = { path = "cot/X16W_walk_v2p03_warm_v1p93_s5/pcot_read.json", sha256 = "a0591186b04b4cbe4ef9d54e1b7c5b1e476e09e396101c13fe0c1673ad46b193", bytes = 13990 }
+[cot.points.X16W_walk_v2p13_warm_v2p03_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p13_warm_v2p03_s5/cot_cell.json", sha256 = "92b5a3dcf59f5af8259c11e62e85179568faca74ecfd38ea2fce08f4614e2561", bytes = 19675 }
+pcot_read = { path = "cot/X16W_walk_v2p13_warm_v2p03_s5/pcot_read.json", sha256 = "9bdbf9153fe21b62763facc19a97f7aba1b6800659869f9d4846eea6b71e8d44", bytes = 14287 }
+[cot.points.X16W_walk_v2p23_warm_v2p13_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p23_warm_v2p13_s5/cot_cell.json", sha256 = "7a5f0e65d83cdfc7d2f9aaeef04b053e0c1889e79088c80e6b72fb849068870d", bytes = 19673 }
+pcot_read = { path = "cot/X16W_walk_v2p23_warm_v2p13_s5/pcot_read.json", sha256 = "53d95a95e8d52a6cb430e75a7084e04c499c9d0f739f5ed15e54304543b635c4", bytes = 14509 }
+[cot.points.X16W_walk_v2p33_warm_v2p23_s5]
+kind = "chain"
+training = "warm, walking chain"
+cot_cell = { path = "cot/X16W_walk_v2p33_warm_v2p23_s5/cot_cell.json", sha256 = "f40b96eba1a8d6383d2117f0a9827dea0c07878112468c9a02a6e9633368c6f0", bytes = 19634 }
+pcot_read = { path = "cot/X16W_walk_v2p33_warm_v2p23_s5/pcot_read.json", sha256 = "9c78f19bac597eee9f339e747ad05a902f7d45b48b74fff55548354c6b9bc3d9", bytes = 14781 }
+[cot.points.PCOT_walk_v0p70_x016_s3]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p70_x016_s3/cot_cell.json", sha256 = "6d7bfd6a1d16328b1f6af931d55dd6a4a40ac3883e0a28b87a82e0e3c43ab6d6", bytes = 19712 }
+pcot_read = { path = "cot/PCOT_walk_v0p70_x016_s3/pcot_read.json", sha256 = "1996745fb943d9481360f78450f42c20784269a97bf5796d80eb89243a970502", bytes = 13312 }
+[cot.points.PCOT_walk_v0p70_x016_s4]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p70_x016_s4/cot_cell.json", sha256 = "9f12bbb5c640264929ccc75d005dfb7d10bf6cd1886a38cfdf0f0b1ef944fb64", bytes = 19703 }
+pcot_read = { path = "cot/PCOT_walk_v0p70_x016_s4/pcot_read.json", sha256 = "e52112ce224f15c7cb9819c421dcdfe2344ac4b33469bae1d6afbb45ae8b519e", bytes = 13016 }
+[cot.points.PCOT_walk_v0p70_x016_s5]
+kind = "pcot"
+training = "cold, fixed command"
+cot_cell = { path = "cot/PCOT_walk_v0p70_x016_s5/cot_cell.json", sha256 = "4898205ebeacee187679d8f9c6fa06dc287bfc968464021c070da0b2d2462870", bytes = 19718 }
+pcot_read = { path = "cot/PCOT_walk_v0p70_x016_s5/pcot_read.json", sha256 = "c3eb21323e9db9cf66e5360892f4124f48478fe2de63d4d74f348c0585e30c50", bytes = 13034 }
+
+[cot.chains]
+what = "the warm-started chains: their link lists and chain_report.py's verdicts (fail / flag of a link)"
+links_s5 = { path = "cot/chains/X16W_LINKS.json", sha256 = "28652ebabf79a58a163098876d68ac49ff0640bdf79228ac58e6aa7eaadf25e9", bytes = 2512 }
+report_s5 = { path = "cot/chains/chain_report_s5.json", sha256 = "3ac21612d2e134f494b714a2c79687b44d25130d192b0125d216d1d3a7376395", bytes = 3188 }
+links_half_s5 = { path = "cot/chains/X16W_LINKS_half_s5.json", sha256 = "a064db4f058246700306f319710fe4646f0d125d44452721a90f2c2909df7848", bytes = 651 }
+report_half_s5 = { path = "cot/chains/chain_report_half_s5.json", sha256 = "e4b5268da73f095801508afdf4b305ae2d1e57cdd76c118cf17869968929d5b9", bytes = 613 }
+links_walk_ext_s5 = { path = "cot/chains/X16W_LINKS_walk_ext_s5.json", sha256 = "9b9b4f28d0e39395fa97b775e3e048f37dea0193ee06db144d525e7c3b304263", bytes = 2236 }
+report_walk_ext_s5 = { path = "cot/chains/chain_report_walk_ext_s5.json", sha256 = "eacdcb4c0c14513717ed4b5d7637cd2a25da42b52dcb5715856bae1b586e1f45", bytes = 1303 }
+links_walk_s3 = { path = "cot/chains/X16W_LINKS_walk_s3.json", sha256 = "74140f4f70d9b691d43d807dd5b1aef5050ae3a41aa32236bc27f5ce87115939", bytes = 3969 }
+report_walk_s3 = { path = "cot/chains/chain_report_walk_s3.json", sha256 = "bd268533e9a5be199d87d6060190cc393c315d3c6852d7ee4bedc57643f1a6bd", bytes = 2266 }
+links_walk_s4 = { path = "cot/chains/X16W_LINKS_walk_s4.json", sha256 = "817cf8cfca2560c42da1a5c5d1be12a68e6a158d7adf2e87966d83bf22d22755", bytes = 3969 }
+report_walk_s4 = { path = "cot/chains/chain_report_walk_s4.json", sha256 = "90f1cb44c58d3cbd9d82ca1fa7f8ac847501c4c30925b252b0c036b7ec1534fc", bytes = 4080 }
+links_walk_s5 = { path = "cot/chains/X16W_LINKS_walk_s5.json", sha256 = "10649f060cb60a73c62666a96e3882eb330345aee9345390a2600242bbf7345d", bytes = 1736 }
+report_walk_s5 = { path = "cot/chains/chain_report_walk_s5.json", sha256 = "b2628b67570113899042c835c9a1b02e91dae574db0406952cfcf0fe80849e2f", bytes = 3979 }
+
+[walk.r17_s1_mean]
+what = "the sprint with Bolt's speed reward (elastic tendons, seed 1, R17, EMA epoch 2,000): mean-action records, 8 starts"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "bdeded110ca285a8489bde2c6751f97e9dc6829286aeb2e5efddd1d84250da53"
+start0 = { path = "walk/r17_s1_mean/ema_mean_start0.dnrec", sha256 = "4367b0bdc702166fc7fbc1c2045ad221fce323c4c0a04082b32fbefd587bbabd", bytes = 38668717 }
+start1 = { path = "walk/r17_s1_mean/ema_mean_start1.dnrec", sha256 = "5ebbcc551664747ec6436551e44b5474d584d604e9666eb5be8c39c6a192a70a", bytes = 38668717 }
+start2 = { path = "walk/r17_s1_mean/ema_mean_start2.dnrec", sha256 = "550170f1e489d97109dc01d7eadc95c22ae7d6a25e433ac40a8c03052dea9506", bytes = 38668717 }
+start3 = { path = "walk/r17_s1_mean/ema_mean_start3.dnrec", sha256 = "b3d59fa86fb5f06d68ba0c515b1913509202bb291f17d4f80f61d82ad1fda6a7", bytes = 38668717 }
+start4 = { path = "walk/r17_s1_mean/ema_mean_start4.dnrec", sha256 = "03de32ff1e85cb04d37b823206fd3b4bbb843e2dea304226642a15da5554e1f6", bytes = 38668717 }
+start5 = { path = "walk/r17_s1_mean/ema_mean_start5.dnrec", sha256 = "56ab6d2b3a122f138f5b3a10f482fa83ead85fff38bef6bcfd0f12e47d1cf3f1", bytes = 38668717 }
+start6 = { path = "walk/r17_s1_mean/ema_mean_start6.dnrec", sha256 = "012a020f860bbeaa94353ea99348d451d21481a34c7052ac10c46735c7ad1825", bytes = 38668717 }
+start7 = { path = "walk/r17_s1_mean/ema_mean_start7.dnrec", sha256 = "a0d695ca33bdebe2268d8f25ae47797efdd1181159c489e301d3b0aecae85c5e", bytes = 38668717 }
+
+[walk.r17rigid_s1_mean]
+what = "the sprint with Bolt's speed reward (rigid tendons, seed 1, R17, EMA epoch 2,000): mean-action records, 8 starts"
+body = "M290R-SRC"
+law = "d16_soft_law_77dbb7213f26e821_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "21ce35eea38b6d20a05f948105e6f37936fc069047776a9d70fc628789fae99f"
+start0 = { path = "walk/r17rigid_s1_mean/ema_mean_start0.dnrec", sha256 = "20fd614fff7143000bddf9bf7241f0e4606eccd786e91af71e23951ee1f14a02", bytes = 38675216 }
+start1 = { path = "walk/r17rigid_s1_mean/ema_mean_start1.dnrec", sha256 = "8db7b177c5a20f3c7fd74f2b4112cfbe7a277f47dac15ca666970f4fad78ee1f", bytes = 38675217 }
+start2 = { path = "walk/r17rigid_s1_mean/ema_mean_start2.dnrec", sha256 = "7bea94ae2a7be8c981b91f5b41f2353bfef299147b5e3aea4461620112352fec", bytes = 38675217 }
+start3 = { path = "walk/r17rigid_s1_mean/ema_mean_start3.dnrec", sha256 = "50af57bc404ec773790663a065318419fd8b9cce60f3d9dbda3221d41cf0b8d0", bytes = 38675216 }
+start4 = { path = "walk/r17rigid_s1_mean/ema_mean_start4.dnrec", sha256 = "e5562fe5042db56bd129b87557471d5969abca82f82003a61987a2866329efef", bytes = 38675217 }
+start5 = { path = "walk/r17rigid_s1_mean/ema_mean_start5.dnrec", sha256 = "7404f6bbec77a815098173200e5b1141bb4799d83468fb9a3537ce043fdf7344", bytes = 38675216 }
+start6 = { path = "walk/r17rigid_s1_mean/ema_mean_start6.dnrec", sha256 = "efe241323398645a4e8733e184f4da69d1839f03daef4ca44170f9e6147d5351", bytes = 38675218 }
+start7 = { path = "walk/r17rigid_s1_mean/ema_mean_start7.dnrec", sha256 = "0e2511508e28f818b52398739b1ecbc97122b419326ea6e843f804e5e39e12b8", bytes = 38675218 }
+
+[walk.r17_s2_mean]
+what = "the sprint with Bolt's speed reward (elastic tendons, seed 2, R17, EMA epoch 2,000): mean-action records, 8 starts"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "d2b192cd0bf51f60661fc446f70793e99a718a3d489bccdb727de3a8e0a8447d"
+start0 = { path = "walk/r17_s2_mean/ema_mean_start0.dnrec", sha256 = "6992968dddeb3087d6331580c097f08e3e3088b97e0f49e6a807822bf8d194f5", bytes = 38668717 }
+start1 = { path = "walk/r17_s2_mean/ema_mean_start1.dnrec", sha256 = "bbae99ea0856cf4bc75d581e0faf782d6fc780b5306a3d22cf02002c85c5bc10", bytes = 38668717 }
+start2 = { path = "walk/r17_s2_mean/ema_mean_start2.dnrec", sha256 = "83b6dca8029b6ceb2e98584b3d2144864d86c3b27d33d14eaaeb717658a493d3", bytes = 38668717 }
+start3 = { path = "walk/r17_s2_mean/ema_mean_start3.dnrec", sha256 = "cc6477bf2ae1d92e50ddc0491a1aa42a3849931ef3a09e27878d816970d5db68", bytes = 10037701 }
+start4 = { path = "walk/r17_s2_mean/ema_mean_start4.dnrec", sha256 = "0270df7e3de664afff9d3d2f5697e80f2dc6c621dd53a3207cb045af569e9d48", bytes = 38668717 }
+start5 = { path = "walk/r17_s2_mean/ema_mean_start5.dnrec", sha256 = "60d105a76e9406f687324d526bf3135f45c4344ddab60e8e566b71c60c4f44e9", bytes = 20232947 }
+start6 = { path = "walk/r17_s2_mean/ema_mean_start6.dnrec", sha256 = "876dfb48ed0497b6b5eb26533f6a071fe1a51c12fba15ba812631bea6e616fe5", bytes = 38668717 }
+start7 = { path = "walk/r17_s2_mean/ema_mean_start7.dnrec", sha256 = "abfad447e91ed353e388d7590d188f1cc0f2240a47f4b2eeda0cd872e18908bd", bytes = 38668717 }
+
+[walk.gcot_v5p00_mean]
+what = "the predictive running policy with the effort-gated reward (GCOT, 5.0 m/s command, seed 5, EMA epoch 6,300): mean-action records, 8 starts"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "d1e471cd9ac47e226dbe652639056223ce4c7869e9ba18c9a34a3709d23565a7"
+start0 = { path = "walk/gcot_v5p00_mean/ema_start0.dnrec", sha256 = "b16b983a6a8183f3bfd63ba930f13ff45e8ae00546ff63c9f1106666da994a08", bytes = 38668717 }
+start1 = { path = "walk/gcot_v5p00_mean/ema_start1.dnrec", sha256 = "6addcaf6d13b2199f7d1029856bb5f1ca23960759eadcb6380603b3c99ecdb28", bytes = 38668718 }
+start2 = { path = "walk/gcot_v5p00_mean/ema_start2.dnrec", sha256 = "1838381d5b202c1a76dd6de5ee47f0cbc905bb150b73d54d2afcb684c410d879", bytes = 38668717 }
+start3 = { path = "walk/gcot_v5p00_mean/ema_start3.dnrec", sha256 = "d08855c5958e61b7c2df2f6dad43aaeb6e38019c4f63ba1f7873eed022d74e88", bytes = 38668717 }
+start4 = { path = "walk/gcot_v5p00_mean/ema_start4.dnrec", sha256 = "5a3e3c69e164355f286941f4ad85c6b497b62f416dc6a56bf97a7d4b69c6c608", bytes = 38668717 }
+start5 = { path = "walk/gcot_v5p00_mean/ema_start5.dnrec", sha256 = "72ae0c2b0d87436a249fdb12edbcb2ed9d615912679b3dc34b331ee5d1a79ad5", bytes = 38668714 }
+start6 = { path = "walk/gcot_v5p00_mean/ema_start6.dnrec", sha256 = "f8e45800320bc4dcafeef802a2be3480b2c07e520bfb1fe8d0836f37704a8132", bytes = 38668717 }
+start7 = { path = "walk/gcot_v5p00_mean/ema_start7.dnrec", sha256 = "72e52f468ff95d32cfd438272dc7d9a45bddc96d08606f368b9551e6ff8f84e9", bytes = 38668718 }
+
+
+[walk.gcot_v3p00_mean]
+what = "the predictive running policy with the effort-gated reward (GCOT, 3.0 m/s command, seed 5, EMA epoch 3,450): mean-action records, 8 starts"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "e9e669d5110f1b6bc7e81e5c6150cf7ee6f57b3e13040870a44010a68d2d8d73"
+start0 = { path = "walk/gcot_v3p00_mean/ema_start0.dnrec", sha256 = "34d2de97b9e753aa5fdd2a8154a1c66ba7b823a92d559ae36f60b8bf9dff9912", bytes = 38668718 }
+start1 = { path = "walk/gcot_v3p00_mean/ema_start1.dnrec", sha256 = "244ca7a3d5db15f895bae6bd5cf0fd8fba9805c4d3f07b1b0f60c17b10e6069f", bytes = 38668717 }
+start2 = { path = "walk/gcot_v3p00_mean/ema_start2.dnrec", sha256 = "f14381a535789560d41fdf95644cd9b7252bbaac72ab64c88ccac376566a2810", bytes = 38668718 }
+start3 = { path = "walk/gcot_v3p00_mean/ema_start3.dnrec", sha256 = "27330bb87e86ce661a26c25986810b9865a2eb92a44cf1d1f0cddbeeb7152dc5", bytes = 38668717 }
+start4 = { path = "walk/gcot_v3p00_mean/ema_start4.dnrec", sha256 = "abbf1d0a61063993f6cd7794184125bb5b32540a366cfae6a43e09d12aafdc58", bytes = 38668717 }
+start5 = { path = "walk/gcot_v3p00_mean/ema_start5.dnrec", sha256 = "e7c8e0476d59b914a23525bbaca9443b2159bfe1d387a276f9c28a9ca110caf0", bytes = 38668716 }
+start6 = { path = "walk/gcot_v3p00_mean/ema_start6.dnrec", sha256 = "d4e9f31fb8adf8660b1f029a78d12284133c33b7c9ff17e45e1932d6cdf92d89", bytes = 38668718 }
+start7 = { path = "walk/gcot_v3p00_mean/ema_start7.dnrec", sha256 = "ac65cc827dcad1daec643b96532a1263a749ceb9bf4b81d950dc024e5ab4dfef", bytes = 38668718 }
+
+[walk.gcot_v4p00_mean]
+what = "the predictive running policy with the effort-gated reward (GCOT, 4.0 m/s command, seed 5, EMA epoch 4,900): mean-action records, 8 starts"
+body = "M290C-SRC"
+law = "d16_soft_law_8989b60e44860c5b_mmfloor_rampsb3l_n6t12.json"
+checkpoint_sha256 = "cb026a0d61c98c6e979fe75d6fd49bd23e2b3d51f905ce76ed1665f1f5f29253"
+start0 = { path = "walk/gcot_v4p00_mean/ema_start0.dnrec", sha256 = "de25e1bff591d9a3bf2c3d36e1f1a7cb579082f109a74c701e7e607006d77d3f", bytes = 38668717 }
+start1 = { path = "walk/gcot_v4p00_mean/ema_start1.dnrec", sha256 = "733f4f58c278ef302cda7d93be7506b199a137737a2fc487357c7640f368ee1b", bytes = 38668718 }
+start2 = { path = "walk/gcot_v4p00_mean/ema_start2.dnrec", sha256 = "9db91f9ee639b6d09e4267ae8f25c943e68ef6fdc224646fa2b373f7c252bc92", bytes = 38668718 }
+start3 = { path = "walk/gcot_v4p00_mean/ema_start3.dnrec", sha256 = "a3bd7fa5edefc58468d5092e7bb8e3b28982cf77d0cf829c02c87137c01e8029", bytes = 38668717 }
+start4 = { path = "walk/gcot_v4p00_mean/ema_start4.dnrec", sha256 = "6679542c05a52d1a85eeb70c2857375d6cf2512d58845e10a840b816238e661a", bytes = 38668718 }
+start5 = { path = "walk/gcot_v4p00_mean/ema_start5.dnrec", sha256 = "8a988f80a3780dc84071252cfd59c99b4fd344ee51bcf05243eb97663b3c3624", bytes = 38668712 }
+start6 = { path = "walk/gcot_v4p00_mean/ema_start6.dnrec", sha256 = "879f7cb227735eefbbdcf400f44fd6b6e27dada47e39063f66b26ac7939d6c8f", bytes = 38668718 }
+start7 = { path = "walk/gcot_v4p00_mean/ema_start7.dnrec", sha256 = "ca3c57922cb2db3cfebc2fd7f90d5ad015cd45aeec874388dd54954b69adda3a", bytes = 38668718 }
+
+[clocks]
+what = "the training-loop clocks the paper cites: each run's summary.csv (train_wall_s, train_control_steps)"
+walk_x016p1_s4_rtx4090 = { path = "clocks/walk_x016p1_s4_rtx4090_rerun_summary.csv", sha256 = "07b3e10c8fdbc7fb73291f2e9dc2e5171322384c0dd3b8354062b4fc9f4f826d", bytes = 255, what = "the kept walking setting (walk_x016p1_s4) rerun on one RTX 4090 (2,000 epochs, 65,536,000 steps): its training-loop clock, 1,047.3 s; the policy the paper shows is the original cluster run (3,467.1 s)" }
+gcot_v3p00 = { path = "clocks/gcot_v3p00_s5_summary.csv", sha256 = "63a97246b237cdf72a474c7ca2140f6e9a2c6e8f60eaf7fdc3f3f9da57ed75e3", bytes = 255, what = "the effort-gated run at 3.0 m/s on one RTX 4090 (3,450 epochs): 1,774.8 s = 29.6 min" }
+gcot_v4p00 = { path = "clocks/gcot_v4p00_s5_summary.csv", sha256 = "4bd2d4ade49f2827305ec49e0c96ea4038503e47d05d0fc789f42c3890c2c905", bytes = 255, what = "the effort-gated run at 4.0 m/s on one cluster GPU (4,900 epochs): 3,049.7 s" }
+gcot_v5p00 = { path = "clocks/gcot_v5p00_s5_summary.csv", sha256 = "f7a4b79070ed4e82e5193b46a2abfbc06c0113c2ebcff5c8348657da9878f3c0", bytes = 255, what = "the effort-gated run at 5.0 m/s on one cluster GPU (6,300 epochs): 3,858.4 s" }
+
+[cot.records]
+what = "two policies' per-start energy records (per substep l_ce and activation) with their recorded reads and right-foot strikes: the COT read checked from the records"
+[cot.records.PCOT_walk_v1p33_x016_s5]
+body = "M290C-SRC"
+muscles_csv = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_muscles.csv", sha256 = "c9e79b2456c92055bc00aa9d0e0a134db7b651df5edf2f2c87cd5efea2b335ad", bytes = 14868 }
+muscles_json = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_muscles.json", sha256 = "1ae9bcedab1c8f44305e475a838694c2790012c67648bfb8e6ae7c0e1621ec7a", bytes = 192 }
+strides = { path = "cot_records/PCOT_walk_v1p33_x016_s5/pcot_read.npz", sha256 = "8c815bc74208f74c33a9a0d245439ae242cfd490258fd05482e7df142dc603ff", bytes = 88585 }
+start0 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start0_energy.npz", sha256 = "d14917a94471fea8eeb4ea68d3b6dda163cd0ff73fe07bc3bed84ab4c6fb8c4a", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start0_read.npz", sha256 = "f1ee2537d17dee8e0cbf5cb4bcc87b216c4aeefdefb1758ac604c646f37b6a64", bytes = 29031104 } }
+start1 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start1_energy.npz", sha256 = "5f4faabb947cac4bde10e323b5f06dc8bd5b9e8ce13ead765f54f93a7e872748", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start1_read.npz", sha256 = "9c6421e5ddc93c3940a073d509cbc953da198acc17e2c06816a4776722301be4", bytes = 29031104 } }
+start2 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start2_energy.npz", sha256 = "40aea340150de11b64cf60905492efe1ec38fbfbc027cb0366198bcbfd98c2cd", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start2_read.npz", sha256 = "c377ab7e5fe38d2faf156f99780017846cfc10a82d5214f67ff0404162e2cb40", bytes = 29031104 } }
+start3 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start3_energy.npz", sha256 = "dc3adf45b10d9c04d4db0a200cfc196fab202c51d36b1fcefe85a0df27e44950", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start3_read.npz", sha256 = "4edaa36223be16676da797a39abb7defae2394883ced437ff1a9b649857c3389", bytes = 29031104 } }
+start4 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start4_energy.npz", sha256 = "251750328e65b0ee15609adbc6c3bd94a9bf92283da6f116c8e765c189b6092d", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start4_read.npz", sha256 = "31e7dc408821fd3c3f4a1b1724c00799ae505e3ff5488cacf28657b981aaecdb", bytes = 29031104 } }
+start5 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start5_energy.npz", sha256 = "0e5056b75183b918896e7715f87ea1b67dbca4beb2afa00028dfd46dd41ae2d5", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start5_read.npz", sha256 = "c9eb8714eeb752cbeb258940876a8544b83a23d978e7e29ca956f5bcbc54c045", bytes = 29031104 } }
+start6 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start6_energy.npz", sha256 = "695008e1354f867a4809d0417e57bc1cc118c8a9898694e2302be418a4500e08", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start6_read.npz", sha256 = "a2bd5374a4a2b51cb72140919a25f0e1bb0db5316ef8e4e403f6ca38cf959d1b", bytes = 29031104 } }
+start7 = { energy = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start7_energy.npz", sha256 = "2bb1fac252b8ca65ee875ded257ff9f88dcd93216bcdbc2254db54b24f4bddd3", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p33_x016_s5/ema_start7_read.npz", sha256 = "c1af9a092b00983bc185d3cb466250a8920f00860dcd3172dc36bb9d54052dbb", bytes = 29031104 } }
+
+[cot.records.PCOT_walk_v1p73_cur_x016_s3]
+body = "M290C-SRC"
+muscles_csv = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_muscles.csv", sha256 = "c9e79b2456c92055bc00aa9d0e0a134db7b651df5edf2f2c87cd5efea2b335ad", bytes = 14868 }
+muscles_json = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_muscles.json", sha256 = "1ae9bcedab1c8f44305e475a838694c2790012c67648bfb8e6ae7c0e1621ec7a", bytes = 192 }
+strides = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/pcot_read.npz", sha256 = "829f8447ee873dc02b69d359c8b91ce97699127549b2978e0a0e9cbb4361b2d9", bytes = 85666 }
+start0 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start0_energy.npz", sha256 = "646602946d42f1a1c477bf37a578b8b0993805109d733195599106cd2b20bdd1", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start0_read.npz", sha256 = "39e5727dedf32779192fe25312c0c09bfd0466709ae11cdd731abda4de5b75ae", bytes = 29031104 } }
+start1 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start1_energy.npz", sha256 = "d3e39fabb2c13333a8357d367109d032c608dfaaa8e49d4e73afcc7cb159ae5e", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start1_read.npz", sha256 = "04412f5da1beeeed1a92efa07a116d7937b37a1bd91dad55675562335b4e24b7", bytes = 29031104 } }
+start2 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start2_energy.npz", sha256 = "24e97ba0e5773aaa39c528b037c1b534139d0c2d3ae4c18b955cf1e098c09934", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start2_read.npz", sha256 = "a8888764325b8930b749bbbcb17637859f5a63301dd4be143c39c79b147c1782", bytes = 29031104 } }
+start3 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start3_energy.npz", sha256 = "2f01b8f863aa9eca3ea68d679ff45862d8b31589d5dbb23e7ea13c34ba0ee57f", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start3_read.npz", sha256 = "95d50c1b66a0a482dd562ea170f0b9c742254ef2ea1f20a96366b569f0bef041", bytes = 29031104 } }
+start4 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start4_energy.npz", sha256 = "51ed5364243bc9a924073377848b35d5677b0dd20b03c93be02ea1314bf4a12e", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start4_read.npz", sha256 = "355148fb2ec09932b60db2a8ba9f4756390359b247263475ffeafbf1f73b54e2", bytes = 29031104 } }
+start5 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start5_energy.npz", sha256 = "9b216450ba9a43711a17f941711dffd235108a2dc481fbe348eb3d03696148c6", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start5_read.npz", sha256 = "289d1132d8b3fc83160ad636118bdf603dc6d3505c0ed7cbc328c7371e64eb4c", bytes = 29031104 } }
+start6 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start6_energy.npz", sha256 = "aaaa3b0ccdfe9a874a445d05b455beb266fa0574d069b336b3249b65dbedb0f3", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start6_read.npz", sha256 = "a77e0fb134550d4cb13c5165ab7b2b46079589f39da050ccd6d8e253c809b6ca", bytes = 29031104 } }
+start7 = { energy = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start7_energy.npz", sha256 = "ad5aab4690e31455ca5ab55f0cd09642afb84028d3c6b3ec558b64e0b9ba6903", bytes = 15105458 }, read = { path = "cot_records/PCOT_walk_v1p73_cur_x016_s3/ema_start7_read.npz", sha256 = "f1894a23fe6e611e8a34def9bea76241594efc7bb6b136a81934659272677bbe", bytes = 29031104 } }
+
+[external]
+what = "third-party files a check needs; not shipped with the paper's data (get them from their source and place them at the path given)"
+[external.rajagopal2016]
+path = "external/Rajagopal2016.osim"
+sha256 = "ee2f0f690113f2f16d4a9b54130c91b3277864b94d81573b3ab446c3143509d1"
+bytes = 874820
+source = "Rajagopal A, Dembia CL, DeMers MS, Delp DD, Hicks JL, Delp SL (2016) Full-body musculoskeletal model for muscle-driven simulation of human gait. IEEE Trans Biomed Eng 63:2068-2079; the OpenSim model Rajagopal2016.osim"
+get = "the model file of the publication (SimTK project full_body / OpenSim models); used for its muscles' masses in the COT read"

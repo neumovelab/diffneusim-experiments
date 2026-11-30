@@ -1,0 +1,102 @@
+{
+ "geyer_1024": {
+  "ncon_mean": 6.078515625,
+  "ncon_mean_last_substep": 7.05078125,
+  "nefc_max": 72,
+  "nefc_mean": 24.2732421875,
+  "niter_max": 5,
+  "niter_mean": 1.8201171875,
+  "niter_mean_last_substep": 1.794921875,
+  "warm_kept_frac": 0.9130859375
+ },
+ "geyer_2048": {
+  "ncon_mean": 6.08037109375,
+  "ncon_mean_last_substep": 7.03515625,
+  "nefc_max": 74,
+  "nefc_mean": 24.362109375,
+  "niter_max": 5,
+  "niter_mean": 1.819921875,
+  "niter_mean_last_substep": 1.79736328125,
+  "warm_kept_frac": 0.913671875
+ },
+ "geyer_4096": {
+  "ncon_mean": 6.09833984375,
+  "ncon_mean_last_substep": 7.061767578125,
+  "nefc_max": 74,
+  "nefc_mean": 24.480908203125,
+  "niter_max": 6,
+  "niter_mean": 1.818408203125,
+  "niter_mean_last_substep": 1.7880859375,
+  "warm_kept_frac": 0.91533203125
+ },
+ "geyer_512": {
+  "ncon_mean": 6.101953125,
+  "ncon_mean_last_substep": 7.060546875,
+  "nefc_max": 68,
+  "nefc_mean": 24.2796875,
+  "niter_max": 5,
+  "niter_mean": 1.830859375,
+  "niter_mean_last_substep": 1.810546875,
+  "warm_kept_frac": 0.916796875
+ },
+ "geyer_8192": {
+  "ncon_mean": 6.1413818359375,
+  "ncon_mean_last_substep": 7.12744140625,
+  "nefc_max": 74,
+  "nefc_mean": 24.61611328125,
+  "niter_max": 6,
+  "niter_mean": 1.8207763671875,
+  "niter_mean_last_substep": 1.785888671875,
+  "warm_kept_frac": 0.912841796875
+ },
+ "millard_1024": {
+  "ncon_mean": 5.789453125,
+  "ncon_mean_last_substep": 6.341796875,
+  "nefc_max": 64,
+  "nefc_mean": 23.166015625,
+  "niter_max": 5,
+  "niter_mean": 1.6494140625,
+  "niter_mean_last_substep": 1.48046875,
+  "warm_kept_frac": 0.975390625
+ },
+ "millard_2048": {
+  "ncon_mean": 5.8029296875,
+  "ncon_mean_last_substep": 6.36279296875,
+  "nefc_max": 64,
+  "nefc_mean": 23.29482421875,
+  "niter_max": 5,
+  "niter_mean": 1.66298828125,
+  "niter_mean_last_substep": 1.49658203125,
+  "warm_kept_frac": 0.97451171875
+ },
+ "millard_4096": {
+  "ncon_mean": 5.815087890625,
+  "ncon_mean_last_substep": 6.3681640625,
+  "nefc_max": 70,
+  "nefc_mean": 23.384521484375,
+  "niter_max": 6,
+  "niter_mean": 1.668359375,
+  "niter_mean_last_substep": 1.495361328125,
+  "warm_kept_frac": 0.975634765625
+ },
+ "millard_512": {
+  "ncon_mean": 5.8109375,
+  "ncon_mean_last_substep": 6.34375,
+  "nefc_max": 64,
+  "nefc_mean": 23.1671875,
+  "niter_max": 5,
+  "niter_mean": 1.680859375,
+  "niter_mean_last_substep": 1.51953125,
+  "warm_kept_frac": 0.977734375
+ },
+ "millard_8192": {
+  "ncon_mean": 5.847607421875,
+  "ncon_mean_last_substep": 6.42041015625,
+  "nefc_max": 71,
+  "nefc_mean": 23.474365234375,
+  "niter_max": 6,
+  "niter_mean": 1.6729248046875,
+  "niter_mean_last_substep": 1.495849609375,
+  "warm_kept_frac": 0.974267578125
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "kick": {
+  "dn": "records_v7/B/kick360_ep7620_ema_rec_lce.npz",
+  "dn_sha256": "d187abe690c957f8f64046bf868f4207b99534205b60dd1940f1d2ec6ab1def1",
+  "mj": "records_v7/sim2sim_muscle/kick360_mujoco.npz",
+  "mj_sha256": "5d249c7311d8dd020e1e8b936762522086562d5ab65a1ba2849cd7620054230a",
+  "frames": {
+   "0.50": {
+    "root_mm": 0.22,
+    "max_joint_deg": 0.01,
+    "mean_joint_deg": 0.0037
+   },
+   "1.50": {
+    "root_mm": 2.0,
+    "max_joint_deg": 0.228,
+    "mean_joint_deg": 0.0645
+   },
+   "2.55": {
+    "root_mm": 4.88,
+    "max_joint_deg": 0.167,
+    "mean_joint_deg": 0.039
+   },
+   "3.33": {
+    "root_mm": 6.66,
+    "max_joint_deg": 0.641,
+    "mean_joint_deg": 0.1535
+   },
+   "5.00": {
+    "root_mm": 3.45,
+    "max_joint_deg": 0.12,
+    "mean_joint_deg": 0.0273
+   }
+  }
+ },
+ "hand": {
+  "dn": "records_v7/B/handstand_ep3528_ema_rec_lce.npz",
+  "dn_sha256": "53f2bfd1dd5562d17f7caea32028fdb5d27858424ad1558145b8f04d97e71b68",
+  "mj": "records_v7/sim2sim_muscle/handstand_mujoco.npz",
+  "mj_sha256": "936cbf7965a757f57f30ccb00f5b100ef016318f83f4729c3ef8024286cd5af2",
+  "frames": {
+   "4.21": {
+    "root_mm": 54.22,
+    "max_joint_deg": 5.394,
+    "mean_joint_deg": 1.2227
+   },
+   "0.50": {
+    "root_mm": 0.05,
+    "max_joint_deg": 0.007,
+    "mean_joint_deg": 0.0013
+   },
+   "1.75": {
+    "root_mm": 0.52,
+    "max_joint_deg": 0.021,
+    "mean_joint_deg": 0.0068
+   },
+   "3.00": {
+    "root_mm": 3.33,
+    "max_joint_deg": 1.274,
+    "mean_joint_deg": 0.1397
+   },
+   "5.50": {
+    "root_mm": 42.21,
+    "max_joint_deg": 0.836,
+    "mean_joint_deg": 0.1899
+   }
+  }
+ },
+ "walk": {
+  "dn": "records_v7/sim2sim_muscle/KIT_291_walking03_poses_diffneusim.npz",
+  "dn_sha256": "029f32f537f6f39a34a59fb6aad80752673f64b4be5b8423fce6990ed96ec8bd",
+  "mj": "records_v7/sim2sim_muscle/KIT_291_walking03_poses_mujoco.npz",
+  "mj_sha256": "fcbc69be9c543ad3cf72fd375f6d1b82709632968982e8c0f34ed3f0b66e1f24",
+  "frames": {
+   "0.50": {
+    "root_mm": 0.07,
+    "max_joint_deg": 0.027,
+    "mean_joint_deg": 0.0031
+   },
+   "2.00": {
+    "root_mm": 0.72,
+    "max_joint_deg": 0.019,
+    "mean_joint_deg": 0.0045
+   },
+   "3.50": {
+    "root_mm": 1.33,
+    "max_joint_deg": 0.03,
+    "mean_joint_deg": 0.0062
+   },
+   "5.00": {
+    "root_mm": 1.89,
+    "max_joint_deg": 0.016,
+    "mean_joint_deg": 0.0041
+   },
+   "6.50": {
+    "root_mm": 2.57,
+    "max_joint_deg": 0.017,
+    "mean_joint_deg": 0.0049
+   }
+  }
+ }
+}

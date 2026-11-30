@@ -1,0 +1,56 @@
+DiffNeuSim experiments: runs, results and transfer checks
+Copyright 2026 The DiffNeuSim Authors
+
+What each part of this repository is licensed under:
+
+- Code, training configs, scripts and results (diffneusim_experiments/,
+  training_configs/, eval/, sim2sim/, and the scripts, data and checks under
+  figures/): the Apache License, Version 2.0 (LICENSE), except the files that
+  diffneusim_experiments/NOTICE lists under other terms. Two of those are
+  non-commercial: diffneusim_experiments/rl/shac_vec.py and sapo_vec.py derive from
+  DiffRL (NVIDIA Source Code License for DiffRL).
+- The paper's figure images (figures/*/paper/): Creative Commons Attribution
+  4.0 International (CC BY 4.0, LICENSES/CC-BY-4.0.txt).
+- Images of the musculoskeletal bodies (the body renders among the figure
+  images and under figures/*/src/data/renders/) show models under the body
+  licences as well (diffneusim's NOTICE, section 2: non-commercial).
+- Supplementary Fig. S2's series (figures/supp_g1_overlay/src/data/) are
+  trajectories of a policy that tracks a CC BY-NC 4.0 reference motion
+  (PBHC, below).
+
+The diffneusim_experiments package keeps its own LICENSE, NOTICE and LICENSES/ for
+the wheel; its NOTICE lists the third-party code and data inside it.
+
+Third-party material outside the package:
+
+MuscleMimic (https://github.com/amathislab/musclemimic, Apache License,
+Version 2.0): eval/common/mm_metrics.py re-derives its tracking metrics in
+numpy, citing its files; no MuscleMimic code is copied.
+
+MuscleMimic's reported success rates (arXiv 2603.25544, Tables 2, 3 and 6):
+figures/fig2_imitation/src/data/curves_1121/musclemimic_reported_success.csv
+holds the four published values (and their standard deviations) that Fig. 2c
+draws for comparison and the manuscript quotes, each with its table. They are
+facts quoted with their citation, kept by the authors as an exception to this
+repository's rule of shipping no third-party data.
+
+MuscleMimic's MyoFullBody (https://github.com/amathislab/musclemimic_models,
+Apache License, Version 2.0): figures/supp_moment_arms/src/data/moment_arms/
+curves_*.npz hold the muscle lengths and moment arms of MyoFullBody's muscle
+paths (l_theirs, r_theirs), computed by the authors on that model, which
+Supplementary Fig. S1 compares with ours; moment_arms.csv and
+moment_arms_spine_ourkin.csv beside them are computed from these curves.
+
+Not shipped, obtained by the user:
+- the G1 side-kick motion: PBHC's example/motion_data/Side_kick.pkl
+  (https://github.com/TeleHuman/PBHC at
+  ffac5cded61fe78b39b051f09ac2ed0f6a1ccea0), CC BY-NC 4.0; fetched by
+  sim2sim/g1/get_clip.sh;
+- the motion-capture clips of the imitation runs (AMASS: KIT, Transitions,
+  ACCAD), under the AMASS licence and the terms of MuscleMimic's retargeted
+  dataset (Hugging Face amathislab/musclemimic-retargeted, gated): users
+  download it and convert it with
+  diffneusim_experiments/clips/convert_musclemimic.py (README.md, Reference
+  clips);
+- the human reference data some figures draw (declared as "external" in each
+  figure.json, with their sources).

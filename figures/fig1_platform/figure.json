@@ -1,0 +1,37 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_overview_unrolled.py",
+   "args": [],
+   "outputs": [
+    "fig_overview_unrolled.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  },
+  {
+   "script": "make_fig_perf_laws.py",
+   "args": [],
+   "outputs": [
+    "fig_perf_laws.pdf"
+   ],
+   "env": {
+    "python": "3.13",
+    "matplotlib": "3.10.0"
+   }
+  }
+ ],
+ "inputs": {
+  "data/contact_law/heel_static.csv": "a5a0d3b388070b516dea92664b255ec5e3f9c37d783c6319d3b692055d081a3b",
+  "data/muscle_curves/SHA256SUMS": "5a6838dfa522d9bb0215d1a012032e821259cd78d4b739bcb6418858b0ba9396",
+  "data/muscle_curves/vaslat_r/curves.csv": "6c7638276442c36480361ac93721db6d22136607158453d9a4d5b14e16c08e6a",
+  "data/perf/mujoco_warp_world_sweep.csv": "e4d2e9870dbcd9bf71db52ea8b49952dd6abf6a0ecf09e4394c6299d9e7c449d",
+  "data/perf_laws/step_time_both_laws.csv": "f9d3518f71a729a28ae3b7dd3a5d11c51fc4a29ea62f1d399d7396d3e1d535ba",
+  "data/renders/engine/SHA256SUMS": "56fc1b7e76794944c4b3ac391c9795e7e73596b956afa979a4e94f6744aeb1d9",
+  "data/renders/engine/standing_tiles/m356csrc_stand_pickup_ep0488_t00.40s_front40.png": "e042e658d27e2832009f4b673b55926f590490a546d5f4a8a14789ee8715fb33",
+  "data/renders/gallery_1121/SHA256SUMS": "cfc691f542c818268cfa2b66a5bae50765005bbae3a9795cd70a4a5438d8173d"
+ },
+ "pending": {}
+}

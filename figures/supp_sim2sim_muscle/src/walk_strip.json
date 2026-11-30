@@ -1,0 +1,33 @@
+{
+ "job": "walk_strip",
+ "motion": "walk",
+ "times_s": [
+  0.5,
+  2.0,
+  3.5,
+  5.0,
+  6.5
+ ],
+ "width": 1500,
+ "height": 2000,
+ "files": [
+  "walk_strip_t0.50s.png",
+  "walk_strip_t2.00s.png",
+  "walk_strip_t3.50s.png",
+  "walk_strip_t5.00s.png",
+  "walk_strip_t6.50s.png",
+  "walk_strip.png"
+ ],
+ "yaw_deg": -173.04818572246506,
+ "offset_xy": [
+  0.00012363194934111326,
+  -2.1713771992192093e-05
+ ],
+ "camera": {
+  "phi": -90.0,
+  "pitch": 8.0,
+  "fov": 30.0,
+  "dist": 5.0,
+  "target": "DiffNeuSim root xy at each frame, z 0.9"
+ }
+}

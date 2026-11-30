@@ -1,0 +1,5 @@
+config,what,worlds,epochs,window_steps,train_wall_s,train_min,train_control_steps,control_steps_per_s
+walk_x016p1_s4,"walking, the kept policy, rerun on one RTX 4090",512,2000,64,1047.3,17.5,65536000,62574
+run_gcot_v3p00_cur_s5,"running, effort-gated, 3.0 m/s command, one RTX 4090",512,3450,64,1774.8,29.6,113049600,63697
+run_gcot_v4p00_cur_s5,"running, effort-gated, 4.0 m/s command, one cluster GPU",512,4900,64,3049.7,50.8,160563200,52649
+run_gcot_v5p00_cur_s5,"running, effort-gated, 5.0 m/s command, one cluster GPU",512,6300,64,3858.4,64.3,206438400,53504

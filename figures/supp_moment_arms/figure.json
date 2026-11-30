@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  {
+   "script": "make_fig_moment.py",
+   "args": [],
+   "outputs": [
+    "fig_moment.pdf"
+   ],
+   "env": {
+    "python": "3.12",
+    "matplotlib": "3.11.2"
+   },
+   "external": [
+    "data/moment_arms/ref_pose_ranges.csv"
+   ]
+  }
+ ],
+ "inputs": {
+  "data/moment_arms/curves_main.npz": "7bc7ec97af1937e221034223fd9956d35d64868bb7f68e8ddf50dec50618822a",
+  "data/moment_arms/curves_spineC.npz": "0c93b1d85ae4b5a97ce7e99e6a1b82c982c2c4386f0a57d0db31d2201d185157",
+  "data/moment_arms/moment_arms.csv": "72909edb49eec727ab69e19b20e5b3d40c86cf4c453ac53cee3a3f0d96696926",
+  "data/moment_arms/moment_arms_spine_ourkin.csv": "d010c02fe852ae5b1b4b377d984d12642324be77a01b89bd10cd0c2d62664903"
+ },
+ "pending": {},
+ "external": {
+  "data/moment_arms/ref_pose_ranges.csv": {
+   "sha256": "69e1fbf34c8788e213fe3c574010af13cc2f5e9c60f8a0b58cfa760f21f53d63",
+   "bytes": 84331,
+   "source": "the KIT motion-capture clips (AMASS), which the repository does not redistribute",
+   "what": "per-clip maximum and minimum joint angles of the KIT reference clips (summary statistics of the clips)",
+   "get": "not distributed: derived from AMASS motion capture, whose licence does not allow redistribution"
+  }
+ }
+}
