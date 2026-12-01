@@ -112,12 +112,64 @@ Geyer KIT generalists (`imitation_kit/`) and the Unitree G1 benchmark (`g1/`).
   agrees to rounding at first and then diverges, as any rerun does. Each run prints and records its execution environment
   (`diffneusim.run_env`).
 
-## Scoring a new imitation policy
+## Scoring an imitation policy
 
-This release does not score a new policy. The checks in `eval/` re-score the paper's recorded rollouts, and the paper's evaluations of
-its checkpoints on held-out clips ran with development tooling that is not part of DiffNeuSim. `diffneusim_experiments/train/eval_mimic.py`
-(MuscleMimic's protocol: each clip once from its first frame, the mean action) predates DiffNeuSim's engine: it builds its environment
-without the engine and stops with an error, so it does not run as shipped.
+`diffneusim_experiments.score` scores a trained imitation policy the way the paper scored its own: each clip of a list played once
+from its first frame, one world per clip, on the GPU. It is the paper's scorer, ported to the package with its arithmetic unchanged;
+its settings are the policy's training config reduced to what the paper's scoring jobs set.
+
+```bash
+python -m diffneusim_experiments.score training_configs/imitation_kit/imitation_kit_v9b_s2.toml \
+    --refs clips/kit_test.txt --out runs/kit_v9b/score --ema runs/kit_v9b/run/ckpt/fullbody_sapo_ep1080.pt
+```
+
+The first argument is the policy's training config (or its run's `task.toml`), then one or more checkpoints. `--refs` lists the
+clips to score (absolute paths; the KIT generalists' held-out set is `clips/kit_test.txt`, their training set `clips/kit_train.txt`,
+a one-clip policy its own clip). `--ema` scores the checkpoint's averaged policy, which is what the paper scored. Two modes:
+
+- `--mode sto` (the default): MuscleMimic's Table 2 protocol. Actions are sampled from the policy's own distribution, with evaluation
+  seeds 0, 1 and 2 (`--seeds`); the headline rule is `table2`: a clip fails at the first step where the mean pelvis-relative site
+  deviation exceeds 0.5 m or the pelvis position error exceeds 0.5 m (no orientation check).
+- `--mode det`: the mean action, one rollout; the headline rule is `ours`: 1 m site deviation, 1 m pelvis position, 1 rad pelvis
+  orientation (the paper's "completes").
+
+Both rules are scored in both modes. The output folder gets `<checkpoint>_score_<mode>.json` and, per evaluation seed,
+`<checkpoint>_score_<mode>_s<seed>.npz` (each clip's per-step errors and its deviation triple). In the JSON, `runs[i].summary[rule]`
+holds one seed's numbers and `across_seeds` their mean and s.d.:
+
+| field | meaning | where the paper reports it |
+|---|---|---|
+| `success` | share of clips that reach their end without failing the rule (no fall or divergence either) | `sto`, `table2`: Table 1 and Fig. 2c (MuscleMimic's success); `det`, `ours`: whether a one-clip policy completes its clip |
+| `n_failed`, `fail_on`, `n_phys_end` | failed clips, which deviation crossed first (site, root, angle), clips ended by a fall or divergence | |
+| `frame_coverage` | (counted steps + 1) / frames, summed over clips | Table 1's coverage |
+| `norm_return` | per clip, the reward summed until the end or the failure, over (frames - 1) x the largest step reward; the mean over clips | `det`, `ours`, averaged policy: the held-out return of Fig. 2b (0.83 is its target) |
+| `err_rpos_cm` | MuscleMimic's relative site position error: per step, the RMS over the 16 non-pelvis sites and xyz of the pelvis-relative position error (world axes); the mean over every counted step of every clip | Table 1's site error |
+| `err_joint_pos_deg` | per step, the RMS over the joint coordinates without the root (the two hip balls as rotation vectors) of q - q_ref; the same mean | Table 1's joint error |
+
+Counted steps are MuscleMimic's: every step up to and including the one that ends the clip. `per_clip_by_seed` holds every clip's
+row (the same fields per rule, its fail step and the deviations then); `row_overflow` lists any clip whose contact rows overflowed
+(its score is invalid; none of the paper's did). The observation normalizer is the checkpoint's and stays frozen. The jumps are not
+scored here: the paper scores them by height (`eval/jump_r7`, `eval/jump_r18`).
+
+### Check against the paper's records
+
+Four of the paper's policies were rescored with this command (RTX 4090; Python 3.10.12, torch 2.11.0+cu128, numpy 2.2.6, diffneusim
+1.1.1) and compared with the records the paper's scorers wrote for them. The table gives the headline rule's numbers (`sto`: `table2`,
+the mean over seeds 0 to 2; `det`: `ours`); "bitwise" means every field of the JSON, both rules, every seed and every clip's row, is
+equal to the record's.
+
+| policy (its averaged weights) | mode | success | coverage | norm_return | site error (cm) | joint error (deg) | rescored vs recorded |
+|---|---|---|---|---|---|---|---|
+| one-clip 04 (KIT 205 walking run 3), M356C-SRC, epoch 315 | `det` | completes (512 steps) | | 0.7023 | 4.797 | 21.392 | equal: completion, steps and return under both rules, and the 512 per-step deviations bitwise |
+| KIT generalist, M356C-SRC, training seed 2, epoch 1,080 | `sto` | 0.9105 | 0.9401 | 0.8246 | 2.289 | 9.285 | bitwise |
+| | `det` | 0.9815 | 0.9830 | 0.8518 | 2.425 | 9.360 | bitwise; each clip's held-out return, failure, steps and frames equal to the training run's held-out record |
+| KIT generalist, G356-SRC (Geyer), training seed 2, epoch 1,080 | `sto` | 0.9228 | 0.9382 | 0.8286 | 2.251 | 8.640 | bitwise |
+| | `det` | 0.9815 | 0.9850 | 0.8561 | 2.375 | 8.842 | bitwise; the held-out record equal per clip |
+| KIT generalist, M356R-SRC (rigid tendons), training seed 2, epoch 1,080 | `det` | 0.9815 | | 0.8879 | | | the held-out record (its only record): 108 clips' returns (4 decimals), failures, steps and frames equal |
+
+The rigid policy's record keeps each clip's return to 4 decimals and its mean before rounding (0.8878575); this JSON's mean is the
+mean of the rounded rows, as the paper's Table 2 records are (0.8878546). The difference, 2.9e-6, is the rows' rounding; a difference of the same kind (2.0e-6)
+difference separates the paper's two records of the M356C-SRC generalist (0.851811 and 0.851813).
 
 ## Reference clips
 
