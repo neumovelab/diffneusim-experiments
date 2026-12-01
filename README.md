@@ -1,6 +1,6 @@
 # DiffNeuSim experiments: runs, results and transfer checks
 
-The experiments of the paper that introduces DiffNeuSim. The simulator (the engine) is the [diffneusim](https://github.com/neumovelab/diffneusim)
+The experiments of the paper that introduces DiffNeuSim ([arXiv:2611.41579](https://arxiv.org/abs/2611.41579); Son and Song, 2026). The simulator (the engine) is the [diffneusim](https://github.com/neumovelab/diffneusim)
 package; this repository holds the paper's tasks, rewards and trainers (`diffneusim_experiments/`), every paper run as a training config, the
 results, and the checks that replay DiffNeuSim's policies in MuJoCo.
 
@@ -171,3 +171,24 @@ redistributed here (Reference clips says how to make them).
   that use them must cite the works its README lists.
 
 `NOTICE` (the repository) and `diffneusim_experiments/NOTICE` (the package) list every third-party component and the files it covers.
+
+## Citation
+
+If you use this repository or its results, please cite the paper:
+
+H. Son and S. Song. DiffNeuSim: A Differentiable Neuromechanical Simulator for Full-Body Musculoskeletal Motion.
+arXiv:2611.41579, 2026. https://arxiv.org/abs/2611.41579
+
+```bibtex
+@article{son2026diffneusim,
+  title         = {DiffNeuSim: A Differentiable Neuromechanical Simulator
+                   for Full-Body Musculoskeletal Motion},
+  author        = {Son, Hyoungseo and Song, Seungmoon},
+  journal       = {arXiv preprint arXiv:2611.41579},
+  eprint        = {2611.41579},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2611.41579},
+  year          = {2026}
+}
+```
