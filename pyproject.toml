@@ -3,11 +3,11 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 # The runs, results and transfer checks of the paper that introduces DiffNeuSim, and diffneusim_experiments (the tasks, rewards and trainers they ran with).
-# Installing it (pip install -e .) installs the simulator at the matching release (diffneusim 1.1.0) and, with the sim2sim extra,
+# Installing it (pip install -e .) installs the simulator at the matching release (diffneusim 1.1.1) and, with the sim2sim extra,
 # the MuJoCo build the muscle transfer check ran on.
 [project]
 name = "diffneusim-experiments"
-version = "1.1.0"
+version = "1.1.1"
 description = "DiffNeuSim experiments: the tasks, rewards and trainers (diffneusim_experiments), every training run of the paper as a config, the results, and the MuJoCo transfer checks"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,7 +19,7 @@ license-files = ["diffneusim_experiments/LICENSE", "diffneusim_experiments/NOTIC
                  "diffneusim_experiments/third_party/instantmimic_947430ee/LICENSE", "diffneusim_experiments/third_party/instantmimic_947430ee/NOTICE",
                  "diffneusim_experiments/third_party/instantmimic_947430ee/THIRD_PARTY_NOTICES.md"]
 dependencies = [
-    "diffneusim==1.1.0",                 # the engine, the same release
+    "diffneusim==1.1.1",                 # the engine, the same release
     "numpy",
     "torch>=2.11",                       # the fused reward node builds (C++17) against torch 2.11 only: install 2.11.0+cu128 first (README)
     "tomli; python_version < '3.11'",
@@ -27,9 +27,11 @@ dependencies = [
 
 [project.optional-dependencies]
 # clips: the reference-clip converter (python -m diffneusim_experiments.clips.convert_musclemimic): scipy, and MyoFullBody from
-# musclemimic-models 1.0.5 (which brings mujoco); the paper's clips were checked with numpy 2.2.6, scipy 1.15.3, mujoco 3.10.0 (README)
+# musclemimic-models 1.0.5 (which brings mujoco), pinned to the versions the paper's clips were checked with (README: byte-identical)
 clips = [
-    "scipy",
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "mujoco==3.10.0",
     "musclemimic-models==1.0.5",
 ]
 # sim2sim/muscle: mujoco-neumove 3.16.0+neumove1.0 (MuJoCo 3.16.0 with compliant-tendon Millard muscles); wheels for cp311 and cp312

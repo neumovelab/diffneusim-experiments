@@ -22,13 +22,37 @@ reports are in the repository (`eval/*/expected/`, `figures/*/src/data/` and `si
 ```bash
 git clone https://github.com/neumovelab/diffneusim-experiments && cd diffneusim-experiments
 pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128   # first: the torch the CUDA extensions build against
-pip install -e .                 # diffneusim_experiments, and diffneusim 1.1.0 (from PyPI, or the v1.1.0 tag of github.com/neumovelab/diffneusim)
+pip install -e .                 # diffneusim_experiments, and diffneusim 1.1.1 (from PyPI, or the v1.1.1 tag of github.com/neumovelab/diffneusim)
 pip install -e ".[sim2sim]"      # also mujoco-neumove 3.16.0+neumove1.0, for sim2sim/muscle (Python 3.11 or 3.12)
 ```
 
 The runs need an NVIDIA GPU, the CUDA 12.8 toolkit and a C++ compiler, and torch 2.11.0+cu128 installed first: newer torch headers
 need C++20 and the extensions build as C++17 (see the diffneusim README). Use a final Python release (tested: 3.11.18, 3.12.16): Ubuntu
 22.04's `python3.11` package is 3.11.0rc1, on which torch's compiler crashes in training, so `diffneusim_experiments.run` refuses it.
+When the 12.8 toolkit is not the first `nvcc` on `PATH`, set `CUDA_HOME` before the first run; on WSL2, keep the clone and the
+environment on the Linux filesystem (both in diffneusim's README, Install).
+
+The training configs, the checks and the figures (`training_configs/`, `eval/`, `figures/`, `sim2sim/`) are files of this repository,
+not of the installed package, so the commands below run from a clone; `pip install` alone gives only `diffneusim_experiments`.
+
+A first check (20 walking epochs, a minute or two; not a paper run). It needs a 24 GB GPU; on a smaller one, lower `n_env` first
+(GPU memory):
+
+```bash
+python -m diffneusim_experiments.run training_configs/walk/walk_x016p1_s4.toml --out runs/check --set TW14_DRY_EPOCHS=20
+```
+
+## GPU memory
+
+The paper's runs used one 24 GB RTX 4090; the specialist fine-tunes used an H200, whose larger memory allowed longer backpropagation
+windows. Measured on the release (2026-12-01):
+
+- **Walking** (the walking, sprint and cost-of-transport configs, 512 worlds): stops with CUDA out of memory at the CUDA-graph capture
+  on a 16 GB laptop GPU (about 14.6 GB free); 256 worlds run there.
+- **Imitation:** a one-clip config (1,024 worlds) peaks at 3.8 GB; a KIT generalist recipe at 4,096 worlds peaks at about 15 GB
+  allocated (17 GB reserved) on an RTX 4090.
+
+On a smaller GPU, lower `n_env` under `[run]` in a copy of the config. Fewer worlds make a different run from the paper's.
 
 ## Reproducing a run
 
@@ -79,14 +103,27 @@ Geyer KIT generalists (`imitation_kit/`) and the Unitree G1 benchmark (`g1/`).
   run that reaches its last epoch first goes on to the suite's end-of-training evaluation, which needs the development tree's earlier
   engine (not part of DiffNeuSim) and stops with an error after the checkpoint is saved. Walking: `--set TW14_DRY_EPOCHS=N` stops after
   epoch N's callback, at the run's own epoch count; N must reach the first replayed window of the captured window, epoch 4 (N >= 4).
+- **Messages that are not errors.** A walking run prints `[imitation] multi-clip: 3 clips, 3 frames total` (its three start
+  poses, read through the clip loader); torch warns `Converting a tensor with requires_grad=True to a scalar` and, during the
+  CUDA-graph capture, that an `AccumulateGrad` node's stream does not match; WSL2 prints `Dropped Escape call with ulEscapeCode`.
+  None of these changes the run.
 - **Bitwise reproduction.** A paper-path run is bit for bit with the paper's own only on the same GPU model, the same
   `OMP_NUM_THREADS` (CPU reductions chunk by thread count), the same compile-cache state and the same library versions; elsewhere it
   agrees to rounding at first and then diverges, as any rerun does. Each run prints and records its execution environment
   (`diffneusim.run_env`).
 
+## Scoring a new imitation policy
+
+This release does not score a new policy. The checks in `eval/` re-score the paper's recorded rollouts, and the paper's evaluations of
+its checkpoints on held-out clips ran with development tooling that is not part of DiffNeuSim. `diffneusim_experiments/train/eval_mimic.py`
+(MuscleMimic's protocol: each clip once from its first frame, the mean action) predates DiffNeuSim's engine: it builds its environment
+without the engine and stops with an error, so it does not run as shipped.
+
 ## Reference clips
 
-`--refs` takes a text file with one clip path per line (`#` starts a comment), or comma-separated paths. A clip is an `.npz` with `q`
+`--refs` takes a text file with one clip path per line (`#` starts a comment), or comma-separated paths. Give absolute paths in a
+list file, as the converter writes them: a run reads a relative path from the package directory (`diffneusim_experiments/`, where it
+runs), not from where it was launched or from the list's folder. After moving the clips, convert again or rewrite the lists. A clip is an `.npz` with `q`
 (frames x nq) and `qd` (frames x nv) in the body's joint order (a clip of a richer parent body is adapted body by body), `dt` (the
 frame step in seconds; 1/120 if absent) and `loop` (a boolean; a clip without the key is read as a closed loop). The imitation recipes
 take whole clips only: every clip must carry `loop=False`.
@@ -99,7 +136,8 @@ redistributing it or files derived from it. Each reader makes them in two steps.
    licence (accept it at amass.is.tue.mpg.de); non-commercial research, education or art only; no copying, sharing or redistribution of
    the dataset or of files derived from it; cite AMASS and MuscleMimic. Then, for example,
    `huggingface-cli download amathislab/musclemimic-retargeted --repo-type dataset --local-dir musclemimic-retargeted`.
-2. Convert it (about 1 to 3 CPU-minutes per clip, 1,094 clips):
+2. Convert it (about 1 to 3 CPU-minutes per clip, 1,094 clips; with 16 workers on a 16-thread laptop CPU the 108 held-out clips
+   took 24 minutes, so the 1,080 KIT clips take about 4 hours there):
 
 ```bash
 pip install -e ".[clips]"   # scipy, and MyoFullBody from musclemimic-models 1.0.5, the model release that wrote the dataset
